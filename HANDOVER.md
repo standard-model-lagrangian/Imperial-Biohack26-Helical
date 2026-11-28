@@ -12,13 +12,13 @@ Shared log for any agent (or person) picking up work in this folder. **Append an
   - Full 5-stage deterministic pipeline in `pipeline/` executed on Imperial CX3 (`50313.pbs-8`, exit 0) using pinned `ClawBio/ClawBio` (`45498629f6ca93ef21785c22f875b734382ce0f3`).
   - **Stage 00 (`994162a1c7d90b6f`):** Input SHA-256 & ClawBio raw-count integrity verified.
   - **Stage 01 (`70a47512649b2059`):** 300k cell/gene QC + per-donor Scrublet (`343/343` donors in `auto` mode, `920` doublets / `0.31%`). Lineage-aware atlas retention: `273,242 / 300,000` (`91.08%`). Focus subset strict QC retention (`min_genes=200`, `max_mt=20%`, `hb<=5%`, no doublets): **`63,094 / 69,005` (`91.43%`)** × `28,868` genes.
-  - **Stage 02 (`dd4889c34fe25f6b`):** **343/343** donors sex-concordant (`XIST` vs `chrY`). ClawBio `sample-qc-triage` ran cleanly (`334` pass, `9` flagged `batch_shift` due to high epithelial MT% >15%). **Important:** 10x reagent lots (`chip_lot`, `bead_lot`, `gem_lot`, `enzyme_lot_BLP`, `atlas`) are strongly confounded with `condition` (`p < 1.4e-4`), so downstream DE/embeddings must adjust for batch + donor ID.
+  - **Stage 02 (`dd4889c34fe25f6b`):** **343/343** donors sex-concordant (`XIST` vs `chrY`). ClawBio `sample-qc-triage` ran cleanly (`334` pass, `9` flagged `batch_shift` due to high epithelial MT% >15%). The triage adapter substitutes constants or UMI-derived proxies for read-level metrics. The DE review below supersedes its donor-pass interpretation and the earlier batch-adjustment advice.
   - **Stage 03 (`1c8d25263383a006`):** ClawBio `scrna-orchestrator` ran on `68,796` doublet-filtered focus cells → `63,094` clean cells, `22` Leiden clusters, dataset + within-label `condition` Wilcoxon contrasts.
   - **Stage 04 (`PASS`):** Full cryptographic DAG & checksums verified in `results/pipeline_trace.json`, `results/checksums.sha256`, and `results/cx3_large_artifacts.sha256`.
   - **CX3 clean `.h5ad` artifacts (`/rds/general/user/fas324/home/helical-hack-26/artifacts/`):**
     - `IBDverse_focus_69k_qc_clean.h5ad` (`63,094 × 28,868`, SHA-256 `7a257745da6812e10426624cfea58e9542ab0e52e06e1792195aaf27e1c46370`) — ready for Geneformer / scVI / target ranking.
     - `IBDverse_TI_atlas_300k_qc_annotated.h5ad` (`300,000 × 33,538`, SHA-256 `cbcdd49e1c7c25feddc0e6d60f6a8dd7f9d52eebef849bfaea43c295a5bc22bf`).
-  - See `results/QC_ANALYSIS_REPORT.md` for full summary.
+  - See `results/QC_ANALYSIS_REPORT.md` for the original run summary and [the DE review](results/DE_REVIEW.md) for corrected source QC provenance, donor support and next-run priorities. Stage 03 is a cell-level marker screen. The completed [Stage 05 cohort-supported DE table](results/stage_05_donor_de/replicated.tsv) contains 333 macrophage gene–label pairs from separate donor-level fits in the two published cohorts.
 
 ## Files
 
@@ -60,4 +60,33 @@ Sources:
 - Built `pipeline/` (Stages 00–04 + `provenance.py` + `verify_trace.py`) with SHA-256 stage chaining and `hpc/run_qc_pipeline.pbs`.
 - Executed full QC + per-donor Scrublet + ClawBio `sample-qc-triage` + ClawBio `scrna-orchestrator` on CX3 (`50313.pbs-8`, `01:11:05`, exit 0).
 - Verified all 50 git-tracked outputs via `shasum -a 256 -c results/checksums.sha256` and `verify_trace.py --skip-large`, wrote `results/QC_ANALYSIS_REPORT.md`, and pushed branch `frederick`.
-- Open for next agent: run Helical foundation model embeddings / in-silico perturbations / donor-level target ranking on `IBDverse_focus_69k_qc_clean.h5ad` (on CX3 or via Helical MCP once AgentCore approval + coupon `QBJBV7ZX` are completed).
+- Completed adversarial `/swarm` audit across methodology, code, provenance, and figures/results, saved in `results/gemini_de_audit.md` (key actionables: replace Stage 03 cell-level Wilcoxon DE with donor-level batch/sex-adjusted pseudobulk, hold out `Replication`, decontaminate ambient Ig/epithelial RNA + drop Clusters 14/15/16/21 contaminants, key on `var['gene_ids']` Ensembl IDs, and add Helical foundation-model ranking for the top-100 target deliverable).
+- Open for next agent: address `results/gemini_de_audit.md` priorities and run Helical foundation model embeddings / in-silico perturbations / donor-level target ranking on CX3 or via Helical MCP once AgentCore approval + coupon `QBJBV7ZX` are completed.
+
+
+### 2026-11-28 — source metadata and DE review
+
+- Reconciled the 300k H5AD metadata against the three public E-MTAB-16999 metadata tables and checked the local analysis against Krzak et al. and the pinned ClawBio implementation.
+- Added [the DE review](results/DE_REVIEW.md) and [a comparison of 1,400 local marker rows with the published cohort-level MAST statistics](results/DE_REVIEW_paper_comparison.csv). The review gives donor-support bounds, QC corrections, the proposed count model and ordered fixes.
+- Next DE run: export donor-by-label counts and exact eligibility from the clean count H5AD. Start with inflamed CD versus healthy in ITGA4+, CD163-hi and CD163-lo macrophages. Fit and compare Discovery and Replication separately. Fibroblasts have lower chemistry-matched donor support. The historical stage outputs remain the record of the earlier run.
+
+
+### 2026-11-28 — integrated DE audits and completed donor-level run
+
+- Integrated Claude DE review 1 and the Gemini DE audit in [the DE review](results/DE_REVIEW.md), including conflicting QC, annotation, coverage and batch recommendations.
+- Retrieved the checksum-matched Stage 01 strict H5AD to `artifacts/`. Implemented and ran [the donor DE workflow](pipeline/run_donor_de.sh) on the 69,005 released and 63,094 strict focus cells. Verified the 26 Stage 05 output hashes. Exact count inputs are under `artifacts/donor_de_work/run.8kCSJr/counts`.
+- The primary chip-g, age/sex-adjusted limma-voom comparisons yielded [333 cohort-supported gene–label pairs](results/stage_05_donor_de/replicated.tsv), covering 311 genes across CD163-hi, CD163-lo and ITGA4+ macrophages in inflamed CD versus healthy. Six CD163-lo pairs retained FDR support under all eight sensitivities. Lot overlap limits the other two labels. Use the [eligibility register](results/stage_05_donor_de/fit_summary.tsv) when interpreting fibroblast and sparse-label results.
+
+### 2026-11-28 — published DE comparison
+
+- Matched the 997 discovery-significant, direction-concordant primary pairs to the paper's two MAST cohort tables by Ensembl ID and label for inflamed CD versus healthy. Saved the [effect sizes, FDRs and within-label ranks](results/DE_donor_vs_paper.tsv). Of 430 comparable pairs, 422 agreed in sign in both published cohorts. Of 134 comparable pairs from the stricter 333, all 134 agreed in sign and 132 passed published FDR in both.
+
+### 2026-11-28 — DE evidence pool for track ranking
+
+- Built the 33,538-Ensembl-ID index and focus-label evidence table in `results/de_pool/` with `pipeline/build_de_pool.py`. The proposed starting set contains 892 distinct genes across 859 discovery-significant direction-concordant primary genes and 43 exploratory fibroblast genes supported under both alternative specifications. Downstream genetics, ligand–receptor and model evidence remain to be joined.
+
+### 2026-11-28 — expression coverage, shared chip lots and downstream evidence
+
+- Exported donor and cell detection for 892 proposed pool genes and five paper sentinels across 57 labels, three conditions and two cohorts. The release has 16,511 observed donor–label profiles and 306,774 summary rows. Verified the aggregate sums and spot-checked STAT1, OSM and OSMR against the H5AD. Non-focus coverage reflects the capped and donor-balanced release.
+- Fit the age-, sex- and chip-lot-adjusted sensitivity in both cohorts for CD163-hi, CD163-lo and ITGA4+ macrophages. All six designs were full rank and each retained at least eight donors per arm. Of the 333 primary two-cohort pairs, 327 retained direction, 41 also passed FDR in both chip-lot fits and six were unavailable. The wider 997-pair table records chip-lot status, donor-deletion ranges and all nine sensitivity estimates.
+- Preserved the two external audits, source-study comparisons, runnable Stage 05 scripts and downstream outputs in the branch. See [DE audit and decision log](results/DE_REVIEW.md), [evidence file definitions](results/de_pool/README.md) and [downstream checksums](results/downstream_evidence.sha256). Downstream genetics, communication and foundation-model analyses remain separate follow-on work.

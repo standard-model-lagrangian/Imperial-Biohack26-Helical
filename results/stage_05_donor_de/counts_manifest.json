@@ -1,0 +1,51 @@
+{
+  "inputs": {
+    "released": "cf1fbbb1115745fc4e7515f873e0c7a93c0cd9fde1c2c52379ff5f265dba979a",
+    "strict": "7a257745da6812e10426624cfea58e9542ab0e52e06e1792195aaf27e1c46370"
+  },
+  "source_sha256": "67191bfc3d00722c06e9dc1ce11a9b8e1d4831e9199265abdf2ba33bd8917d54",
+  "python": "3.12.15",
+  "numpy": "2.5.5",
+  "h5py": "3.16.0",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "profiles": {
+    "lineage_sensitivity": 61679,
+    "pre_doublet": 63259,
+    "released": 69005,
+    "strict": 63094
+  },
+  "files": {
+    "lineage_sensitivity_ccl3.i32.gz": "3c7565cfa825acf43b1532ec95eff3f884bdaa54f8cc8569c25388c3fafbcb3b",
+    "lineage_sensitivity_cd163_hi.i32.gz": "7f7fe3aa36ce8a7bfed3dc852da85f638b886a33694767c19d452212a21950c3",
+    "lineage_sensitivity_cd163_lo.i32.gz": "a5438b5d8397c577d916a743508d646cb1e6995894ce11f3d6748f60768c0253",
+    "lineage_sensitivity_fibro.i32.gz": "29b7029b028696e18d162b8bed50fca981203a9fb043cfa52f0ff1c3274047d7",
+    "lineage_sensitivity_itga4.i32.gz": "59cc4899be73da460d9d5b1abb33b83f6296e29896e4048ac786b3e6d4021e64",
+    "lineage_sensitivity_s100.i32.gz": "34c42e67b4a2da1d47fae12ee9e0981cdcf704112c68847096a2cd0d8847e157",
+    "lineage_sensitivity_sod2.i32.gz": "2abe5ce250cb071a9f4a33c235d41b632ec19d8588cb8ef15834c1c53f4c5bc5",
+    "pre_doublet_ccl3.i32.gz": "64e3d2b1a9aa4791791bc8e3c5494cb8cb611706303918ddd075e63d491103db",
+    "pre_doublet_cd163_hi.i32.gz": "c882028010abb1f4bf216491540d10087a3525e38ca5e8f71da260cbd1fe88e4",
+    "pre_doublet_cd163_lo.i32.gz": "3cf1b365547e110af9a103edb2acafe1ed1029cd5daec0335be684abb3871b11",
+    "pre_doublet_fibro.i32.gz": "09b7d61599608e5a031b9e4278bd578bd2d562f27b2b1e909112bf93c8be8190",
+    "pre_doublet_itga4.i32.gz": "ee1f103292d1a4d2e8dc9c8292b11a25a5b9ad1accee0cb9dfcbca34f61a161e",
+    "pre_doublet_s100.i32.gz": "0672cb708ca5b4c67d84b06abd8bdb70348337d8c9050c958dca6dca6435a78c",
+    "pre_doublet_sod2.i32.gz": "fc3ed0d1c731a7ba226e878f4a90615c7ddc9f02847f8b4b295a823e0b97dc4e",
+    "profiles.tsv": "a47f81fe5ead75bd8d0b3f328654858e9d347db3d38667c52abc39bb2b6625ac",
+    "released_ccl3.i32.gz": "c95b941570c99172285cf0563ba991a3b455a38520ee70df851b3bb015d15329",
+    "released_cd163_hi.i32.gz": "27f06e68acd466bef2ad269da63d5fd1d990c52be9bf65fcdaea9d95c6ca68cc",
+    "released_cd163_lo.i32.gz": "4d586af3a2d0a22879e3b440eef0eef5a06d81f002028b23703bc1704f341eda",
+    "released_fibro.i32.gz": "93accadc40b5812665d6996685ea7485e511e4186edd14f10507710e4000b2b5",
+    "released_genes.tsv": "cb367e77d9166d45881ae7cf907d979c2f6be6e7bdd5d07f017d608ddbd3a3aa",
+    "released_itga4.i32.gz": "01571a9f13179273d10b2972181501b91cd22f4ee34ea2ed1fdd02e777b32f2b",
+    "released_s100.i32.gz": "56075cebf79224a361a49a08f56b1816eb1a9d3ad42554e31aa21d89bde44bab",
+    "released_sod2.i32.gz": "e3eb988e61c1bfac6af0a5827722d3b0b9775b2045352ffc0fb2043c61aef594",
+    "strict_ccl3.i32.gz": "58b4fe3863c0d46ac87eb4e0e48ddcbdf4833a5758f734a1cb0323d06bd2418e",
+    "strict_cd163_hi.i32.gz": "624808cb8aa7815ef835445923e1abf9d0fbc193998fe92a28e7827a24c11362",
+    "strict_cd163_lo.i32.gz": "f5fe2fda6a7874758bcd275cff79bffe832efe048006151ea27a538ee1dc0ee5",
+    "strict_fibro.i32.gz": "7d846668569d7cc3069bcd4b157a98f002e79cad593d36ed44c22b029afb3cab",
+    "strict_genes.tsv": "98551d8067776b6eb885e00f1f87c080f68e0364845ec119aea958a0372a158f",
+    "strict_itga4.i32.gz": "3ef85ba751ca40905389bcfbfcb2c75bc6651ef94473d8167dea10c745fc7b06",
+    "strict_s100.i32.gz": "9b3facb8ef1b8cb2781a421aa665c670685ffff4c9d5abc7a40d148f54a5116d",
+    "strict_sod2.i32.gz": "26ad95903885d334b8742624591bd9f60d8de206f26d098a92e87911516ea7ec"
+  }
+}

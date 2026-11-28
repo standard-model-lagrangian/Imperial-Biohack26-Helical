@@ -1,0 +1,169 @@
+mask	label	condition	cohort	cells	donors_present	lineage_flags	cycling_flags
+lineage_sensitivity	Fibroblasts	CD_inflamed	Discovery	593	29	0	5
+lineage_sensitivity	Fibroblasts	CD_inflamed	Replication	1097	34	0	10
+lineage_sensitivity	Fibroblasts	CD_uninflamed	Discovery	996	28	0	1
+lineage_sensitivity	Fibroblasts	CD_uninflamed	Replication	839	19	0	7
+lineage_sensitivity	Fibroblasts	Healthy	Discovery	1916	108	0	7
+lineage_sensitivity	Fibroblasts	Healthy	Replication	1460	111	0	4
+lineage_sensitivity	Macrophages CCL3/4+ CXCL9/10+	CD_inflamed	Discovery	945	23	0	3
+lineage_sensitivity	Macrophages CCL3/4+ CXCL9/10+	CD_inflamed	Replication	836	28	0	3
+lineage_sensitivity	Macrophages CCL3/4+ CXCL9/10+	CD_uninflamed	Discovery	62	11	0	0
+lineage_sensitivity	Macrophages CCL3/4+ CXCL9/10+	CD_uninflamed	Replication	93	9	0	0
+lineage_sensitivity	Macrophages CCL3/4+ CXCL9/10+	Healthy	Discovery	219	16	0	1
+lineage_sensitivity	Macrophages CCL3/4+ CXCL9/10+	Healthy	Replication	102	17	0	0
+lineage_sensitivity	Macrophages CD163-hi	CD_inflamed	Discovery	1064	29	0	42
+lineage_sensitivity	Macrophages CD163-hi	CD_inflamed	Replication	1644	35	0	68
+lineage_sensitivity	Macrophages CD163-hi	CD_uninflamed	Discovery	1299	28	0	31
+lineage_sensitivity	Macrophages CD163-hi	CD_uninflamed	Replication	1079	19	0	31
+lineage_sensitivity	Macrophages CD163-hi	Healthy	Discovery	2404	111	0	33
+lineage_sensitivity	Macrophages CD163-hi	Healthy	Replication	2138	114	0	47
+lineage_sensitivity	Macrophages CD163-lo	CD_inflamed	Discovery	2740	29	0	43
+lineage_sensitivity	Macrophages CD163-lo	CD_inflamed	Replication	3597	35	0	67
+lineage_sensitivity	Macrophages CD163-lo	CD_uninflamed	Discovery	2200	28	0	28
+lineage_sensitivity	Macrophages CD163-lo	CD_uninflamed	Replication	1594	18	0	30
+lineage_sensitivity	Macrophages CD163-lo	Healthy	Discovery	3927	113	0	60
+lineage_sensitivity	Macrophages CD163-lo	Healthy	Replication	4035	114	0	65
+lineage_sensitivity	Macrophages ITGA4+	CD_inflamed	Discovery	2730	29	0	47
+lineage_sensitivity	Macrophages ITGA4+	CD_inflamed	Replication	3506	35	0	56
+lineage_sensitivity	Macrophages ITGA4+	CD_uninflamed	Discovery	1264	28	0	41
+lineage_sensitivity	Macrophages ITGA4+	CD_uninflamed	Replication	1068	19	0	28
+lineage_sensitivity	Macrophages ITGA4+	Healthy	Discovery	1345	109	0	27
+lineage_sensitivity	Macrophages ITGA4+	Healthy	Replication	1560	114	0	24
+lineage_sensitivity	Monocytes S100A8/9+	CD_inflamed	Discovery	3210	25	0	2
+lineage_sensitivity	Monocytes S100A8/9+	CD_inflamed	Replication	6196	31	0	2
+lineage_sensitivity	Monocytes S100A8/9+	CD_uninflamed	Discovery	562	21	0	0
+lineage_sensitivity	Monocytes S100A8/9+	CD_uninflamed	Replication	759	13	0	1
+lineage_sensitivity	Monocytes S100A8/9+	Healthy	Discovery	210	53	0	0
+lineage_sensitivity	Monocytes S100A8/9+	Healthy	Replication	326	64	0	0
+lineage_sensitivity	Monocytes SOD2+	CD_inflamed	Discovery	1103	15	0	0
+lineage_sensitivity	Monocytes SOD2+	CD_inflamed	Replication	629	22	0	0
+lineage_sensitivity	Monocytes SOD2+	CD_uninflamed	Discovery	71	7	0	0
+lineage_sensitivity	Monocytes SOD2+	CD_uninflamed	Replication	101	3	0	0
+lineage_sensitivity	Monocytes SOD2+	Healthy	Discovery	49	6	0	0
+lineage_sensitivity	Monocytes SOD2+	Healthy	Replication	111	9	0	0
+pre_doublet	Fibroblasts	CD_inflamed	Discovery	650	29	55	7
+pre_doublet	Fibroblasts	CD_inflamed	Replication	1177	34	79	21
+pre_doublet	Fibroblasts	CD_uninflamed	Discovery	1050	28	54	3
+pre_doublet	Fibroblasts	CD_uninflamed	Replication	893	19	53	7
+pre_doublet	Fibroblasts	Healthy	Discovery	1972	108	49	7
+pre_doublet	Fibroblasts	Healthy	Replication	1506	111	38	5
+pre_doublet	Macrophages CCL3/4+ CXCL9/10+	CD_inflamed	Discovery	972	23	27	5
+pre_doublet	Macrophages CCL3/4+ CXCL9/10+	CD_inflamed	Replication	859	28	23	4
+pre_doublet	Macrophages CCL3/4+ CXCL9/10+	CD_uninflamed	Discovery	65	11	3	0
+pre_doublet	Macrophages CCL3/4+ CXCL9/10+	CD_uninflamed	Replication	97	10	4	0
+pre_doublet	Macrophages CCL3/4+ CXCL9/10+	Healthy	Discovery	224	16	3	2
+pre_doublet	Macrophages CCL3/4+ CXCL9/10+	Healthy	Replication	104	18	2	0
+pre_doublet	Macrophages CD163-hi	CD_inflamed	Discovery	1161	29	89	51
+pre_doublet	Macrophages CD163-hi	CD_inflamed	Replication	1712	35	66	71
+pre_doublet	Macrophages CD163-hi	CD_uninflamed	Discovery	1354	28	52	34
+pre_doublet	Macrophages CD163-hi	CD_uninflamed	Replication	1135	19	55	34
+pre_doublet	Macrophages CD163-hi	Healthy	Discovery	2471	111	54	36
+pre_doublet	Macrophages CD163-hi	Healthy	Replication	2217	114	64	53
+pre_doublet	Macrophages CD163-lo	CD_inflamed	Discovery	2787	29	46	45
+pre_doublet	Macrophages CD163-lo	CD_inflamed	Replication	3647	35	45	67
+pre_doublet	Macrophages CD163-lo	CD_uninflamed	Discovery	2226	28	25	29
+pre_doublet	Macrophages CD163-lo	CD_uninflamed	Replication	1605	18	11	31
+pre_doublet	Macrophages CD163-lo	Healthy	Discovery	3945	113	17	60
+pre_doublet	Macrophages CD163-lo	Healthy	Replication	4058	115	21	67
+pre_doublet	Macrophages ITGA4+	CD_inflamed	Discovery	2852	29	118	53
+pre_doublet	Macrophages ITGA4+	CD_inflamed	Replication	3638	35	128	64
+pre_doublet	Macrophages ITGA4+	CD_uninflamed	Discovery	1340	28	73	44
+pre_doublet	Macrophages ITGA4+	CD_uninflamed	Replication	1101	19	30	31
+pre_doublet	Macrophages ITGA4+	Healthy	Discovery	1386	110	33	30
+pre_doublet	Macrophages ITGA4+	Healthy	Replication	1598	114	36	26
+pre_doublet	Monocytes S100A8/9+	CD_inflamed	Discovery	3255	25	44	2
+pre_doublet	Monocytes S100A8/9+	CD_inflamed	Replication	6249	31	44	2
+pre_doublet	Monocytes S100A8/9+	CD_uninflamed	Discovery	577	21	14	0
+pre_doublet	Monocytes S100A8/9+	CD_uninflamed	Replication	764	13	4	1
+pre_doublet	Monocytes S100A8/9+	Healthy	Discovery	210	53	0	0
+pre_doublet	Monocytes S100A8/9+	Healthy	Replication	326	64	0	0
+pre_doublet	Monocytes SOD2+	CD_inflamed	Discovery	1111	15	8	0
+pre_doublet	Monocytes SOD2+	CD_inflamed	Replication	631	22	2	0
+pre_doublet	Monocytes SOD2+	CD_uninflamed	Discovery	73	8	2	0
+pre_doublet	Monocytes SOD2+	CD_uninflamed	Replication	101	3	0	0
+pre_doublet	Monocytes SOD2+	Healthy	Discovery	49	6	0	0
+pre_doublet	Monocytes SOD2+	Healthy	Replication	111	9	0	0
+released	Fibroblasts	CD_inflamed	Discovery	719	29	62	10
+released	Fibroblasts	CD_inflamed	Replication	1261	35	83	25
+released	Fibroblasts	CD_uninflamed	Discovery	1116	28	60	3
+released	Fibroblasts	CD_uninflamed	Replication	944	19	56	8
+released	Fibroblasts	Healthy	Discovery	2096	108	51	8
+released	Fibroblasts	Healthy	Replication	1602	113	39	5
+released	Macrophages CCL3/4+ CXCL9/10+	CD_inflamed	Discovery	993	23	28	5
+released	Macrophages CCL3/4+ CXCL9/10+	CD_inflamed	Replication	878	28	25	5
+released	Macrophages CCL3/4+ CXCL9/10+	CD_uninflamed	Discovery	69	11	3	0
+released	Macrophages CCL3/4+ CXCL9/10+	CD_uninflamed	Replication	100	10	4	0
+released	Macrophages CCL3/4+ CXCL9/10+	Healthy	Discovery	228	17	3	2
+released	Macrophages CCL3/4+ CXCL9/10+	Healthy	Replication	105	19	2	0
+released	Macrophages CD163-hi	CD_inflamed	Discovery	1263	29	92	54
+released	Macrophages CD163-hi	CD_inflamed	Replication	1894	35	69	73
+released	Macrophages CD163-hi	CD_uninflamed	Discovery	1535	28	55	38
+released	Macrophages CD163-hi	CD_uninflamed	Replication	1233	19	59	36
+released	Macrophages CD163-hi	Healthy	Discovery	2842	112	58	43
+released	Macrophages CD163-hi	Healthy	Replication	2569	115	69	59
+released	Macrophages CD163-lo	CD_inflamed	Discovery	3170	29	47	47
+released	Macrophages CD163-lo	CD_inflamed	Replication	4008	35	48	70
+released	Macrophages CD163-lo	CD_uninflamed	Discovery	2485	28	26	32
+released	Macrophages CD163-lo	CD_uninflamed	Replication	1809	18	11	33
+released	Macrophages CD163-lo	Healthy	Discovery	4331	113	17	63
+released	Macrophages CD163-lo	Healthy	Replication	4540	117	25	69
+released	Macrophages ITGA4+	CD_inflamed	Discovery	2939	29	119	56
+released	Macrophages ITGA4+	CD_inflamed	Replication	3745	35	128	65
+released	Macrophages ITGA4+	CD_uninflamed	Discovery	1376	28	74	44
+released	Macrophages ITGA4+	CD_uninflamed	Replication	1140	19	30	32
+released	Macrophages ITGA4+	Healthy	Discovery	1445	110	33	30
+released	Macrophages ITGA4+	Healthy	Replication	1653	115	36	27
+released	Monocytes S100A8/9+	CD_inflamed	Discovery	3469	25	44	2
+released	Monocytes S100A8/9+	CD_inflamed	Replication	6967	31	44	3
+released	Monocytes S100A8/9+	CD_uninflamed	Discovery	649	21	14	0
+released	Monocytes S100A8/9+	CD_uninflamed	Replication	850	13	4	1
+released	Monocytes S100A8/9+	Healthy	Discovery	222	54	0	0
+released	Monocytes S100A8/9+	Healthy	Replication	339	66	1	0
+released	Monocytes SOD2+	CD_inflamed	Discovery	1340	15	8	0
+released	Monocytes SOD2+	CD_inflamed	Replication	711	23	2	0
+released	Monocytes SOD2+	CD_uninflamed	Discovery	85	8	3	0
+released	Monocytes SOD2+	CD_uninflamed	Replication	123	3	0	0
+released	Monocytes SOD2+	Healthy	Discovery	49	6	0	0
+released	Monocytes SOD2+	Healthy	Replication	113	9	0	0
+strict	Fibroblasts	CD_inflamed	Discovery	648	29	55	7
+strict	Fibroblasts	CD_inflamed	Replication	1176	34	79	21
+strict	Fibroblasts	CD_uninflamed	Discovery	1048	28	52	3
+strict	Fibroblasts	CD_uninflamed	Replication	889	19	50	7
+strict	Fibroblasts	Healthy	Discovery	1961	108	45	7
+strict	Fibroblasts	Healthy	Replication	1496	111	36	5
+strict	Macrophages CCL3/4+ CXCL9/10+	CD_inflamed	Discovery	970	23	25	5
+strict	Macrophages CCL3/4+ CXCL9/10+	CD_inflamed	Replication	859	28	23	4
+strict	Macrophages CCL3/4+ CXCL9/10+	CD_uninflamed	Discovery	65	11	3	0
+strict	Macrophages CCL3/4+ CXCL9/10+	CD_uninflamed	Replication	97	10	4	0
+strict	Macrophages CCL3/4+ CXCL9/10+	Healthy	Discovery	222	16	3	1
+strict	Macrophages CCL3/4+ CXCL9/10+	Healthy	Replication	104	18	2	0
+strict	Macrophages CD163-hi	CD_inflamed	Discovery	1151	29	87	50
+strict	Macrophages CD163-hi	CD_inflamed	Replication	1709	35	65	71
+strict	Macrophages CD163-hi	CD_uninflamed	Discovery	1349	28	50	34
+strict	Macrophages CD163-hi	CD_uninflamed	Replication	1131	19	52	33
+strict	Macrophages CD163-hi	Healthy	Discovery	2458	111	54	36
+strict	Macrophages CD163-hi	Healthy	Replication	2202	114	64	51
+strict	Macrophages CD163-lo	CD_inflamed	Discovery	2785	29	45	45
+strict	Macrophages CD163-lo	CD_inflamed	Replication	3640	35	43	67
+strict	Macrophages CD163-lo	CD_uninflamed	Discovery	2224	28	24	29
+strict	Macrophages CD163-lo	CD_uninflamed	Replication	1605	18	11	31
+strict	Macrophages CD163-lo	Healthy	Discovery	3944	113	17	60
+strict	Macrophages CD163-lo	Healthy	Replication	4054	115	19	67
+strict	Macrophages ITGA4+	CD_inflamed	Discovery	2840	29	110	52
+strict	Macrophages ITGA4+	CD_inflamed	Replication	3624	35	118	63
+strict	Macrophages ITGA4+	CD_uninflamed	Discovery	1336	28	72	44
+strict	Macrophages ITGA4+	CD_uninflamed	Replication	1097	19	29	31
+strict	Macrophages ITGA4+	Healthy	Discovery	1377	109	32	29
+strict	Macrophages ITGA4+	Healthy	Replication	1593	114	33	26
+strict	Monocytes S100A8/9+	CD_inflamed	Discovery	3253	25	43	2
+strict	Monocytes S100A8/9+	CD_inflamed	Replication	6237	31	41	2
+strict	Monocytes S100A8/9+	CD_uninflamed	Discovery	576	21	14	0
+strict	Monocytes S100A8/9+	CD_uninflamed	Replication	762	13	3	1
+strict	Monocytes S100A8/9+	Healthy	Discovery	210	53	0	0
+strict	Monocytes S100A8/9+	Healthy	Replication	326	64	0	0
+strict	Monocytes SOD2+	CD_inflamed	Discovery	1111	15	8	0
+strict	Monocytes SOD2+	CD_inflamed	Replication	631	22	2	0
+strict	Monocytes SOD2+	CD_uninflamed	Discovery	73	8	2	0
+strict	Monocytes SOD2+	CD_uninflamed	Replication	101	3	0	0
+strict	Monocytes SOD2+	Healthy	Discovery	49	6	0	0
+strict	Monocytes SOD2+	Healthy	Replication	111	9	0	0

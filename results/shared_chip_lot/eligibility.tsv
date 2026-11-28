@@ -1,0 +1,7 @@
+label_code	cohort	n_reference	n_test	n_lots	rank	residual_df	tested_genes	status
+cd163_hi	Discovery	17	11	7	10	18	8534	fit
+cd163_hi	Replication	22	18	9	12	28	8355	fit
+cd163_lo	Discovery	29	16	9	12	33	1416	fit
+cd163_lo	Replication	42	16	9	12	46	1545	fit
+itga4	Discovery	8	9	5	8	9	8358	fit
+itga4	Replication	14	13	7	10	17	8631	fit
