@@ -1,0 +1,103 @@
+programme	weight	n_terms	n_genes	old39	new39
+Hallmark: Interferon Alpha Response	10.0	1	31	EPSTI1, IRF1	CASP1, EPSTI1, IRF1
+Hallmark: Interferon Gamma Response	10.0	1	73	EPSTI1, IRF1, PTPN2	CASP1, CASP4, EPSTI1, IRF1, NLRC5, PTPN2, STAT1
+Reactome: Signaling by Interleukins	8.75	1	69	CUL1, CXCL1, IL6ST, MCL1, PTPN2	CASP1, CXCL1, LCP1, LYN, NLRC5, PTPN2, STAT1, TIMP1, TNFRSF1B
+Reactome: Neutrophil Degranulation	7.91	1	76	CXCL1, FCGR2A, PTPRC	CTSB, CTSC, CXCL1, FCGR2A, SERPINA1, TNFRSF1B
+Hallmark: Complement	7.77	1	43	CXCL1, IRF1	CASP1, CASP4, CTSB, CTSC, CTSL, CXCL1, IRF1, LYN, SERPINA1, TIMP1
+Hallmark: Allograft Rejection	7.28	1	35	PRKCB, PTPRC	LYN, PRKCB, SRGN, STAT1, TIMP1
+Hallmark: TNF-alpha Signaling via NF-kB	6.88	1	51	CXCL1, IL6ST, IRF1, LITAF, MCL1	CXCL1, IRF1, LITAF
+Hallmark: Inflammatory Response	6.79	1	42	IRF1	IRF1, LYN, TIMP1, TNFRSF1B
+KEGG: Phagosome	6.67	2	23	FCGR2A	CTSL, FCGR2A, FCGR3A, LY96
+Hallmark: IL-6/JAK/STAT3 Signaling	5.2	1	25	CXCL1, IL6ST, IRF1, PTPN2	CXCL1, IRF1, PTPN2, STAT1, TNFRSF1B
+Reactome: Nuclear Events Mediated by NFE2L2	5.0	3	25	CUL1	
+Reactome: ER-Phagosome Pathway	4.97	1	5		LY96
+Reactome: Interferon Signaling	4.61	3	34	IRF1, PTPN2	IRF1, PTPN2, STAT1
+Reactome: Signaling by the B Cell Receptor (BCR)	4.61	2	8	CUL1, FKBP1A, PRKCB	FKBP1A, LYN, PRKCB
+Reactome: GSK3B and BTRC CUL1-mediated-degradation of NFE2L2	4.15	4	9	CUL1	STAT1
+KEGG: NOD-like receptor signaling pathway	4.15	1	30	CXCL1	CASP1, CASP4, CTSB, CXCL1, STAT1
+Reactome: TNFR2 Non-Canonical NF-kB Pathway	4.05	1	7	CUL1	TNFRSF1B, TNFSF13B
+Reactome: Transcriptional Regulation by RUNX3	4.05	1	5		
+Reactome: Activation of NF-kappaB in B Cells	4.05	1	3	CUL1, PRKCB	PRKCB
+Reactome: Cellular Response to Hypoxia	4.05	2	5		
+Reactome: Interleukin-4 and Interleukin-13 Signaling	4.0	1	21	MCL1	STAT1, TIMP1, TNFRSF1B
+KEGG: Antigen processing and presentation	3.97	1	4		CTSB, CTSL
+Reactome: Hemostasis	3.85	2	56	IRF1, PRKCB	IRF1, LYN, PRKCB, SERPINA1, SRGN, TIMP1
+Reactome: Programmed Cell Death	3.85	2	21	IRF1	CASP1, CASP4, IRF1, LY96
+Reactome: Transcriptional Regulation by RUNX2	3.81	1	8	CUL1	STAT1
+Reactome: Regulation of mRNA Stability by Proteins That Bind AU-rich Elements	3.69	1	4		
+Reactome: Interleukin-1 Signaling	3.62	2	13	CUL1, PTPN2	CASP1, NLRC5, PTPN2
+Reactome: Regulation of Actin Dynamics for Phagocytic Cup Formation	3.56	9	30	FCGR2A	CASP1, FCGR2A, FCGR3A, LYN
+Reactome: FCERI Mediated NF-kB Activation	3.49	5	10	CUL1	LYN
+Reactome: Platelet Degranulation	3.38	2	18	PRKCB	PRKCB, SERPINA1, SRGN, TIMP1
+Hallmark: Apoptosis	3.34	1	30	IRF1, MCL1	CASP1, CASP4, IRF1, TIMP1
+Hallmark: KRAS Signaling Up	3.34	1	26		LCP1, LY96, TNFRSF1B
+Reactome: Gene and Protein Expression by JAK-STAT Signaling After Interleukin-12 Stimulation	3.3	3	22	IL6ST	LCP1, STAT1
+KEGG: Salmonella infection	3.26	2	44	FCGR2A, PTPRC	CASP1, CASP4, FCGR2A, LY96
+Reactome: Regulation of Expression of SLITs and ROBOs	3.06	2	7		
+KEGG: Lysosome	2.92	1	26	LITAF	CTSB, CTSC, CTSL, LITAF
+GO_BP: Response to Interferon-Beta [GO:0035456]	2.91	2	11	IRF1	IRF1, STAT1
+Reactome: RAF MAP Kinase Cascade	2.88	3	18	IL6ST	
+Reactome: TCR Signaling	2.86	1	8	CUL1, PTPRC	
+Reactome: UCH Proteinases	2.85	1	3		
+Hallmark: PI3K/AKT/mTOR  Signaling	2.82	1	18	PRKCB	PRKCB
+Reactome: Signaling by NOTCH	2.79	1	9	CUL1	STAT1
+Reactome: Transcriptional Regulation by RUNX1	2.79	1	14	PRKCB	CTSL, PRKCB
+KEGG: Protein processing in endoplasmic reticulum	2.77	2	26	CUL1	
+Reactome: Deubiquitination	2.72	1	16		
+Reactome: Diseases of Signal Transduction by Growth Factor Receptors and Second Messengers	2.7	1	36	CUL1, FKBP1A, MCL1	FKBP1A, LYN, STAT1
+GO_BP: Cellular Response to Cytokine Stimulus [GO:0071345]	2.68	1	45	IL6ST, IRF1	CASP1, IRF1, STAT1
+Reactome: TCF Dependent Signaling in Response to WNT	2.59	2	12	CUL1, PRKCB	PRKCB
+Reactome: Beta-catenin Independent WNT Signaling	2.58	1	7	PRKCB	PRKCB
+Hallmark: IL-2/STAT5 Signaling	2.46	1	29		TNFRSF1B
+Reactome: ROS and RNS Production in Phagocytes	2.42	1	3		
+Reactome: Class I MHC Mediated Antigen Processing & Presentation	2.32	1	32	CUL1	CTSL, LY96
+Reactome: Detoxification of Reactive Oxygen Species	2.22	1	7		
+KEGG: Th17 cell differentiation	2.22	1	13	IL6ST	STAT1
+KEGG: Complement and coagulation cascades	2.21	1	12		SERPINA1
+KEGG: Rheumatoid arthritis	2.21	1	11	CXCL1	CTSL, CXCL1, TNFSF13B
+GO_BP: Positive Regulation of Defense Response [GO:0031349]	2.17	3	30	IL6ST	CASP1, CASP4, LY96
+GO_BP: Response to Type II Interferon [GO:0034341]	2.17	2	20	IRF1	CASP1, IRF1, STAT1
+GO_BP: Cellular Response to Lipopolysaccharide [GO:0071222]	2.13	4	45		CASP1, CASP4, LY96, LYN, TNFRSF1B
+GO_BP: Response to Cytokine [GO:0034097]	2.13	1	26	IL6ST, MCL1	STAT1, TIMP1
+KEGG: Necroptosis	2.09	1	24		CASP1, STAT1
+Reactome: Regulation of IFNA IFNB Signaling	2.06	1	5		STAT1
+Reactome: Ub-specific Processing Proteases	2.06	1	5		
+KEGG: Legionellosis	2.03	1	8	CXCL1	CASP1, CXCL1
+KEGG: Tuberculosis	2.03	1	21	FCGR2A	FCGR2A, FCGR3A, STAT1
+GO_BP: Negative Regulation of T Cell Activation [GO:0050868]	1.99	1	13		
+KEGG: Lipid and atherosclerosis	1.98	1	26	CXCL1	CASP1, CXCL1, LY96, LYN
+KEGG: Osteoclast differentiation	1.98	1	20	FCGR2A	FCGR2A, FCGR3A, STAT1
+Reactome: Binding and Uptake of Ligands by Scavenger Receptors	1.94	1	4		
+Reactome: PTEN Regulation	1.91	3	15		
+KEGG: Vibrio cholerae infection	1.88	1	7		
+Reactome: Iron Uptake and Transport	1.78	1	8	CUL1	
+Reactome: Immunoregulatory Interactions Between a Lymphoid and a non-Lymphoid Cell	1.74	1	16		FCGR3A
+Reactome: Chaperonin-mediated Protein Folding	1.73	2	15		
+Reactome: Disorders of Transmembrane Transporters	1.71	1	4		
+Reactome: Signaling by Receptor Tyrosine Kinases	1.7	1	39	PRKCB, PTPN2	LYN, PRKCB, PTPN2, STAT1
+KEGG: Primary immunodeficiency	1.7	1	4	PTPRC	
+GO_BP: Positive Regulation of Peptidyl-Tyrosine Phosphorylation [GO:0050731]	1.66	1	10		
+Reactome: HSP90 Chaperone Cycle for Steroid Hormone Receptors (SHR) in the Presence of Ligand	1.63	1	7		
+Reactome: Glycosphingolipid Metabolism	1.62	1	8		
+Reactome: Neddylation	1.61	1	18	CUL1	
+GO_BP: Regulation of Innate Immune Response [GO:0045088]	1.6	1	16	IRF1	IRF1
+Reactome: FCGR Activation	1.6	1	4	FCGR2A	FCGR2A, FCGR3A, LYN
+Reactome: STAT3 Nuclear Events Downstream of ALK Signaling	1.6	1	5		
+GO_BP: Negative Regulation of Apoptotic Process [GO:0043066]	1.55	2	44	CPEB4, IL6ST, MCL1	CPEB4
+Reactome: Post-translational Protein Phosphorylation	1.53	2	10		SERPINA1, TIMP1
+KEGG: Cytokine-cytokine receptor interaction	1.51	1	24	CXCL1, IL6ST	CXCL1, TNFRSF1B, TNFSF13B
+KEGG: Fluid shear stress and atherosclerosis	1.51	1	15		CTSL
+KEGG: Leishmaniasis	1.5	1	11	FCGR2A, PRKCB	FCGR2A, FCGR3A, PRKCB, STAT1
+Reactome: trans-Golgi Network Vesicle Budding	1.5	1	14		
+GO_BP: Negative Regulation of Innate Immune Response [GO:0045824]	1.49	3	14	PTPN2	NLRC5, PTPN2
+Reactome: RHO GTPases Activate IQGAPs	1.49	1	6		
+GO_BP: Positive Regulation of Cytokine-Mediated Signaling Pathway [GO:0001961]	1.42	1	10		CASP1, CASP4, NLRC5
+Reactome: Asparagine N-linked Glycosylation	1.42	1	35		CTSC, SERPINA1
+GO_BP: Negative Regulation of Cytokine-Mediated Signaling Pathway [GO:0001960]	1.41	1	14	IL6ST, PTPN2, PTPRC	NLRC5, PTPN2
+Reactome: Clathrin-mediated Endocytosis	1.4	1	16		
+Reactome: MHC Class II Antigen Presentation	1.4	1	16		CTSB, CTSC, CTSL
+GO_BP: Positive Regulation of Cytokine Production [GO:0001819]	1.38	1	37	IL6ST, IRF1, PTPRC	CASP1, IRF1
+GO_BP: Defense Response to Bacterium [GO:0042742]	1.37	1	9		CASP4
+KEGG: Apoptosis	1.37	1	19	MCL1	CTSB, CTSC, CTSL
+KEGG: Cell adhesion molecules	1.34	1	11	PTPRC	
+GO_BP: Intracellular Monoatomic Cation Homeostasis [GO:0030003]	1.33	1	17		

@@ -1,0 +1,40 @@
+ensembl_id	pick	symbol	gain	q	OT	consensus	consensus_dir	n_programmes	route	was_in_old39	programmes
+ENSG00000125347	1	IRF1	24.01	0.865	0.398	A_both_replicated	up	15	programme coverage	True	Hallmark: Interferon Alpha Response; Hallmark: Interferon Gamma Response; Hallmark: Complement; Hallmark: TNF-alpha Signaling via NF-kB
+ENSG00000143226	2	FCGR2A	14.873	0.82	0.36	A_both_replicated	up	8	programme coverage	True	Reactome: Neutrophil Degranulation; KEGG: Phagosome; Reactome: Regulation of Actin Dynamics for Phagocytic Cup Formation; KEGG: Salmonella infection
+ENSG00000175354	3	PTPN2	13.595	0.782	0.499	D_pydeseq2_breadth_only	up	8	programme coverage	True	Hallmark: Interferon Gamma Response; Reactome: Signaling by Interleukins; Hallmark: IL-6/JAK/STAT3 Signaling; Reactome: Interferon Signaling
+ENSG00000166501	4	PRKCB	11.264	0.706	0.331	B_both_significant	up	11	programme coverage	True	Hallmark: Allograft Rejection; Reactome: Signaling by the B Cell Receptor (BCR); Reactome: Activation of NF-kappaB in B Cells; Reactome: Hemostasis
+ENSG00000115415	5	STAT1	5.38	0.425	0.021	A_both_replicated	up	23	programme coverage	False	Hallmark: Interferon Gamma Response; Reactome: Signaling by Interleukins; Hallmark: Allograft Rejection; Hallmark: IL-6/JAK/STAT3 Signaling
+ENSG00000189067	6	LITAF	5.158	0.811	0.352	A_both_replicated	up	2	programme coverage	True	Hallmark: TNF-alpha Signaling via NF-kB; KEGG: Lysosome
+ENSG00000164733	7	CTSB	4.792	0.406	0.005	A_both_replicated	up	7	programme coverage	False	Reactome: Neutrophil Degranulation; Hallmark: Complement; KEGG: NOD-like receptor signaling pathway; KEGG: Antigen processing and presentation
+ENSG00000254087	8	LYN	3.719	0.405	0.004	A_both_replicated	up	13	programme coverage	False	Reactome: Signaling by Interleukins; Hallmark: Complement; Hallmark: Allograft Rejection; Hallmark: Inflammatory Response
+ENSG00000102524	9	TNFSF13B	3.343	0.43	0.026	A_both_replicated	up	3	programme coverage	False	Reactome: TNFR2 Non-Canonical NF-kB Pathway; KEGG: Rheumatoid arthritis; KEGG: Cytokine-cytokine receptor interaction
+ENSG00000133106	10	EPSTI1	3.127	0.5	0.086	A_both_replicated	up	2	programme coverage	True	Hallmark: Interferon Alpha Response; Hallmark: Interferon Gamma Response
+ENSG00000203747	11	FCGR3A	2.698	0.453	0.045	A_both_replicated	up	7	programme coverage	False	KEGG: Phagosome; Reactome: Regulation of Actin Dynamics for Phagocytic Cup Formation; KEGG: Tuberculosis; KEGG: Osteoclast differentiation
+ENSG00000196954	12	CASP4	2.32	0.402	0.002	A_both_replicated	up	10	programme coverage	False	Hallmark: Interferon Gamma Response; Hallmark: Complement; KEGG: NOD-like receptor signaling pathway; Reactome: Programmed Cell Death
+ENSG00000154589	13	LY96	2.251	0.212	0.01	D_pydeseq2_breadth_only	up	9	programme coverage	False	KEGG: Phagosome; Reactome: ER-Phagosome Pathway; Reactome: Programmed Cell Death; Hallmark: KRAS Signaling Up
+ENSG00000137752	14	CASP1	2.126	0.335	0.013	B_both_significant	up	19	programme coverage	False	Hallmark: Interferon Alpha Response; Hallmark: Interferon Gamma Response; Reactome: Signaling by Interleukins; Hallmark: Complement
+ENSG00000109861	15	CTSC	1.669	0.405	0.004	A_both_replicated	up	6	programme coverage	False	Reactome: Neutrophil Degranulation; Hallmark: Complement; KEGG: Lysosome; Reactome: Asparagine N-linked Glycosylation
+ENSG00000028137	16	TNFRSF1B	1.404	0.216	0.014	D_pydeseq2_breadth_only	up	10	programme coverage	False	Reactome: Signaling by Interleukins; Reactome: Neutrophil Degranulation; Hallmark: Inflammatory Response; Hallmark: IL-6/JAK/STAT3 Signaling
+ENSG00000122862	17	SRGN	1.286	0.418	0.015	A_both_replicated	up	3	programme coverage	False	Hallmark: Allograft Rejection; Reactome: Hemostasis; Reactome: Platelet Degranulation
+ENSG00000113742	18	CPEB4	1.232	0.796	0.339	A_both_replicated	up	1	programme coverage	True	GO_BP: Negative Regulation of Apoptotic Process [GO:0043066]
+ENSG00000135047	19	CTSL	1.092	0.223	0.02	D_pydeseq2_breadth_only	up	10	programme coverage	False	Hallmark: Complement; KEGG: Phagosome; KEGG: Antigen processing and presentation; KEGG: Lysosome
+ENSG00000197249	20	SERPINA1	1.077	0.235	0.03	D_pydeseq2_breadth_only	up	7	programme coverage	False	Reactome: Neutrophil Degranulation; Hallmark: Complement; Reactome: Hemostasis; Reactome: Platelet Degranulation
+ENSG00000140853	21	NLRC5	0.976	0.414	0.012	A_both_replicated	up	6	programme coverage	False	Hallmark: Interferon Gamma Response; Reactome: Signaling by Interleukins; Reactome: Interleukin-1 Signaling; GO_BP: Negative Regulation of Innate Immune Response [GO:0045824]
+ENSG00000163739	22	CXCL1	0.858	0.261	0.052	D_pydeseq2_breadth_only	up	10	programme coverage	True	Reactome: Signaling by Interleukins; Reactome: Neutrophil Degranulation; Hallmark: Complement; Hallmark: TNF-alpha Signaling via NF-kB
+ENSG00000136167	23	LCP1	0.829	0.325	0.004	B_both_significant	up	3	programme coverage	False	Reactome: Signaling by Interleukins; Hallmark: KRAS Signaling Up; Reactome: Gene and Protein Expression by JAK-STAT Signaling After Interleukin-12 Stimulation
+ENSG00000088832	24	FKBP1A	0.8	0.438	0.101	B_both_significant	up	2	programme coverage	True	Reactome: Signaling by the B Cell Receptor (BCR); Reactome: Diseases of Signal Transduction by Growth Factor Receptors and Second Messengers
+ENSG00000102265	25	TIMP1	0.678	0.233	0.028	D_pydeseq2_breadth_only	up	10	programme coverage	False	Reactome: Signaling by Interleukins; Hallmark: Complement; Hallmark: Allograft Rejection; Hallmark: Inflammatory Response
+ENSG00000100906	26	NFKBIA	0.0	0.72	0.514	E_pydeseq2_single_group	up	0	Open Targets score	True	
+ENSG00000109320	27	NFKB1	0.0	0.571	0.386	E_pydeseq2_single_group	up	0	Open Targets score	True	
+ENSG00000179583	28	CIITA	0.0	0.552	0.37	E_pydeseq2_single_group	down	0	Open Targets score	True	
+ENSG00000023516	29	AKAP11	0.0	0.537	0.357	E_pydeseq2_single_group	down	0	Open Targets score	True	
+ENSG00000026297	30	RNASET2	0.0	0.732	0.353	B_both_significant	down	0	Open Targets score	True	
+ENSG00000135899	31	SP110	0.0	0.526	0.348	E_pydeseq2_single_group	up	0	Open Targets score	True	
+ENSG00000114861	32	FOXP1	0.0	0.783	0.328	A_both_replicated	down	0	Open Targets score	True	
+ENSG00000005020	33	SKAP2	0.0	0.741	0.292	A_both_replicated	up	0	Open Targets score	True	
+ENSG00000150907	34	FOXO1	0.0	0.519	0.273	D_pydeseq2_breadth_only	down	0	Open Targets score	True	
+ENSG00000095794	35	CREM	0.0	0.35	0.197	E_pydeseq2_single_group	up	0	Open Targets score	True	
+ENSG00000162692	36	VCAM1	0.0	0.344	0.192	E_pydeseq2_single_group	up	0	Open Targets score	True	
+ENSG00000143546	37	S100A8	0.0	0.116	0.065	Z_none		0	Open Targets score	True	
+ENSG00000163220	38	S100A9	0.0	0.196	0.065	E_pydeseq2_single_group	up	0	Open Targets score	True	
+ENSG00000171051	39	FPR1	0.0	0.185	0.056	E_pydeseq2_single_group	up	0	Open Targets score	True	

@@ -1,0 +1,151 @@
+ensembl_id	reservoir_rank	symbol	consensus	consensus_dir	atlas_score	P	ot_max	druggability_flag	lr_family_proxy	fm_visibility	focus_best	go_programmes	F_up_labels	F_down_labels	S_up_groups	S_down_groups
+ENSG00000203747	1	FCGR3A	A_both_replicated	up	1.0	0.404	0.083	clinical_precedence		strong	MONO	13	cd163_hi;cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000105835	2	NAMPT	A_both_replicated	up	1.0	0.407	0.096	clinical_precedence	ligand	strong	MONO	5	cd163_hi;cd163_lo		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000120217	3	CD274	A_both_replicated	up	0.975	0.718	0.39	clinical_precedence	ligand	strong	MONO	11	cd163_hi;itga4		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000137193	4	PIM1	A_both_replicated	up	0.958	0.425	0.095	clinical_precedence		strong	MONO	8	cd163_hi;itga4		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000262406	5	MMP12	A_both_replicated	up	1.0	0.373	0.069	clinical_precedence		strong	MAC	3	cd163_hi;cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000203710	6	CR1	A_both_replicated	up	0.914	0.315	0.035	clinical_precedence		strong	MONO	9	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo	
+ENSG00000117228	7	GBP1	A_both_replicated	up	0.9	0.43	0.071	druggable_predicted		strong	MONO	8	cd163_hi;cd163_lo;fibro;itga4		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000115415	8	STAT1	A_both_replicated	up	0.9	0.493	0.132	druggable_predicted		strong	MONO	35	cd163_hi;cd163_lo;fibro;itga4		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000154451	9	GBP5	A_both_replicated	up	0.9	0.439	0.103	druggable_predicted		strong	MONO	12	cd163_hi;itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000197646	10	PDCD1LG2	A_both_replicated	up	0.892	0.347	0.052	clinical_precedence	ligand	weak	MAC	7	cd163_hi;itga4		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000109861	11	CTSC	A_both_replicated	up	0.872	0.286	0.02	clinical_precedence		strong	MAC	7	cd163_hi;cd163_lo;itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000196954	12	CASP4	A_both_replicated	up	0.859	0.367	0.063	clinical_precedence		strong	MONO	13	fibro		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000137801	13	THBS1	A_both_replicated	up	0.854	0.384	0.075	druggable_predicted	ligand	strong	FIB	10	fibro		Fibroblasts;Macrophages ITGA4+	
+ENSG00000254087	14	LYN	A_both_replicated	up	0.842	0.328	0.044	clinical_precedence		strong	MONO	29	cd163_hi;itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000148154	15	UGCG	A_both_replicated	up	0.954	0.282	0.017	clinical_precedence		strong	FIB	1	cd163_hi;fibro;itga4		Fibroblasts;Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000002549	16	LAP3	A_both_replicated	up	0.943	0.259	0.012	clinical_precedence		strong	MAC	3	cd163_hi;cd163_lo;fibro;itga4		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000113368	17	LMNB1	A_both_replicated	up	0.814	0.28	0.016	druggable_predicted		strong	MONO	9	cd163_hi;itga4		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000197405	18	C5AR1	A_both_replicated	up	0.9	0.31	0.033	clinical_precedence	receptor	strong	MONO	4	cd163_hi		Macrophages CD163-hi	
+ENSG00000156587	19	UBE2L6	A_both_replicated	up	0.802	0.265	0.017	druggable_predicted		strong	MONO	7	cd163_hi;cd163_lo;itga4		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000196396	20	PTPN1	A_both_replicated	up	0.798	0.365	0.07	druggable_predicted		strong	MAC	13	cd163_hi;itga4		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000102524	21	TNFSF13B	A_both_replicated	up	0.855	0.454	0.111	clinical_precedence	ligand	strong	MONO	3	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000146070	22	PLA2G7	A_both_replicated	up	0.938	0.354	0.057	clinical_precedence		strong	MAC	4	cd163_hi;itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000112096	23	SOD2	A_both_replicated	up	0.787	0.25				strong	MONO	13	cd163_hi		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo	
+ENSG00000025708	24	TYMP	A_both_replicated	up	0.934	0.273	0.012	clinical_precedence		strong	MAC	0	cd163_hi;cd163_lo;itga4		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000171408	25	PDE7B	A_both_replicated	down	0.925	0.546	0.102	clinical_precedence		strong	FIB	0		cd163_hi		Macrophages CD163-hi
+ENSG00000157168	26	NRG1	B_both_significant	up	0.772	0.277	0.039	druggable_predicted	ligand	strong	FIB	9	itga4		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000082397	27	EPB41L3	A_both_replicated	up	0.875	0.256	0.004	druggable_predicted		strong	MAC	1	cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000079215	28	SLC1A3	A_both_replicated	up	0.785	0.257	0.019	druggable_predicted		weak	MONO	4	cd163_hi		Macrophages CD163-hi	
+ENSG00000152284	29	TCF7L1	A_both_replicated	up	0.75	0.25				strong	FIB	8	cd163_hi		Macrophages CD163-hi	
+ENSG00000140853	30	NLRC5	A_both_replicated	up	0.749	0.293	0.023	unknown		strong	MONO	10	cd163_hi		Fibroblasts;Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000183087	31	GAS6	B_both_significant	up	0.738	0.218	0.009	clinical_precedence	ligand	weak	FIB	10	cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000100300	32	TSPO	B_both_significant	up	0.885	0.408	0.106	clinical_precedence		strong	MONO	0	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000182541	33	LIMK2	A_both_replicated	up	0.765	0.281	0.017	druggable_predicted		strong	MONO	4	cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000188313	34	PLSCR1	A_both_replicated	up	0.793	0.25		druggable_predicted		strong	MONO	11	cd163_hi;itga4		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000182389	35	CACNB4	A_both_replicated	down	0.881	0.435	0.06	clinical_precedence		weak	MAC	0		cd163_hi;itga4		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000196218	36	RYR1	A_both_replicated	down	0.881	0.253	0.002	clinical_precedence		weak	MAC	0		cd163_hi;itga4		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000164733	37	CTSB	A_both_replicated	up	0.79	0.312	0.033	druggable_predicted		strong	MAC	7	cd163_hi;cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000104312	38	RIPK2	A_both_replicated	up	0.728	0.718	0.382	druggable_predicted		strong	MONO	18	cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000138755	39	CXCL9	B_both_significant	up	0.848	0.412	0.109	druggable_predicted	ligand	strong	MAC	5	cd163_hi;cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000117450	40	PRDX1	A_both_replicated	up	0.757	0.421	0.104	druggable_predicted		strong	MAC	5	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000137752	41	CASP1	B_both_significant	up	0.724	0.394	0.1	clinical_precedence		strong	MONO	21	itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000019991	42	HGF	A_both_replicated	up	0.873	0.448	0.107	clinical_precedence	ligand	strong	FIB	0	fibro		Fibroblasts	
+ENSG00000168329	43	CX3CR1	A_both_replicated	down	0.872	0.404	0.083	druggable_predicted	receptor	weak	MAC	0		cd163_hi;itga4		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000067560	44	RHOA	A_both_replicated	up	0.72	0.538	0.137	druggable_predicted		strong	MONO	26	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000140859	45	KIFC3	A_both_replicated	up	0.81	0.25	0.002	druggable_predicted		weak	FIB	2	cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000168899	46	VAMP5	A_both_replicated	up	0.869	0.329	0.052	druggable_predicted		strong	MAC	1	cd163_hi;cd163_lo		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000164116	47	GUCY1A1	A_both_replicated	down	0.866	0.253	0.003	clinical_precedence		strong	MAC	0		cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+
+ENSG00000104921	48	FCER2	A_both_replicated	down	0.865	0.283	0.064	clinical_precedence		weak	MAC	0		cd163_hi		Macrophages CD163-hi
+ENSG00000162512	49	SDC3	A_both_replicated	up	0.832	0.25	0.005	druggable_predicted	receptor	weak	MAC	3	cd163_hi;itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000075223	50	SEMA3C	A_both_replicated	down	0.856	0.262	0.007	druggable_predicted	ligand	weak	FIB	0		cd163_hi;itga4		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000179639	51	FCER1A	A_both_replicated	down	0.85	0.426	0.095	druggable_predicted		strong	MAC	0		cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000109099	52	PMP22	A_both_replicated	up	0.85	0.25	0.003	druggable_predicted		strong	FIB	1	itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000135916	53	ITM2C	A_both_replicated	down	0.85	0.25	0.012	druggable_predicted		strong	FIB	0		cd163_hi;cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+
+ENSG00000103313	54	MEFV	A_both_replicated	up	0.844	0.451	0.108	druggable_predicted		strong	MONO	9	cd163_hi;itga4		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000118564	55	FBXL5	A_both_replicated	up	0.694	0.238		druggable_predicted		strong	MONO	7	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo	
+ENSG00000138119	56	MYOF	A_both_replicated	up	0.844	0.25		druggable_predicted		strong	FIB	0	cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000120658	57	ENOX1	A_both_replicated	down	0.844	0.403	0.156	druggable_predicted		strong	FIB	0		cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000185896	58	LAMP1	A_both_replicated	up	0.842	0.271	0.019	druggable_predicted		strong	MONO	4	cd163_hi;cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo	
+ENSG00000188820	59	CALHM6	A_both_replicated	up	0.84	0.396	0.182	druggable_predicted		strong	MAC	0	cd163_hi;itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000135821	60	GLUL	A_both_replicated	up	0.808	0.26	0.005	druggable_predicted		strong	MONO	2	cd163_hi;cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000166068	61	SPRED1	B_both_significant	up	0.717	0.2		druggable_predicted		strong	MAC	6	cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo	
+ENSG00000204577	62	LILRB3	A_both_replicated	up	0.806	0.73	0.388	druggable_predicted	receptor	strong	MONO	3	cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000148680	63	HTR7	A_both_replicated	down	0.835	0.275	0.013	clinical_precedence		strong	MAC	0		cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000143110	64	C1orf162	A_both_replicated	up	0.834	0.25	0.002	druggable_predicted		strong	MAC	0	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000167601	65	AXL	A_both_replicated	down	0.832	0.405	0.084	clinical_precedence	receptor	strong	MAC	0		cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000135074	66	ADAM19	A_both_replicated	down	0.825	0.304	0.029	druggable_predicted		strong	MAC	0		cd163_hi		Macrophages CD163-hi
+ENSG00000185532	67	PRKG1	A_both_replicated	down	0.825	0.355	0.043	druggable_predicted		strong	FIB	0		cd163_hi		Macrophages CD163-hi
+ENSG00000101160	68	CTSZ	A_both_replicated	up	0.763	0.332	0.053	druggable_predicted		strong	MAC	6	cd163_hi;cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo	
+ENSG00000076356	69	PLXNA2	A_both_replicated	down	0.822	0.163	0.006	druggable_predicted	receptor	weak	FIB	0		cd163_hi		Macrophages CD163-hi
+ENSG00000156273	70	BACH1	A_both_replicated	up	0.757	0.325	0.041	druggable_predicted		strong	MONO	3	cd163_hi		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000197992	71	CLEC9A	A_both_replicated	down	0.81	0.299	0.026	druggable_predicted		weak	MAC	0		cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000152672	72	CLEC4F	A_both_replicated	down	0.81	0.396	0.079	druggable_predicted		weak	MAC	0		cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000077238	73	IL4R	A_both_replicated	up	0.78	0.668	0.12	clinical_precedence	receptor	strong	MONO	12	cd163_hi		Macrophages CD163-hi	
+ENSG00000143387	74	CTSK	A_both_replicated	up	0.806	0.284	0.028	clinical_precedence		strong	FIB	0	fibro		Fibroblasts	
+ENSG00000221963	75	APOL6	A_both_replicated	up	0.805	0.25	0.002	druggable_predicted		strong	MONO	1	cd163_hi		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000121064	76	SCPEP1	A_both_replicated	up	0.803	0.25		druggable_predicted		strong	FIB	0	cd163_hi;cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo	
+ENSG00000144136	77	SLC20A1	A_both_replicated	up	0.802	0.243	0.004	druggable_predicted		strong	MAC	2	cd163_hi;itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000128602	78	SMO	A_both_replicated	down	0.8	0.284	0.018	clinical_precedence		weak	FIB	0		cd163_hi		Macrophages CD163-hi
+ENSG00000183780	79	SLC35F3	A_both_replicated	down	0.8	0.259	0.005	druggable_predicted		strong	FIB	0		fibro		Macrophages CD163-hi
+ENSG00000134470	80	IL15RA	A_both_replicated	up	0.798	0.397	0.032	clinical_precedence	receptor	weak	FIB	2	fibro		Fibroblasts;Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000011422	81	PLAUR	A_both_replicated	up	0.797	0.428	0.097	druggable_predicted		strong	MONO	9	cd163_hi		Macrophages CD163-hi	
+ENSG00000131871	82	SELENOS	A_both_replicated	up	0.737	0.418	0.091	druggable_predicted		strong	FIB	7	cd163_hi		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo	
+ENSG00000107562	83	CXCL12	B_both_significant	down	0.796	0.402	0.103	clinical_precedence	ligand	strong	FIB	0		cd163_hi		Fibroblasts;Macrophages CD163-hi
+ENSG00000118985	84	ELL2	A_both_replicated	up	0.795	0.373	0.078	unknown		strong	MONO	0	cd163_hi		Fibroblasts;Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000155307	85	SAMSN1	A_both_replicated	up	0.794	0.259	0.006	druggable_predicted		strong	MONO	0	cd163_hi;cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000178719	86	GRINA	A_both_replicated	up	0.794	0.302	0.089	druggable_predicted		strong	MONO	2	cd163_hi;cd163_lo;itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000182871	87	COL18A1	A_both_replicated	up	0.792	0.424	0.095	clinical_precedence	ligand	strong	FIB	0	fibro		Fibroblasts	
+ENSG00000122862	88	SRGN	A_both_replicated	up	0.792	0.278	0.016	druggable_predicted		strong	MONO	5	cd163_hi;itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000142871	89	CYR61	A_both_replicated	up	0.791	0.407	0.085	druggable_predicted		strong	FIB	0	fibro		Fibroblasts	
+ENSG00000177556	90	ATOX1	A_both_replicated	up	0.791	0.32	0.047	druggable_predicted		strong	MAC	3	cd163_hi;itga4		Fibroblasts;Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000100342	91	APOL1	A_both_replicated	up	0.701	0.391	0.078	druggable_predicted		weak	MONO	3	cd163_hi		Fibroblasts;Macrophages CD163-hi	
+ENSG00000197081	92	IGF2R	A_both_replicated	up	0.73	0.287	0.02	druggable_predicted		strong	MONO	6	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000005249	93	PRKAR2B	B_both_significant	up	0.64	0.2	0.002	druggable_predicted		strong	FIB	9	cd163_hi		Macrophages CD163-hi	
+ENSG00000128335	94	APOL2	A_both_replicated	up	0.786	0.238		druggable_predicted		strong	MONO	0	cd163_hi		Fibroblasts;Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000088832	95	FKBP1A	B_both_significant	up	0.726	0.626	0.376	clinical_precedence		strong	MONO	3	itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000059804	96	SLC2A3	B_both_significant	up	0.785	0.211	0.015	druggable_predicted		strong	MONO	4	cd163_hi		Fibroblasts;Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000162645	97	GBP2	A_both_replicated	up	0.783	0.43	0.061	druggable_predicted		strong	MONO	16	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000053918	98	KCNQ1	A_both_replicated	down	0.783	0.382	0.072	clinical_precedence		weak	MAC	0		cd163_hi		Macrophages CD163-hi
+ENSG00000162654	99	GBP4	A_both_replicated	up	0.782	0.265	0.018	druggable_predicted		strong	MONO	10	itga4		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000171105	100	INSR	A_both_replicated	down	0.777	0.528	0.121	clinical_precedence	receptor	weak	FIB	0		cd163_hi		Macrophages CD163-hi
+ENSG00000144366	101	GULP1	A_both_replicated	down	0.775	0.25				strong	FIB	0		cd163_hi		Fibroblasts;Macrophages CD163-hi
+ENSG00000163563	102	MNDA	A_both_replicated	up	0.744	0.26	0.032	druggable_predicted		strong	MONO	4	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000050767	103	COL23A1	B_both_significant	up	0.772	0.204	0.007	druggable_predicted	ligand	strong	FIB	0	cd163_hi		Macrophages CD163-hi	
+ENSG00000138496	104	PARP9	A_both_replicated	up	0.742	0.275	0.023	unknown		strong	MONO	5	cd163_hi;fibro;itga4		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000136048	105	DRAM1	A_both_replicated	up	0.772	0.308	0.033	druggable_predicted		strong	FIB	1	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo	
+ENSG00000166741	106	NNMT	A_both_replicated	up	0.772	0.335	0.048	druggable_predicted		strong	FIB	0	fibro		Fibroblasts	
+ENSG00000057252	107	SOAT1	A_both_replicated	up	0.77	0.425	0.094	clinical_precedence		strong	MAC	1	cd163_hi		Macrophages CD163-hi	
+ENSG00000135636	108	DYSF	A_both_replicated	up	0.769	0.315	0.035	druggable_predicted		strong	MONO	0	cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000187116	109	LILRA5	B_both_significant	up	0.765	0.282	0.042	druggable_predicted	receptor	strong	MONO	7	cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000124942	110	AHNAK	A_both_replicated	down	0.762	0.25				strong	FIB	0		cd163_hi;itga4		Fibroblasts;Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000133321	111	RARRES3	A_both_replicated	up	0.762	0.268	0.022	druggable_predicted		strong	FIB	0	itga4		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000159363	112	ATP13A2	A_both_replicated	up	0.73	0.265	0.008	druggable_predicted		weak	MAC	2	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000166428	113	PLD4	A_both_replicated	down	0.759	0.25		druggable_predicted		weak	MAC	0		cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+
+ENSG00000155974	114	GRIP1	A_both_replicated	down	0.758	0.265	0.008	druggable_predicted		weak	FIB	0		cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+
+ENSG00000139832	115	RAB20	A_both_replicated	up	0.758	0.256	0.003	druggable_predicted		strong	MONO	0	cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000197971	116	MBP	A_both_replicated	down	0.755	0.332	0.044	druggable_predicted		strong	MONO	0		cd163_hi;itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+
+ENSG00000015133	117	CCDC88C	A_both_replicated	up	0.725	0.15				weak	FIB	2	cd163_hi		Fibroblasts;Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000166002	118	SMCO4	A_both_replicated	up	0.753	0.25				strong	MAC	0	cd163_hi;itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000177885	119	GRB2	B_both_significant	up	0.602	0.212	0.006	druggable_predicted		strong	MONO	24	itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000162493	120	PDPN	A_both_replicated	up	0.749	0.433	0.099	druggable_predicted		strong	FIB	0	fibro		Fibroblasts	
+ENSG00000144802	121	NFKBIZ	A_both_replicated	up	0.748	0.575	0.132	druggable_predicted		strong	MONO	4	cd163_hi;itga4		Macrophages CD163-hi	
+ENSG00000047579	122	DTNBP1	A_both_replicated	up	0.748	0.277	0.014	druggable_predicted		strong	MONO	1	cd163_hi;itga4		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000230989	123	HSBP1	B_both_significant	up	0.596	0.53	0.329	unknown		strong	FIB	8	cd163_hi;itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000143924	124	EML4	B_both_significant	up	0.74	0.219	0.01	clinical_precedence		strong	MONO	2	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo	
+ENSG00000196950	125	SLC39A10	A_both_replicated	down	0.74	0.264	0.007	druggable_predicted		strong	MAC	0		cd163_hi;itga4		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000176845	126	METRNL	A_both_replicated	up	0.738	0.322	0.039	druggable_predicted		weak	MAC	0	cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000142875	127	PRKACB	B_both_significant	down	0.736	0.207	0.004	clinical_precedence		strong	FIB	0		itga4		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000135298	128	ADGRB3	B_both_significant	down	0.735	0.207	0.004	druggable_predicted		strong	FIB	0		cd163_hi		Macrophages CD163-hi
+ENSG00000164684	129	ZNF704	A_both_replicated	down	0.735	0.25		unknown		weak	FIB	0		cd163_hi		Fibroblasts;Macrophages CD163-hi
+ENSG00000064601	130	CTSA	A_both_replicated	up	0.705	0.297	0.063	druggable_predicted		weak	MAC	5	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000176907	131	TCIM	A_both_replicated	up	0.73	0.25	0.005	druggable_predicted		strong	FIB	0	fibro		Fibroblasts	
+ENSG00000135643	132	KCNMB4	A_both_replicated	down	0.729	0.39	0.188	druggable_predicted		weak	MAC	0		cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000100336	133	APOL4	A_both_replicated	up	0.726	0.257	0.008	druggable_predicted		weak	MAC	0	cd163_hi		Macrophages CD163-hi	
+ENSG00000073331	134	ALPK1	A_both_replicated	up	0.725	0.404	0.084	druggable_predicted		strong	MONO	3	cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000002933	135	TMEM176A	B_both_significant	up	0.724	0.209	0.004	druggable_predicted		strong	FIB	1	cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+	
+ENSG00000144668	136	ITGA9	A_both_replicated	down	0.724	0.25		druggable_predicted	receptor	strong	MAC	0		cd163_hi		Macrophages CD163-hi
+ENSG00000082781	137	ITGB5	A_both_replicated	down	0.722	0.25			receptor	strong	MAC	0		cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000102575	138	ACP5	B_both_significant	up	0.692	0.312	0.039	druggable_predicted		strong	MAC	3	cd163_hi;cd163_lo;itga4		Macrophages CD163-hi;Macrophages CD163-lo	
+ENSG00000163823	139	CCR1	B_both_significant	up	0.72	0.692	0.375	clinical_precedence	receptor	strong	MONO	2	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo	
+ENSG00000064763	140	FAR2	B_both_significant	down	0.72	0.207	0.004	druggable_predicted		strong	MONO	0		cd163_hi		Macrophages ITGA4+
+ENSG00000140836	141	ZFHX3	A_both_replicated	down	0.719	0.325	0.041	unknown		strong	MAC	0		cd163_hi;itga4		Fibroblasts;Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000145287	142	PLAC8	A_both_replicated	up	0.718	0.302	0.028	druggable_predicted		strong	MAC	1	itga4		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000118596	143	SLC16A7	A_both_replicated	down	0.718	0.188	0.018	druggable_predicted		weak	FIB	0		cd163_hi		Macrophages CD163-hi
+ENSG00000196329	144	GIMAP5	A_both_replicated	up	0.718	0.411	0.054	druggable_predicted		weak	MAC	0	cd163_hi		Macrophages CD163-hi;Macrophages ITGA4+	
+ENSG00000198355	145	PIM3	B_both_significant	up	0.718	0.281	0.047	clinical_precedence		weak	MONO	2	cd163_hi		Fibroblasts;Macrophages CD163-hi	
+ENSG00000138413	146	IDH1	B_both_significant	up	0.717	0.404	0.282	clinical_precedence		weak	MAC	5	cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo	
+ENSG00000077063	147	CTTNBP2	A_both_replicated	down	0.716	0.25				strong	MAC	0		cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+
+ENSG00000161381	148	PLXDC1	A_both_replicated	down	0.716	0.25		druggable_predicted		weak	FIB	0		cd163_hi		Macrophages CD163-hi
+ENSG00000277443	149	MARCKS	B_both_significant	down	0.716	0.24	0.02	clinical_precedence		strong	MONO	0		itga4		Macrophages CD163-hi;Macrophages ITGA4+
+ENSG00000165997	150	ARL5B	A_both_replicated	up	0.715	0.343	0.126	druggable_predicted		strong	MONO	0	cd163_hi		Macrophages CD163-hi	

@@ -1,0 +1,101 @@
+symbol	atlas_visible	fm_visibility	lr_family_proxy	consensus	tier
+ITGA4	True	strong	receptor	E_pydeseq2_single_group	1 approved IBD mechanism
+IL12B	True	none	ligand	Z_none	1 approved IBD mechanism
+TNF	True	weak	ligand	E_pydeseq2_single_group	1 approved IBD mechanism
+IL2RA	True	weak	receptor	A_both_replicated	2 late-stage IBD pipeline
+ITGB7	True	weak	receptor	D_pydeseq2_breadth_only	1 approved IBD mechanism
+IL23A	True	none	ligand	Z_none	1 approved IBD mechanism
+JAK2	True	strong	none	D_pydeseq2_breadth_only	1 approved IBD mechanism
+NR3C1	True	strong	none	B_both_significant	1 approved IBD mechanism
+IL23R	False	none	receptor	Z_none	2 late-stage IBD pipeline
+TYK2	True	weak	none	Z_none	1 approved IBD mechanism
+TNFSF15	True	weak	ligand	E_pydeseq2_single_group	2 late-stage IBD pipeline
+JAK1	True	strong	none	Z_none	1 approved IBD mechanism
+IL10RA	True	strong	receptor	E_pydeseq2_single_group	3 causal genetics
+JAK3	True	strong	none	A_both_replicated	1 approved IBD mechanism
+MAP3K8	True	strong	none	E_pydeseq2_single_group	2 late-stage IBD pipeline
+IL10	True	none	ligand	E_pydeseq2_single_group	3 causal genetics
+STAT3	True	strong	none	B_both_significant	3 causal genetics
+S1PR1	False	none	receptor	Z_none	1 approved IBD mechanism
+NR5A2	False	weak	none	Z_none	3 causal genetics
+MST1	True	none	ligand	Z_none	3 causal genetics
+PTPN22	False	weak	none	B_both_significant	3 causal genetics
+NOD2	True	weak	none	Z_none	3 causal genetics
+FUT2	False	none	none	Z_none	3 causal genetics
+SMAD3	True	weak	none	Z_none	3 causal genetics
+CARD9	True	weak	none	Z_none	3 causal genetics
+ATG16L1	True	weak	none	Z_none	3 causal genetics
+IFIH1	True	strong	none	A_both_replicated	3 causal genetics
+TAGAP	True	strong	none	Z_none	3 causal genetics
+PLCG2	True	strong	none	D_pydeseq2_breadth_only	3 causal genetics
+BACH2	False	weak	none	Z_none	3 causal genetics
+CXCR2	True	strong	receptor	Z_none	5 external evidence
+RNF186	False	none	none	Z_none	3 causal genetics
+CD40	True	weak	receptor	A_both_replicated	3 causal genetics
+ADCY7	True	weak	none	Z_none	3 causal genetics
+GPR35	True	weak	receptor	Z_none	3 causal genetics
+PTGER4	True	weak	receptor	D_pydeseq2_breadth_only	4 external + atlas consensus
+ITGB1	True	strong	receptor	E_pydeseq2_single_group	1 approved IBD mechanism
+NFKBIA	True	strong	none	E_pydeseq2_single_group	3 causal genetics
+LRRK2	True	strong	none	A_both_replicated	3 causal genetics
+PTPN2	True	strong	none	D_pydeseq2_breadth_only	3 causal genetics
+IL12A	False	none	ligand	Z_none	1 approved IBD mechanism
+TNFAIP3	True	strong	none	D_pydeseq2_breadth_only	3 causal genetics
+FCGR2A	True	strong	none	A_both_replicated	4 external + atlas consensus
+LACC1	True	strong	none	E_pydeseq2_single_group	3 causal genetics
+GPR65	True	strong	receptor	B_both_significant	4 external + atlas consensus
+PRDM1	True	strong	none	A_both_replicated	4 external + atlas consensus
+PTAFR	True	strong	none	Z_none	3 causal genetics
+HGFAC	False	none	none	Z_none	3 causal genetics
+CSF2RB	True	strong	receptor	D_pydeseq2_breadth_only	4 external + atlas consensus
+IL18RAP	True	strong	receptor	Z_none	3 causal genetics
+PRKCB	True	strong	none	B_both_significant	4 external + atlas consensus
+RUNX3	True	strong	none	D_pydeseq2_breadth_only	4 external + atlas consensus
+ETS2	True	strong	none	D_pydeseq2_breadth_only	3 causal genetics
+SP140	True	strong	none	Z_none	3 causal genetics
+CCL2	True	strong	ligand	D_pydeseq2_breadth_only	4 external + atlas consensus
+IL1B	True	strong	ligand	B_both_significant	2 late-stage IBD pipeline
+SLC39A8	True	weak	none	E_pydeseq2_single_group	3 causal genetics
+NFKB1	True	strong	none	E_pydeseq2_single_group	4 external + atlas consensus
+NKX2-3	True	strong	none	Z_none	5 external evidence
+ITGAV	True	strong	receptor	X_conflict_or_mixed	3 causal genetics
+IRF1	True	strong	none	A_both_replicated	4 external + atlas consensus
+INAVA	False	none	none	Z_none	5 external evidence
+PLAU	True	strong	ligand	A_both_replicated	4 external + atlas consensus
+IL2RG	True	strong	receptor	B_both_significant	2 late-stage IBD pipeline
+SYK	True	strong	none	A_both_replicated	4 external + atlas consensus
+HNF4A	False	weak	none	Z_none	3 causal genetics
+IL6R	True	strong	receptor	Z_none	5 external evidence
+PPIF	True	strong	none	B_both_significant	3 causal genetics
+SDF2L1	True	strong	none	B_both_significant	3 causal genetics
+SHARPIN	True	weak	none	Z_none	3 causal genetics
+RELA	True	weak	none	Z_none	3 causal genetics
+FOSL2	True	strong	none	D_pydeseq2_breadth_only	3 causal genetics
+NCF4	True	strong	none	Z_none	3 causal genetics
+CDKAL1	True	strong	none	E_pydeseq2_single_group	5 external evidence
+CCR7	True	weak	receptor	Z_none	3 causal genetics
+TGFBR1	True	strong	receptor	E_pydeseq2_single_group	2 late-stage IBD pipeline
+IL18R1	False	weak	receptor	B_both_significant	5 external evidence
+IFNGR2	True	strong	receptor	E_pydeseq2_single_group	5 external evidence
+SH2B3	True	strong	none	Z_none	3 causal genetics
+CARMIL2	False	none	none	Z_none	3 causal genetics
+JAZF1	True	strong	none	Z_none	3 causal genetics
+CXCR1	True	strong	receptor	Z_none	5 external evidence
+IRF5	True	weak	none	Z_none	5 external evidence
+IRGM	False	none	none	Z_none	5 external evidence
+GALC	True	strong	none	E_pydeseq2_single_group	5 external evidence
+ADAM17	True	strong	none	Z_none	5 external evidence
+OTUD3	True	weak	none	Z_none	5 external evidence
+CIITA	True	strong	none	E_pydeseq2_single_group	4 external + atlas consensus
+ATG4C	True	strong	none	E_pydeseq2_single_group	3 causal genetics
+IL10RB	True	weak	receptor	E_pydeseq2_single_group	5 external evidence
+DOK2	True	weak	none	E_pydeseq2_single_group	3 causal genetics
+RASGRP1	False	weak	none	E_pydeseq2_single_group	5 external evidence
+SLAMF8	True	weak	none	E_pydeseq2_single_group	3 causal genetics
+CCL20	False	weak	ligand	Z_none	5 external evidence
+LITAF	True	strong	none	A_both_replicated	4 external + atlas consensus
+FOXP1	True	strong	none	A_both_replicated	4 external + atlas consensus
+SKAP2	True	strong	none	A_both_replicated	4 external + atlas consensus
+CPEB4	True	strong	none	A_both_replicated	4 external + atlas consensus
+RNASET2	True	strong	none	B_both_significant	4 external + atlas consensus
+EPSTI1	True	strong	none	A_both_replicated	5 external evidence

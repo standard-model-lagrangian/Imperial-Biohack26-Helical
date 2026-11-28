@@ -1,0 +1,10 @@
+swap	H1 OT100	H2 OT300	H3 curated	H4 curated focus	H5 curated FM	H6 curated LR	H7 atlas+OT	H8 atlas	GO programmes covered
+bottom 0 of sub1 -> top 0 of reservoir	65.0	82.0	79.0	66.0	41.0	28.0	26.0	26.0	115
+bottom 10 of sub1 -> top 10 of reservoir	63.0	76.0	77.0	64.0	41.0	28.0	29.0	30.0	125
+bottom 15 of sub1 -> top 15 of reservoir	60.0	72.0	74.0	61.0	39.0	27.0	31.0	35.0	136
+bottom 25 of sub1 -> top 25 of reservoir	54.0	64.0	68.0	57.0	36.0	25.0	34.0	44.0	142
+bottom 40 of sub1 -> top 40 of reservoir	49.0	57.0	56.0	47.0	29.0	22.0	33.0	53.0	156
+bottom 60 of sub1 -> top 60 of reservoir	38.0	41.0	41.0	34.0	17.0	17.0	38.0	68.0	153
+bottom 100 of sub1 -> top 100 of reservoir	0.0	4.0	4.0	3.0	3.0	2.0	47.0	100.0	162
+reservoir top 100 by external P only	0.0	5.0	6.0	5.0	5.0	3.0	58.0	100.0	151
+(shared GO programmes available)									261

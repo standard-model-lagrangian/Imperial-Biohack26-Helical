@@ -1,0 +1,40 @@
+ensembl_id	rank	symbol	OT	ot_cd_rank	atlas_direction	consensus	consensus_dir	F_up_labels	F_down_labels	S_up_groups	S_down_groups	exclude	S	in_submission1
+ENSG00000100906	62	NFKBIA	0.514	22.0	up	E_pydeseq2_single_group	up			Fibroblasts			0.78985662976	True
+ENSG00000175354	63	PTPN2	0.499	26.0	up	D_pydeseq2_breadth_only	up			Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+			0.78074899332	True
+ENSG00000132274	64	TRIM22	0.467	37.0	up	B_both_significant	up	itga4		Macrophages ITGA4+		manual biology review: wrong direction or no target rationale	0.596104	False
+ENSG00000125347	65	IRF1	0.398	85.0	up	A_both_replicated	up	cd163_hi;cd163_lo;itga4		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+			0.7728010000000001	True
+ENSG00000081237	66	PTPRC	0.391	92.0	up	D_pydeseq2_breadth_only	up			Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+		manual biology review: wrong direction or no target rationale	0.6612941488	False
+ENSG00000109320	67	NFKB1	0.386	96.0	up	E_pydeseq2_single_group	up			Macrophages CD163-lo			0.7225838442000001	True
+ENSG00000012779	68	ALOX5	0.378	108.0	down	D_pydeseq2_breadth_only	down				Macrophages CD163-hi;Macrophages CD163-lo	manual biology review: wrong direction or no target rationale	0.45701183999999995	False
+ENSG00000179583	69	CIITA	0.37	121.0	down	E_pydeseq2_single_group	down				Macrophages CD163-hi		0.6341296619699999	True
+ENSG00000130203	70	APOE	0.362	131.0	up	E_pydeseq2_single_group	up			Macrophages CD163-hi		manual biology review: wrong direction or no target rationale	0.6194635544	False
+ENSG00000143226	71	FCGR2A	0.36	135.0	up	A_both_replicated	up	cd163_lo		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+			0.770335	True
+ENSG00000023516	72	AKAP11	0.357	139.0	down	E_pydeseq2_single_group	down				Macrophages CD163-hi		0.5513665551200001	False
+ENSG00000026297	73	RNASET2	0.353	143.0	down	B_both_significant	down		cd163_hi		Macrophages CD163-hi		0.5958243744	True
+ENSG00000189067	74	LITAF	0.352	145.0	up	A_both_replicated	up	cd163_hi;cd163_lo;itga4		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+			0.6693760231000001	True
+ENSG00000135899	75	SP110	0.348	152.0	up	E_pydeseq2_single_group	up			Macrophages ITGA4+			0.54216592936	False
+ENSG00000113742	76	CPEB4	0.339	163.0	up	A_both_replicated	up	cd163_hi		Fibroblasts;Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+			0.6351400432	True
+ENSG00000166501	77	PRKCB	0.331	179.0	up	B_both_significant	up	itga4		Macrophages CD163-hi;Macrophages ITGA4+			0.74182700500512	True
+ENSG00000114861	78	FOXP1	0.328	182.0	down	A_both_replicated	down		cd163_hi		Macrophages CD163-hi		0.5925169289500001	True
+ENSG00000055130	79	CUL1	0.31	203.0	up	B_both_significant	up	itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+		core-essential (DepMap) without IBD clinical evidence	0.5743774956800001	False
+ENSG00000185651	80	UBE2L3	0.296	220.0	up	E_pydeseq2_single_group	up			Macrophages CD163-hi		core-essential (DepMap) without IBD clinical evidence	0.6728520000000001	False
+ENSG00000005020	81	SKAP2	0.292	228.0	up	A_both_replicated	up	cd163_hi		Macrophages CD163-hi			0.6595282348	True
+ENSG00000150907	82	FOXO1	0.273	261.0	down	D_pydeseq2_breadth_only	down				Macrophages CD163-hi;Macrophages ITGA4+		0.5776936245	False
+ENSG00000157827	83	FMNL2	0.259	280.0	up	D_pydeseq2_breadth_only	up			Macrophages CD163-hi;Macrophages CD163-lo		manual biology review: wrong direction or no target rationale	0.4955845	False
+ENSG00000072110	84	ACTN1	0.213	326.0	down	E_pydeseq2_single_group	down				Macrophages ITGA4+	manual biology review: wrong direction or no target rationale	0.39484235040000004	False
+ENSG00000095794	85	CREM	0.197	351.0	up	E_pydeseq2_single_group	up			Macrophages CD163-hi			0.7008102	False
+ENSG00000162692	86	VCAM1	0.192	359.0	up	E_pydeseq2_single_group	up			Fibroblasts			0.48022700736	False
+ENSG00000189403	87	HMGB1	0.179	387.0	down	D_pydeseq2_breadth_only	down				Macrophages CD163-lo;Macrophages ITGA4+	core-essential (DepMap) without IBD clinical evidence	0.5231375152	False
+ENSG00000143384	88	MCL1	0.146	423.0	up	D_pydeseq2_breadth_only	up			Fibroblasts;Macrophages CD163-hi		dissociation-stress response gene	0.33305745248000007	False
+ENSG00000088832	89	FKBP1A	0.101	499.0	up	B_both_significant	up	itga4		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+			0.5001863999999999	False
+ENSG00000065325	90	GLP2R	0.096	519.0	down	Z_none						supportive or off-mechanism drug target	0.2976875	False
+ENSG00000133106	91	EPSTI1	0.086	575.0	up	A_both_replicated	up	fibro		Fibroblasts;Macrophages CD163-lo;Macrophages ITGA4+			0.33424	True
+ENSG00000134352	92	IL6ST	0.074	629.0	up	D_pydeseq2_breadth_only	up			Fibroblasts;Macrophages CD163-hi			0.4166995564	False
+ENSG00000143546	93	S100A8	0.065	669.0	up	Z_none							0.36927450000000006	False
+ENSG00000163220	94	S100A9	0.065	672.0	up	E_pydeseq2_single_group	up			Macrophages CD163-lo			0.38069849999999994	False
+ENSG00000102144	95	PGK1	0.063	687.0	up	B_both_significant	up	cd163_hi		Macrophages CD163-hi;Macrophages CD163-lo;Macrophages ITGA4+		reference gene	0.3368479999999999	False
+ENSG00000171051	96	FPR1	0.056	753.0	up	E_pydeseq2_single_group	up			Macrophages ITGA4+			0.344514	False
+ENSG00000131323	97	TRAF3	0.055	761.0	up	E_pydeseq2_single_group	up			Macrophages CD163-hi			0.307284	False
+ENSG00000163739	98	CXCL1	0.052	795.0	up	D_pydeseq2_breadth_only	up			Fibroblasts;Macrophages CD163-hi			0.35961	False
+ENSG00000133110	99	POSTN	0.051	800.0	down	E_pydeseq2_single_group	down				Fibroblasts		0.3810045000000001	False
+ENSG00000134028	100	ADAMDEC1	0.047	854.0	down	E_pydeseq2_single_group	down				Fibroblasts		0.535475	False

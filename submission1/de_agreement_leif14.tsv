@@ -1,0 +1,14 @@
+gene	rank	consensus	sig_up_labels	sig_down_labels	same_label_sign_conflict	cohort_sign_conflict	n_sig_results	n_results	s05_sensitivity_direction_flips	s05_sensitivity_not_estimable	n_sensitivity_rows
+NFKBIA	38	E_pydeseq2_single_group	FIB,MAC_all,MYEL_all				6	25	0	0	0
+PTPN2	40	D_pydeseq2_breadth_only	CD163hi,CD163lo,ITGA4,MAC_all,MYEL_all				11	24	0	0	0
+FCGR2A	43	A_both_replicated	CD163hi,CD163lo,ITGA4,MAC_all,MYEL_all				19	27	0	0	9
+PRKCB	51	B_both_significant	CD163hi,ITGA4,MAC_all,MYEL_all				12	24	0	2	9
+NFKB1	58	E_pydeseq2_single_group	CD163hi,CD163lo,FIB,MAC_all,MYEL_all				7	23	0	0	0
+IRF1	61	A_both_replicated	CD163hi,CD163lo,FIB,ITGA4,MAC_all,MYEL_all				28	37	0	3	27
+CIITA	88	E_pydeseq2_single_group		CD163hi			3	16	0	0	0
+LITAF	95	A_both_replicated	CD163hi,CD163lo,FIB,ITGA4,MAC_all,MYEL_all				24	36	0	3	27
+FOXP1	96	A_both_replicated		CD163hi,MAC_all			8	26	0	1	9
+SKAP2	97	A_both_replicated	CD163hi,MYEL_all				8	28	0	1	9
+CPEB4	98	A_both_replicated	CD163hi,CD163lo,FIB,ITGA4,MAC_all,MYEL_all				15	23	0	1	9
+RNASET2	99	B_both_significant		CD163hi,MAC_all,MYEL_all			9	25	0	1	9
+EPSTI1	100	A_both_replicated	CD163lo,FIB,ITGA4				9	26	0	0	0
