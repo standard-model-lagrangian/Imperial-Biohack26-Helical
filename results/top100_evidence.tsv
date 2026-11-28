@@ -1,0 +1,101 @@
+ensembl_id	rank	symbol	score	C	G	E	A	n_classes	clin_verdict	clin_drugs	gwas_cd_score	L6_effector45	mouse_direction	ot_cd_rank	focus_best	focus_cpm_max	de_confirmed_both_methods	paper_de_where	our_de_where	neg_soft	de_stability
+ENSG00000115232	1	ITGA4	2.5	1.0	1.0	0.0	1.0	2	approved in Crohn's	ABRILUMAB; MORF-057; NATALIZUMAB; VEDOLIZUMAB	0.816	True		3.0	MAC	503.0	True	-mac_CD163hi	-mac_CD163hi:-0.20		0.8
+ENSG00000110944	2	IL23A	2.25	1.0	0.0	1.0	0.5	2	approved in Crohn's	BRAZIKUMAB; BRIAKINUMAB; GUSELKUMAB; MIRIKIZUMAB; RISANKIZUMAB; USTEKINUMAB		False	mutation protects (gene drives disease)	8.0	MAC	3.9	False		+macrophage?:1.14		0.0
+ENSG00000139626	3	ITGB7	2.1	1.0	0.0	0.6	1.0	2	approved in Crohn's	ABRILUMAB; ETROLIZUMAB; MORF-057; NATALIZUMAB; VEDOLIZUMAB		False	mutation worsens (gene is protective)	10.0	MAC	80.4	True	-mac_CD163lo	-macrophage:-0.63;-mac_CD163lo:-0.41;-mac_CD163hi?:-0.29		1.0
+ENSG00000113302	4	IL12B	1.925	1.0	0.925	0.0	0.0	2	approved in Crohn's	BRAZIKUMAB; BRIAKINUMAB; GUSELKUMAB; MIRIKIZUMAB; RISANKIZUMAB; USTEKINUMAB	0.925	False		2.0	MAC	6.4	False				
+ENSG00000232810	5	TNF	1.85	1.0	0.0	0.6	0.5	2	approved in Crohn's	ABBV-154; ADALIMUMAB; CERTOLIZUMAB PEGOL; GOLIMUMAB; INFLIXIMAB; V565; balinatunfib		False	mutation worsens (gene is protective)	7.0	MAC	35.2	False		-mac_ITGA4?:-0.36		0.2
+ENSG00000162434	6	JAK1	1.25	1.0	0.0	0.0	0.5	1	approved in Crohn's	BREPOCITINIB; FILGOTINIB; FILGOTINIB MALEATE; IZENCITINIB; SHR0302; TOFACITINIB; UPADACITINIB; UPADACITINIB HEMIHYDRATE		False		14.0	MONO	369.8	False		+macrophage:0.17	housekeeping_eisenberg2013	1.0
+ENSG00000134460	7	IL2RA	2.55	0.7	1.0	0.6	0.5	3	in active phase 2-3 trials	ALDESLEUKIN	0.803	True	mutation worsens (gene is protective)	21.0	MAC	92.0	False		+macrophage:0.74;+mac_CD163lo:1.31;+mac_CD163hi:1.37;+mac_ITGA4:1.98		1.0
+ENSG00000100985	8	MMP9	2.325	0.4	0.675	1.0	0.5	3	phase 2-3 completed or stopped, outcome not recorded	ANDECALIXIMAB	0.675	False	mutation protects (gene drives disease)	56.0	MONO	84.2	False		+mac_CD163hi?:0.86		0.3
+ENSG00000096968	9	JAK2	2.2	0.7	1.0	0.0	1.0	2	approved drug, secondary target	FILGOTINIB; FILGOTINIB MALEATE; IZENCITINIB; TOFACITINIB; UPADACITINIB; UPADACITINIB HEMIHYDRATE	0.816	True		5.0	MAC	408.1	True	+mac_ITGA4;+mac_CD163hi	+fibroblast:0.49;+macrophage:0.56;+mac_CD163hi:0.27;+mac_ITGA4:0.41		1.0
+ENSG00000110324	10	IL10RA	2.1	0.0	1.0	0.6	1.0	2				True	mutation worsens (gene is protective)	1697.0	MAC	172.4	True	+mac_ITGA4	+mac_ITGA4?:0.21		0.4
+ENSG00000108691	11	CCL2	1.968	0.0	0.718	1.0	0.5	2			0.718	False	mutation protects (gene drives disease)	52.0	FIB	490.4	False		+fibroblast:1.49;+macrophage?:0.55;+mac_CD163hi?:0.86		1.0
+ENSG00000178623	12	GPR35	1.893	0.0	0.893	1.0	0.0	2			0.893	False	mutation protects (gene drives disease)	18.0	MAC	20.9	False				
+ENSG00000181634	13	TNFSF15	1.861	0.7	0.911	0.0	0.5	2	in active phase 2-3 trials	afimkibart; duvakitug; tulisokibart	0.911	False		15.0	FIB	29.8	False		+mac_CD163hi?:0.34		0.0
+ENSG00000167207	14	NOD2	1.85	0.0	1.0	0.6	0.5	2			0.943	True	mutation worsens (gene is protective)	1.0	MONO	94.1	False		+macrophage:0.54		1.0
+ENSG00000136634	15	IL10	1.85	0.0	1.0	0.6	0.5	2			0.896	True	mutation worsens (gene is protective)	6.0	MAC	5.8	False		+mac_CD163hi:0.51		0.6
+ENSG00000118503	16	TNFAIP3	1.85	0.0	1.0	0.6	0.5	2			0.525	True	mutation worsens (gene is protective)	189.0	MONO	500.6	False		+fibroblast:1.37;+macrophage:0.82;+mac_CD163hi?:0.32		1.0
+ENSG00000109320	17	NFKB1	1.724	0.0	0.624	0.6	1.0	2			0.624	False	mutation worsens (gene is protective)	96.0	MONO	558.4	True	+mac_CD163hi	+fibroblast:0.26;+macrophage:0.58;+mac_CD163hi?:0.17		1.0
+ENSG00000105397	18	TYK2	1.7	0.7	1.0	0.0	0.0	2	approved drug, secondary target	BREPOCITINIB; CRAVACITINIB; DEUCRAVACITINIB; FILGOTINIB; FILGOTINIB MALEATE; IZENCITINIB; TOFACITINIB; UPADACITINIB; UPADACITINIB HEMIHYDRATE; VTX958; zasocitinib	0.862	True		4.0	MONO	52.6	False			housekeeping_eisenberg2013	
+ENSG00000138448	19	ITGAV	1.664	0.0	1.0	0.164	1.0	2				True		2710.0	FIB	234.6	True	+fib	+fibroblast:0.41;-macrophage:-0.63;-mac_CD163hi?:-0.16		1.0
+ENSG00000090339	20	ICAM1	1.65	0.4	0.0	1.0	0.5	2	phase 2-3 completed or stopped, outcome not recorded	ALICAFORSEN		False	mutation protects (gene drives disease)	161.0	MONO	491.1	False		+fibroblast:1.27;+macrophage:0.76;+mac_CD163lo:0.72;+mac_CD163hi:0.72		1.0
+ENSG00000134352	21	IL6ST	1.617	0.0	0.117	1.0	1.0	2			0.117	False	mutation protects (gene drives disease)	629.0	FIB	470.4	True	+mac_CD163hi	+fibroblast?:0.38;+mac_CD163hi:0.32	housekeeping_eisenberg2013	1.0
+ENSG00000020633	22	RUNX3	1.616	0.0	0.766	0.6	0.5	2			0.766	False	mutation worsens (gene is protective)	36.0	MAC	233.3	False		+fibroblast:2.20;-mac_CD163lo?:-0.28;-mac_CD163hi:-0.22		0.8
+ENSG00000166949	23	SMAD3	1.6	0.0	1.0	0.6	0.0	2			0.83	True	mutation worsens (gene is protective)	23.0	FIB	99.8	False				
+ENSG00000085978	24	ATG16L1	1.6	0.0	1.0	0.6	0.0	2			0.716	True	mutation worsens (gene is protective)	49.0	MAC	20.9	False			housekeeping_eisenberg2013	
+ENSG00000173531	25	MST1	1.6	0.0	1.0	0.6	0.0	2			0.687	True	mutation worsens (gene is protective)	58.0	FIB	4.5	False				
+ENSG00000134825	26	TMEM258	1.6	0.0	1.0	0.6	0.0	2			0.205	True	mutation worsens (gene is protective)	457.0	FIB	159.4	False			housekeeping_eisenberg2013	
+ENSG00000105639	27	JAK3	1.55	0.7	0.0	0.6	0.5	2	approved drug, secondary target	FILGOTINIB; FILGOTINIB MALEATE; IZENCITINIB; TOFACITINIB; UPADACITINIB; UPADACITINIB HEMIHYDRATE		False	mutation worsens (gene is protective)	17.0	MONO	190.3	False		+fibroblast:1.46;+macrophage:1.25;+mac_CD163hi:1.35;+mac_ITGA4:0.81		1.0
+ENSG00000073756	28	PTGS2	1.55	0.7	0.0	0.6	0.5	2	in active phase 2-3 trials	ACETAMINOPHEN; ASPIRIN		False	mutation worsens (gene is protective)	89.0	MONO	777.6	False		+macrophage:1.90;+mac_CD163hi?:0.49;+mac_ITGA4?:0.41		1.0
+ENSG00000095303	29	PTGS1	1.55	0.7	0.0	0.6	0.5	2	in active phase 2-3 trials	ACETAMINOPHEN; ASPIRIN		False	mutation worsens (gene is protective)	99.0	MAC	51.6	False		+fibroblast?:1.38;-macrophage:-0.40;-mac_CD163hi:-0.28;-mac_ITGA4?:-0.21		1.0
+ENSG00000243646	30	IL10RB	1.55	0.0	0.7	0.6	0.5	2			0.15	False	mutation worsens (gene is protective)	530.0	MONO	38.5	False		+mac_CD163hi?:0.27		0.0
+ENSG00000175354	31	PTPN2	1.509	0.0	0.808	0.201	1.0	2			0.808	False		26.0	MAC	229.9	True	+mac_ITGA4;+mac_CD163hi	+macrophage:0.42;+mac_CD163lo?:0.32;+mac_CD163hi:0.25;+mac_ITGA4?:0.21		1.0
+ENSG00000168610	32	STAT3	1.5	0.0	1.0	0.0	1.0	1			0.593	True		38.0	MONO	1143.7	True	+mac_ITGA4;+fib	+fibroblast:0.41;+macrophage:0.33;+mac_CD163hi?:0.23;+mac_ITGA4:0.31	housekeeping_eisenberg2013	1.0
+ENSG00000188906	33	LRRK2	1.5	0.0	1.0	0.0	1.0	1			0.359	True		315.0	MONO	2352.3	True	+mac_ITGA4	+macrophage:0.68;+mac_CD163lo:0.61;+mac_CD163hi:0.41;+mac_ITGA4?:0.28		1.0
+ENSG00000083799	34	CYLD	1.498	0.0	0.648	0.6	0.5	2			0.648	False	mutation worsens (gene is protective)	90.0	MONO	281.4	False		+macrophage?:0.13;+mac_CD163hi?:0.15		0.4
+ENSG00000100906	35	NFKBIA	1.475	0.0	0.839	0.136	1.0	2			0.839	False		22.0	MONO	568.4	True	+fib	+fibroblast:0.61;+macrophage:0.46	dissociation_stress	0.8
+ENSG00000197208	36	SLC22A4	1.435	0.0	0.585	0.6	0.5	2			0.585	False	mutation worsens (gene is protective)	130.0	MONO	86.8	False		+macrophage:0.78		0.9
+ENSG00000159128	37	IFNGR2	1.431	0.4	0.781	0.0	0.5	2	phase 2-3 completed or stopped, outcome not recorded	INTERFERON GAMMA-1B	0.781	False		33.0	MONO	362.8	False		+fibroblast?:0.25;+mac_CD163lo?:0.18		0.2
+ENSG00000126353	38	CCR7	1.427	0.0	1.0	0.177	0.5	2				True		2143.0	MAC	23.8	False		+macrophage?:1.51		0.7
+ENSG00000148660	39	CAMK2G	1.405	0.0	0.555	0.6	0.5	2			0.555	False	mutation worsens (gene is protective)	167.0	MONO	102.3	False		-macrophage?:-0.16;-mac_CD163hi?:-0.22		0.3
+ENSG00000115598	40	IL1RL2	1.4	0.4	0.0	1.0	0.0	2	phase 2-3 completed or stopped, outcome not recorded	SPESOLIMAB		False	mutation protects (gene drives disease)	521.0	FIB	7.7	False				
+ENSG00000180530	41	NRIP1	1.386	0.0	0.536	0.6	0.5	2			0.536	False	mutation worsens (gene is protective)	187.0	MAC	182.9	False		-macrophage?:-0.12	housekeeping_eisenberg2013	0.0
+ENSG00000173039	42	RELA	1.383	0.0	1.0	0.133	0.5	2				True		2745.0	MONO	64.7	False			housekeeping_eisenberg2013	
+ENSG00000185338	43	SOCS1	1.381	0.0	0.531	0.6	0.5	2			0.531	False	mutation worsens (gene is protective)	188.0	MONO	50.6	False		+fibroblast:1.41;+macrophage:1.76;+mac_CD163hi?:1.20;+mac_ITGA4:1.87		1.0
+ENSG00000145901	44	TNIP1	1.34	0.0	0.49	0.6	0.5	2			0.49	False	mutation worsens (gene is protective)	215.0	MONO	188.1	False			housekeeping_eisenberg2013	
+ENSG00000081237	45	PTPRC	1.328	0.0	0.625	0.203	1.0	2			0.625	False		92.0	MONO	4640.9	True	+mac_ITGA4	+macrophage:0.35;+mac_CD163lo:0.22;+mac_CD163hi?:0.18;+mac_ITGA4:0.19		1.0
+ENSG00000157873	46	TNFRSF14	1.325	0.0	0.325	1.0	0.0	2			0.325	False	mutation protects (gene drives disease)	345.0	MAC	79.5	False				
+ENSG00000197818	47	SLC9A8	1.322	0.0	0.472	0.6	0.5	2			0.472	False	mutation worsens (gene is protective)	234.0	MONO	205.4	False				
+ENSG00000105329	48	TGFB1	1.3	0.0	0.7	0.6	0.0	2				False	mutation worsens (gene is protective)	1420.0	MONO	216.6	False				
+ENSG00000151694	49	ADAM17	1.3	0.0	0.7	0.6	0.0	2				False	mutation worsens (gene is protective)	2531.0	MONO	125.1	False				
+ENSG00000120659	50	TNFSF11	1.251	0.4	0.601	0.0	0.5	2	phase 2-3 completed or stopped, outcome not recorded	DENOSUMAB	0.601	False		101.0	FIB	26.7	False		+fibroblast?:1.20		0.5
+ENSG00000164691	51	TAGAP	1.25	0.0	1.0	0.0	0.5	1			0.773	True		35.0	MONO	1308.1	False		+macrophage?:0.17		0.0
+ENSG00000079263	52	SP140	1.25	0.0	1.0	0.0	0.5	1			0.741	True		44.0	MONO	364.4	False		+macrophage:0.46		0.9
+ENSG00000138821	53	SLC39A8	1.25	0.0	1.0	0.0	0.5	1			0.688	True		62.0	MAC	92.5	False		+macrophage:1.26;+mac_CD163hi:0.47		1.0
+ENSG00000187796	54	CARD9	1.25	0.0	1.0	0.0	0.5	1			0.678	True		76.0	MAC	22.4	False		-macrophage?:-0.16		0.0
+ENSG00000115607	55	IL18RAP	1.25	0.0	1.0	0.0	0.5	1			0.654	True		82.0	MONO	230.2	False				
+ENSG00000100365	56	NCF4	1.25	0.0	1.0	0.0	0.5	1			0.611	True		113.0	MONO	195.0	False		-macrophage:-0.42		1.0
+ENSG00000145623	57	OSMR	1.25	0.0	1.0	0.0	0.5	1			0.602	True		123.0	FIB	183.5	False		+fibroblast:0.86		1.0
+ENSG00000111424	58	VDR	1.25	0.4	0.0	0.6	0.5	2	phase 2-3 completed or stopped, outcome not recorded	CALCITRIOL; ERGOCALCIFEROL		False	mutation worsens (gene is protective)	183.0	MONO	47.9	False		+macrophage:0.98		1.0
+ENSG00000125703	59	ATG4C	1.25	0.0	1.0	0.0	0.5	1			0.474	True		232.0	MAC	128.0	False		-fibroblast?:-0.29;-macrophage:-0.40;-mac_ITGA4?:-0.25		1.0
+ENSG00000115267	60	IFIH1	1.25	0.0	1.0	0.0	0.5	1			0.413	True		283.0	MONO	364.1	False		+fibroblast:0.43;+macrophage:0.40;+mac_CD163hi:0.43		0.9
+ENSG00000157557	61	ETS2	1.25	0.0	1.0	0.0	0.5	1			0.241	True		418.0	MONO	293.4	False		+fibroblast:0.26;+macrophage:0.36		0.8
+ENSG00000136244	62	IL6	1.25	0.4	0.0	0.6	0.5	2	phase 2-3 completed or stopped, outcome not recorded	CLAZAKIZUMAB; OLOKIZUMAB; PACIBEKITUG		False	mutation worsens (gene is protective)	446.0	FIB	12.3	False		+macrophage?:3.24		0.1
+ENSG00000108179	63	PPIF	1.25	0.0	1.0	0.0	0.5	1			0.212	True		449.0	MONO	529.6	False		+fibroblast?:0.73;+macrophage:0.63;+mac_CD163hi:0.60	housekeeping_eisenberg2013	1.0
+ENSG00000150782	64	IL18	1.25	0.4	0.0	0.6	0.5	2	phase 2-3 completed or stopped, outcome not recorded	GSK-1070806		False	mutation worsens (gene is protective)	649.0	MAC	140.5	False		-macrophage:-0.44;+mac_CD163hi:0.34		1.0
+ENSG00000162711	65	NLRP3	1.25	0.0	0.0	1.0	0.5	1				False	mutation protects (gene drives disease)	709.0	MAC	56.0	False		+macrophage?:0.22		0.1
+ENSG00000126262	66	FFAR2	1.25	0.0	0.0	1.0	0.5	1				False	mutation protects (gene drives disease)	855.0	MONO	682.9	False				
+ENSG00000128228	67	SDF2L1	1.25	0.0	1.0	0.0	0.5	1			0.062	True		927.0	MAC	106.0	False		+fibroblast:0.44;+macrophage:0.34;+mac_CD163hi:0.47;+mac_ITGA4:0.26		1.0
+ENSG00000137331	68	IER3	1.25	0.0	0.0	1.0	0.5	1				False	mutation protects (gene drives disease)	1005.0	MONO	255.5	False		+fibroblast:1.26;+macrophage:0.99;+mac_CD163hi:0.40	dissociation_stress	1.0
+ENSG00000160791	69	CCR5	1.25	0.0	0.0	1.0	0.5	1				False	mutation protects (gene drives disease)	1986.0	MAC	17.5	False		+macrophage?:0.37		0.3
+ENSG00000090659	70	CD209	1.25	0.0	0.0	1.0	0.5	1				False	mutation protects (gene drives disease)	2002.0	MAC	152.2	False		-macrophage:-0.54;-mac_ITGA4?:-0.41		1.0
+ENSG00000169403	71	PTAFR	1.25	0.0	1.0	0.0	0.5	1				True		2104.0	MONO	373.1	False				
+ENSG00000121807	72	CCR2	1.25	0.0	0.0	1.0	0.5	1				False	mutation protects (gene drives disease)	2202.0	MAC	47.6	False		+macrophage:0.55		0.9
+ENSG00000171777	73	RASGRP4	1.25	0.0	0.0	1.0	0.5	1				False	mutation protects (gene drives disease)	2230.0	MONO	91.7	False		-macrophage?:-0.17;-mac_CD163hi:-0.29		0.6
+ENSG00000105246	74	EBI3	1.25	0.0	0.0	1.0	0.5	1				False	mutation protects (gene drives disease)	2949.0	MAC	56.2	False		-macrophage?:-0.30		0.6
+ENSG00000139370	75	SLC15A4	1.25	0.0	0.0	1.0	0.5	1				False	mutation protects (gene drives disease)	2858.0	MONO	185.1	False		+macrophage?:0.15	housekeeping_eisenberg2013	0.0
+ENSG00000189195	76	BTBD8	1.25	0.0	0.0	1.0	0.5	1				False	mutation protects (gene drives disease)	3139.0	FIB	15.6	False		-macrophage:-0.40		0.6
+ENSG00000158714	77	SLAMF8	1.25	0.0	1.0	0.0	0.5	1				True		3194.0	MAC	85.8	False		+mac_CD163hi:0.42		1.0
+ENSG00000147443	78	DOK2	1.25	0.0	1.0	0.0	0.5	1				True		3905.0	MAC	89.0	False		+macrophage:0.23;+mac_CD163hi:0.33		1.0
+ENSG00000130770	79	ATP5IF1	1.25	0.0	0.0	1.0	0.5	1				False	mutation protects (gene drives disease)		FIB	174.5	False		-macrophage:-0.25		0.8
+ENSG00000197943	80	PLCG2	1.25	0.0	1.0	0.0	0.5	1				True			FIB	916.1	False		-fibroblast?:-1.07;-macrophage?:-0.48;-mac_CD163hi?:-0.55;-mac_ITGA4?:-0.37		0.6
+ENSG00000111450	81	STX2	1.25	0.0	0.0	1.0	0.5	1				False	mutation protects (gene drives disease)		FIB	44.5	False		-macrophage:-0.72;-mac_CD163hi:-0.28;-mac_ITGA4?:-0.30		1.0
+ENSG00000155659	82	VSIG4	1.25	0.0	0.0	1.0	0.5	1				False	mutation protects (gene drives disease)		MAC	152.7	False		-macrophage:-0.47;-mac_ITGA4:-0.61		0.9
+ENSG00000160094	83	ZNF362	1.25	0.0	0.0	1.0	0.5	1				False	mutation protects (gene drives disease)		FIB	30.1	False		-fibroblast?:-0.28;-macrophage:-0.27;-mac_CD163hi:-0.22		0.7
+ENSG00000100368	84	CSF2RB	1.249	0.4	0.599	0.0	0.5	2	phase 2-3 completed or stopped, outcome not recorded	SARGRAMOSTIM	0.599	False		43.0	MONO	852.4	False		+macrophage:0.52;+mac_CD163hi:0.47;+mac_ITGA4?:0.28		1.0
+ENSG00000179526	85	SHARPIN	1.234	0.0	1.0	0.234	0.0	2			0.033	True		1656.0	FIB	32.9	False			housekeeping_eisenberg2013	
+ENSG00000107968	86	MAP3K8	1.224	0.0	0.723	0.251	0.5	2			0.723	False		54.0	MONO	149.5	False		+macrophage:0.28;+mac_CD163hi:0.37		0.9
+ENSG00000143226	87	FCGR2A	1.21	0.0	0.575	0.135	1.0	2			0.575	False		135.0	MONO	1517.1	True	+mac_ITGA4;+mac_CD163lo;+mac_CD163hi	+macrophage:0.70;+mac_CD163lo:0.76;+mac_CD163hi:0.69;+mac_ITGA4:0.60		1.0
+ENSG00000146648	88	EGFR	1.209	0.0	0.7	0.259	0.5	2				False		2308.0	FIB	149.4	False		-macrophage?:-0.65;-mac_CD163hi?:-0.61		0.1
+ENSG00000132274	89	TRIM22	1.2	0.0	0.7	0.0	1.0	1				False		37.0	MONO	385.7	True	+mac_ITGA4	+macrophage:0.37;+mac_ITGA4:0.26		1.0
+ENSG00000157827	90	FMNL2	1.2	0.0	0.7	0.0	1.0	1				False		280.0	MAC	212.7	True	+mac_CD163hi	+mac_CD163lo?:0.67;+mac_CD163hi:0.53		1.0
+ENSG00000165025	91	SYK	1.2	0.0	0.7	0.0	1.0	1				False		2725.0	MAC	401.9	True	-mac_ITGA4;-mac_CD163hi	-macrophage:-0.23;-mac_CD163hi:-0.20;-mac_ITGA4:-0.24		1.0
+ENSG00000124766	92	SOX4	1.185	0.0	0.556	0.129	1.0	2			0.556	False		165.0	FIB	249.2	True	-fib	-mac_CD163hi?:-0.29		0.0
+ENSG00000147168	93	IL2RG	1.182	0.7	0.0	0.232	0.5	2	in active phase 2-3 trials	ALDESLEUKIN		False		496.0	MONO	202.7	False		+macrophage?:0.37;+mac_CD163hi:0.67		0.9
+ENSG00000114270	94	COL7A1	1.18	0.0	0.7	0.23	0.5	2				False		911.0	FIB	63.2	False		+fibroblast:1.27		0.7
+ENSG00000066468	95	FGFR2	1.168	0.7	0.0	0.218	0.5	2	in active phase 2-3 trials	PALIFERMIN		False		739.0	FIB	149.8	False		-macrophage?:-0.71;-mac_CD163hi:-1.50		0.7
+ENSG00000125347	96	IRF1	1.14	0.0	0.64	0.0	1.0	1			0.64	False		85.0	MONO	1489.0	True	+mac_ITGA4;+fib;+mac_CD163lo;+mac_CD163hi	+fibroblast:0.65;+macrophage:0.69;+mac_CD163lo:0.60;+mac_CD163hi:0.45;+mac_ITGA4:0.42		1.0
+ENSG00000129667	97	RHBDF2	1.113	0.0	0.7	0.163	0.5	2				False		3656.0	MONO	82.7	False		+fibroblast:1.04;+macrophage:0.41;+mac_CD163hi:0.42		1.0
+ENSG00000213047	98	DENND1B	1.108	0.0	0.608	0.0	1.0	1			0.608	False		117.0	MAC	235.6	True	-mac_ITGA4	-mac_ITGA4?:-0.25		0.5
+ENSG00000134028	99	ADAMDEC1	1.1	0.0	0.0	0.6	1.0	1				False	mutation worsens (gene is protective)	854.0	FIB	5978.6	True	-fib	-fibroblast:-0.71;-macrophage:-0.58		0.9
+ENSG00000198589	100	LRBA	1.1	0.0	0.0	0.6	1.0	1				False	mutation worsens (gene is protective)	4227.0	FIB	265.2	True	-mac_ITGA4	-macrophage:-0.26;-mac_CD163hi:-0.20;-mac_ITGA4:-0.26		1.0

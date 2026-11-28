@@ -1,0 +1,20 @@
+# working data, never committed
+work
+work/
+third_party/
+data/
+raw/
+*.h5ad
+*.h5
+*.npz
+*.npy
+*.xlsx
+*.pdf
+*.rpt
+*.json
+*.log
+# secrets and noise
+.env
+__pycache__/
+*.pyc
+.DS_Store

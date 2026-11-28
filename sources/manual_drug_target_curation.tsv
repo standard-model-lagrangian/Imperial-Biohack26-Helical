@@ -1,0 +1,29 @@
+# Drugs in IBD phase 2-3 trials (Amass TrialCore, 2026-11-28) that had no target in DrugCore. Targets assigned from the assistant's
+# own knowledge, NOT from a database: verify before citing. confidence = high / medium. action = intended drug effect on the target.
+# web_check: result of a web search on 2026-11-28; 'not found' means the search returned nothing, not that the assignment is wrong.
+drug	aliases	target_symbols	action	confidence	n_trials_seen	latest_phase	web_check	web_note
+tulisokibart	PRA023; MK-7240	TNFSF15	inhibitor	high	7	PHASE3	confirmed	positive phase 3 UC induction topline (June 2026)
+duvakitug	TEV-48574; SAR447189	TNFSF15	inhibitor	high	4	PHASE3	confirmed	positive phase 2b UC and CD
+afimkibart	RVT-3101; PF-06480605; RO7790121	TNFSF15	inhibitor	high	14	PHASE3	confirmed	phase 2b UC missed primary endpoint; phase 3 ongoing
+icotrokinra	JNJ-77242113; JNJ-2113	IL23R	antagonist	high	7	PHASE2/PHASE3	confirmed	positive phase 2b UC; approved for psoriasis 2026
+zasocitinib	TAK-279	TYK2	inhibitor	high	5	PHASE2	confirmed	
+VTX958		TYK2	inhibitor	high	3	PHASE2	not found	
+VTX002	tamuzimod	S1PR1	modulator	high	4	PHASE2	not found	
+MORF-057		ITGA4;ITGB7	inhibitor	high	3	PHASE2	confirmed	
+PTG-100		ITGA4;ITGB7	inhibitor	high	2	PHASE2	confirmed	phase 2a primary endpoint not met
+PN-943		ITGA4;ITGB7	inhibitor	high	2	PHASE2	confirmed	phase 2 primary endpoint not met
+SPY001		ITGA4;ITGB7	inhibitor	medium	2	PHASE2	not found	
+SHR0302	ivarmacitinib	JAK1	inhibitor	high	4	PHASE3	confirmed	
+TJ301	olamkicept	IL6;IL6R	inhibitor (trans-signalling)	high	2	PHASE2	confirmed (as olamkicept)	positive phase 2 UC at 600 mg
+efavaleukin alfa	AMG 592	IL2RA	agonist	high	2	PHASE2	confirmed	
+GS-5290	tilpisertib fosmecarbil	MAP3K8	inhibitor	medium	4	PHASE2	not found	
+balinatunfib	SAR441566	TNF	inhibitor (blocks TNFR1 signalling)	medium	5	PHASE2	confirmed	acts on TNF itself; missed phase 2 psoriasis
+V565		TNF	inhibitor	high	2	PHASE2	not found	
+ABBV-154		TNF;NR3C1	inhibitor; agonist	medium	2	PHASE2	not found	
+AZD7798		CCR9	depleting antibody	medium	2	PHASE2	confirmed	
+ontunisertib	AGMB-129	TGFBR1	inhibitor	medium	3	PHASE2	not found	
+NX-13		NLRX1	agonist	high	3	PHASE2	confirmed	
+BT-11	omilancor	LANCL2	agonist	high	4	PHASE2	confirmed (as omilancor)	
+AMT-101		IL10RA	agonist	medium	2	PHASE2	not found	
+PBF-677		ADORA3	agonist	medium	2	PHASE2	not found	
+ISM5411		EGLN1	inhibitor	medium	3	PHASE2	confirmed	
