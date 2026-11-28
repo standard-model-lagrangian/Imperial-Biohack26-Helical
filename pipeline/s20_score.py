@@ -97,7 +97,8 @@ def score_model(model: str, cfg: dict) -> tuple[pd.DataFrame, dict]:
         Hp = np.nanmean(P0[state == "reference"], axis=0)
         ctrl_donors = donors[ci]
 
-        ed = edits_all.set_index("edit_id").loc[z["edit_ids"]].reset_index()
+        # edit_id is unique within a label only, so filter by label first
+        ed = edits_all[edits_all["label"] == label].set_index("edit_id").loc[z["edit_ids"]].reset_index()
         EMB, PRG, CHG = z["emb"].astype(np.float64), z["prog"].astype(np.float64), z["changed"]
         n_e, n_c = CHG.shape
         S = np.zeros((n_e, n_c))

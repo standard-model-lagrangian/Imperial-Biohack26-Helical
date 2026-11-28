@@ -39,7 +39,7 @@ Copying `outputs/` from the laptop (after `cpu`) saves the CPU stages: only `out
 
 ## Known unknowns (check on first run)
 
-- **Geneformer repo layout.** `s10 --check` downloads `ctheodoris/Geneformer` and looks for `geneformer.model_subdir` and dictionaries matching `geneformer.dict_tag`. If the folder or file names differ, it prints what it found; edit `config.yaml`.
+- **Geneformer repo layout.** Checked 2026-11-28: `Geneformer-V2-104M/` plus `geneformer/gene_median_dictionary_gc104M.pkl` and `token_dictionary_gc104M.pkl`, downloaded to `.cache/geneformer/`. If the repo changes, `s10 --check` prints what it found; edit `config.yaml`.
 - **scGPT install.** `scgpt` is installed with `--no-deps`; `s11 --check` reports missing imports. The checkpoint folder ID in `setup_gpu.sh` is from the scGPT README; verify it there if `gdown` fails.
 - **Speed.** Measure with `smoke` first. Each label is roughly (300 reference + 150 control) + (edits × changed control cells) forward passes.
 - **Ligand-block edits** are not implemented (PIPELINE.md lists them; needs the NicheNet matrix).

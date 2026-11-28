@@ -66,6 +66,12 @@ class ScGPTEncoder(Encoder):
         )
         load_pretrained(model, torch.load(f["ckpt"], map_location="cpu"), verbose=False)
         self.model = model.to(device).eval()
+        # Keep layer outputs as plain tensors: PyTorch's eval fast path can turn padded
+        # batches into nested tensors, which the layer hooks cannot read.
+        enc = self.model.transformer_encoder
+        for attr in ("enable_nested_tensor", "use_nested_tensor"):
+            if hasattr(enc, attr):
+                setattr(enc, attr, False)
         self.n_layers = args["nlayers"]
         self.fp16 = bool(self.cfg["fp16"]) and device.startswith("cuda")
         self._captured = {}

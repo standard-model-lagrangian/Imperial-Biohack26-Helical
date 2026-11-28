@@ -24,7 +24,8 @@ log = get_logger("s10")
 def find_assets(cfg: dict) -> tuple[Path, Path, Path]:
     from huggingface_hub import snapshot_download
     g = cfg["geneformer"]
-    root = Path(snapshot_download(repo_id=g["repo"], cache_dir=str(cache_dir(cfg) / "hf"),
+    # local_dir (plain files) instead of the HF cache, which needs symlink rights on Windows
+    root = Path(snapshot_download(repo_id=g["repo"], local_dir=str(cache_dir(cfg) / "geneformer"),
                                   allow_patterns=[f"{g['model_subdir']}/*", "geneformer/*.pkl"]))
     model_dir = root / g["model_subdir"]
     pkls = sorted(root.glob("geneformer/*.pkl"))
@@ -87,7 +88,7 @@ class GeneformerEncoder(Encoder):
         torch = self.torch
         seqs, orders = self._tokenize(X, tot)
         off = 1 if self.special else 0
-        prog_cols = [self.col_pos[c] for c in (prog_idx if prog_idx is not None else []) if c in self.col_pos]
+        prog_cols = {self.col_pos[c] for c in (prog_idx if prog_idx is not None else []) if c in self.col_pos}
         n, bs = len(seqs), self.cfg["batch_size"]
         cell = prog = None
         for s in range(0, n, bs):
@@ -111,7 +112,7 @@ class GeneformerEncoder(Encoder):
                 for li, h in enumerate(hs):
                     cell[i, li] = h[j, off: off + n_genes].mean(0)  # mean over gene tokens only
                     if prog_cols:
-                        pos = [p + off for p, c in enumerate(orders[i]) if c in set(prog_cols)]
+                        pos = [p + off for p, c in enumerate(orders[i]) if c in prog_cols]
                         if pos:
                             prog[i, li] = h[j, pos].mean(0)  # hook F
         return cell, (prog if prog_idx is not None else None)
