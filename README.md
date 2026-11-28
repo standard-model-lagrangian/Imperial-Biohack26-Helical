@@ -9,7 +9,7 @@ Run: `pipeline/run.sh` (all steps) or `pipeline/run.sh 13 14`. Inputs and versio
 Filters, applied to every gene:
 - Start: all atlas genes (33,538).
 - Remove non-targets: pseudogenes, non-coding, antibody and T-cell receptor segments, ribosomal, histone, mitochondrial (−6,928).
-- Keep only genes expressed in fibroblasts, macrophages or monocytes.
+- Keep only genes expressed in fibroblasts, macrophages or monocytes (−13,986; 12,624 remain).
 - Remove targets whose Crohn's disease trials failed on efficacy (−22).
 - Remove targets that failed in ulcerative colitis with no live Crohn's disease programme (−2: OSMR, DHODH).
 - Ignore trials of broad, supportive or probe drugs (833 trials → 333 counted).
