@@ -134,6 +134,33 @@ def exclusion_table(symbols: pd.Series) -> pd.Series:
     return symbols.map(exclusion_reason)
 
 
+def detection_by_label(cfg: dict) -> pd.DataFrame:
+    """Share of metacells with the gene detected, per focus label (genes x labels). Cached."""
+    path = out_dir(cfg) / "detection_by_label.csv"
+    if path.exists():
+        return pd.read_csv(path, index_col=0)
+    import anndata as ad
+    mc = ad.read_h5ad(out_dir(cfg) / "metacells.h5ad")
+    rows = {}
+    for lb in cfg["focus_labels"]:
+        sub = mc[mc.obs["label"] == lb]
+        rows[lb] = np.asarray((sub.X > 0).mean(0)).ravel()
+    df = pd.DataFrame(rows, index=mc.var_names)
+    df.to_csv(path)
+    return df
+
+
+def symbol_map(cfg: dict) -> tuple[pd.DataFrame, dict]:
+    """Gene table without duplicate copies, and Ensembl ID -> symbol."""
+    gt = pd.read_csv(out_dir(cfg) / "gene_table.csv")
+    gt = gt[~gt["duplicate_copy"]].set_index("symbol")
+    return gt, dict(zip(gt["ensembl_id"], gt.index))
+
+
+def load_csv_if(path: Path, **kw) -> pd.DataFrame | None:
+    return pd.read_csv(path, **kw) if Path(path).exists() else None
+
+
 def load_inputs(cfg: dict, label: str):
     """Reference + control metacells for one label, as written by s05_build_inputs.py."""
     import anndata as ad

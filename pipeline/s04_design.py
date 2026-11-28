@@ -20,7 +20,13 @@ from common import get_logger, load_config, out_dir
 log = get_logger("s04")
 
 
-def progeny_weights(top: int) -> pd.DataFrame | None:
+def progeny_weights(top: int, cfg: dict | None = None) -> pd.DataFrame | None:
+    if cfg is not None:  # reuse the network cached by s06
+        cached = out_dir(cfg, "activity") / "progeny_net.csv"
+        if cached.exists():
+            net = pd.read_csv(cached)
+            net = net.assign(aw=net["weight"].abs()).sort_values("aw", ascending=False).groupby("source").head(top)
+            return net.rename(columns={"source": "pathway", "target": "gene"})
     try:
         import decoupler as dc
     except ImportError:
@@ -51,7 +57,11 @@ def main(argv=None):
     gt = pd.read_csv(out / "gene_table.csv").set_index("symbol")
     cand = pd.read_csv(out / "candidates.csv")
     allowed = gt.index[gt["exclusion"].isna() & ~gt["duplicate_copy"]]
-    net = progeny_weights(d["pathway"]["top_genes"]) if d["pathway"]["enabled"] else None
+    net = progeny_weights(d["pathway"]["top_genes"], cfg) if d["pathway"]["enabled"] else None
+    lr_path = out_dir(cfg, "signalling") / "lr_axes.csv"
+    lr = pd.read_csv(lr_path) if lr_path.exists() else None
+    if lr is None:
+        log.warning("no ligand-receptor axes (s07 not run): receptor edits skipped")
 
     rows = []
     for label, cl in cand.groupby("label"):
@@ -60,22 +70,38 @@ def main(argv=None):
         types_used = set()
         n = 0
 
-        def add(edit_type, genes, target, role, detection=np.nan, quintile=-1):
+        def add(edit_type, genes, target, role, detection=np.nan, quintile=-1, source="candidate_list"):
             nonlocal n
             n += 1
             rows.append({"label": label, "edit_id": f"{edit_type}:{target}:{n}", "edit_type": edit_type,
                          "genes": ";".join(genes), "target_gene": target, "role": role,
-                         "detection": detection, "quintile": quintile})
+                         "detection": detection, "quintile": quintile, "source": source})
 
         # Candidate edits
+        done = set()
         for _, r in cl.iterrows():
             role = "positive" if r["is_positive"] else "candidate"
+            done.add(r["gene"])
             if r["direction"] == "down":
                 add("OE", [r["gene"]], r["gene"], role, r["detection"]); types_used.add("OE")
             else:
                 add("KO", [r["gene"]], r["gene"], role, r["detection"]); types_used.add("KO")
                 if not args.no_knockdown:
                     add("KD", [r["gene"]], r["gene"], role, r["detection"]); types_used.add("KD")
+
+        # Receptors of replicated ligand-receptor axes, knocked out in the RECEIVING cell type.
+        # A one-cell model cannot see a signal arriving from another cell; editing the receiver
+        # is how we ask "what if this incoming signal were blocked?" (flaw 4).
+        if lr is not None:
+            ax = lr[(lr["receiver"] == label) & lr["replicated"]].sort_values("score", ascending=False)
+            for _, r in ax.iterrows():
+                genes = [g for g in str(r["receptor"]).split("_") if g in det.index and g not in done]
+                if not genes:
+                    continue
+                done.update(genes)
+                add("KO", genes, genes[0] if len(genes) == 1 else r["receptor"],
+                    "candidate", float(det[genes].min()), source=f"signalling:{r['sender']}:{r['ligand']}")
+                types_used.add("KO")
 
         # Detection-matched nulls: same quintiles as the candidates' detection rates
         edges = np.quantile(cl["detection"], np.linspace(0, 1, 6))

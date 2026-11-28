@@ -20,8 +20,7 @@ import pandas as pd
 import requests
 from scipy.stats import hypergeom
 
-from common import get_logger, load_config, out_dir, write_json
-from s40_rank import detection_by_label
+from common import detection_by_label, get_logger, load_config, out_dir, write_json
 
 log = get_logger("s42")
 
@@ -73,6 +72,19 @@ def ora(genes: list[str], background: set[str], libs: dict, e: dict) -> pd.DataF
     return df.sort_values("p")
 
 
+def orsum_filter(df: pd.DataFrame, gene_col: str = "genes") -> pd.DataFrame:
+    """Redundancy filter (orsum principle, Ozisik et al. 2022): walking terms from most to least
+    significant, drop a term if an already-kept term annotates at least the same genes."""
+    kept, kept_sets = [], []
+    for i, r in df.sort_values("p").iterrows():
+        g = set(str(r[gene_col]).split(";"))
+        if any(g <= k for k in kept_sets):
+            continue
+        kept.append(i)
+        kept_sets.append(g)
+    return df.loc[kept]
+
+
 def summarise(df: pd.DataFrame, fdr: float, n_genes: int) -> dict:
     if df.empty:
         return {"significant_terms": 0}
@@ -85,11 +97,14 @@ def summarise(df: pd.DataFrame, fdr: float, n_genes: int) -> dict:
         if len(new) >= 2:
             distinct += 1
             covered |= new
-    return {"significant_terms": int(len(sig)), "ibd_relevant_terms": int(sig["ibd_relevant"].sum()),
+    nr = orsum_filter(sig) if len(sig) else sig
+    return {"significant_terms": int(len(sig)), "non_redundant_terms": int(len(nr)),
+            "ibd_relevant_terms": int(sig["ibd_relevant"].sum()),
+            "non_redundant_ibd_relevant": int(nr["ibd_relevant"].sum()) if len(nr) else 0,
             "share_ibd_relevant": float(sig["ibd_relevant"].mean()) if len(sig) else 0.0,
             "genes_in_significant_terms": len(genes_in_sig), "share_of_list": len(genes_in_sig) / max(n_genes, 1),
             "distinct_term_groups": distinct,
-            "top_terms": sig.head(15)[["library", "term", "overlap", "fdr"]].to_dict("records")}
+            "top_terms": nr.head(20)[["library", "term", "overlap", "fdr"]].to_dict("records") if len(nr) else []}
 
 
 def main(argv=None):

@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 from pathlib import Path
 
@@ -64,7 +65,11 @@ class ScGPTEncoder(Encoder):
             do_mvc=True, do_dab=False, use_batch_labels=False, domain_spec_batchnorm=False,
             explicit_zero_prob=False, use_fast_transformer=False, pre_norm=False,
         )
-        load_pretrained(model, torch.load(f["ckpt"], map_location="cpu"), verbose=False)
+        try:
+            ckpt = torch.load(f["ckpt"], map_location="cpu", weights_only=False)
+        except TypeError:
+            ckpt = torch.load(f["ckpt"], map_location="cpu")
+        load_pretrained(model, ckpt, verbose=False)
         self.model = model.to(device).eval()
         # Keep layer outputs as plain tensors: PyTorch's eval fast path can turn padded
         # batches into nested tensors, which the layer hooks cannot read.
@@ -137,7 +142,8 @@ class ScGPTEncoder(Encoder):
             values = torch.from_numpy(Vv).to(self.device)
             mask = src.eq(self.pad_id)
             self._captured.clear()
-            with torch.no_grad(), torch.autocast(device_type="cuda", enabled=self.fp16):
+            ctx = torch.autocast(device_type="cuda", enabled=True) if self.fp16 else contextlib.nullcontext()
+            with torch.no_grad(), ctx:
                 self.model._encode(src, values, src_key_padding_mask=mask)
             hs = [self._captured[li].float().cpu().numpy() for li in layer_idx]
             if cell is None:

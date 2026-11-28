@@ -10,4 +10,6 @@ pydeseq2>=0.5
 pyyaml
 requests
 huggingface_hub
-decoupler          # PROGENy pathway weights for drug-like edits (optional; needs internet)
+decoupler          # PROGENy pathway weights + CollecTRI TFs (s04, s06)
+liana              # ligand-receptor resource (s07)
+omnipath           # protein-protein interaction network (s08)

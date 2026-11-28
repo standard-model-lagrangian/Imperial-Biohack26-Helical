@@ -30,6 +30,27 @@ def prior_table(cfg: dict) -> pd.DataFrame:
     return a
 
 
+def footprint_programme(cfg, label, det, allowed, n) -> list[str]:
+    """Hook F readout genes: footprint genes of the label's most dysregulated PROGENy pathway
+    (largest |t|, replicated preferred). A model shift on these means the edit damped the
+    output of a pathway that is actually active in these cells."""
+    act = out_dir(cfg, "activity")
+    if not (act / "pathways.csv").exists() or not (act / "progeny_net.csv").exists():
+        return []
+    pw = pd.read_csv(act / "pathways.csv")
+    pw = pw[(pw["label"] == label) & (pw["replicated"] | pw["significant_unreplicated"])]
+    if pw.empty:
+        return []
+    pw = pw.assign(abs_t=pw["t_All"].abs()).sort_values(["replicated", "abs_t"], ascending=[False, False])
+    top = pw.iloc[0]["source"]
+    net = pd.read_csv(act / "progeny_net.csv")
+    net = net[net["source"] == top].assign(aw=lambda d: d["weight"].abs()).sort_values("aw", ascending=False)
+    genes = [g for g in net["target"]
+             if g in det.index and det[g] >= cfg["candidates"]["min_detection"] and allowed(g)]
+    log.info("%s: programme genes from the %s footprint (%d genes)", label, top, min(n, len(genes)))
+    return genes[:n]
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--config")
@@ -118,9 +139,13 @@ def main(argv=None):
         report[label] = {"n_candidates": len(genes), "removed": removed,
                          "n_control_metacells": int(ctrl.n_obs)}
 
-        up = r_ok[(r_ok["direction"] == "up")]
-        up = up[up["gene"].map(lambda g: g in gt.index and not isinstance(gt.loc[g, "exclusion"], str))]
-        programs[label] = up["gene"].head(c["n_program_genes"]).tolist()
+        allowed = lambda g: g in gt.index and not isinstance(gt.loc[g, "exclusion"], str)  # noqa: E731
+        fp = footprint_programme(cfg, label, det, allowed, c["n_program_genes"])
+        if fp:
+            programs[label] = fp
+        else:  # no activity results: fall back to the top replicated up-in-CD genes
+            up = r_ok[(r_ok["direction"] == "up")]
+            programs[label] = up["gene"][up["gene"].map(allowed)].head(c["n_program_genes"]).tolist()
         log.info("%s: %d candidates, %d programme genes, removed %s", label, len(genes),
                  len(programs[label]), removed)
 

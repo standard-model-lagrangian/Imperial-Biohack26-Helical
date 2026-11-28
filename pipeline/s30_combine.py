@@ -17,7 +17,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from common import get_logger, load_config, out_dir
+from common import get_logger, load_config, load_csv_if, out_dir
 
 log = get_logger("s30")
 
@@ -31,8 +31,37 @@ def model_weights(cfg, model) -> dict:
 
 
 def credited(df: pd.DataFrame) -> pd.Series:
-    ok = (df["ci_low"] > 0) & df["identity_ok"].astype(bool)
+    ok = ((df["ci_low"] > 0) | (df["ci_high"] < 0)) & df["identity_ok"].astype(bool)
     return df["z"].where(ok, 0.0).fillna(0.0)
+
+
+def mechanistic_support_genes(cfg: dict) -> set[str] | None:
+    """Genes with mechanistic support from s06 (activity), s07 (LR axes) or s08 (network top decile)."""
+    found_any = False
+    sup: set[str] = set()
+
+    mech = load_csv_if(out_dir(cfg, "activity") / "mechanism_genes.csv")
+    if mech is not None:
+        found_any = True
+        if "gene" in mech.columns:
+            sup |= set(mech["gene"].dropna().astype(str))
+
+    lr = load_csv_if(out_dir(cfg, "signalling") / "lr_axes.csv")
+    if lr is not None:
+        found_any = True
+        if not lr.empty and "replicated" in lr.columns:
+            for gs in lr.loc[lr["replicated"].astype(bool), "genes"].dropna():
+                sup |= {g for g in str(gs).split(";") if g}
+
+    net = load_csv_if(out_dir(cfg, "network") / "propagation.csv")
+    if net is not None:
+        found_any = True
+        if not net.empty and "network_z" in net.columns:
+            q = cfg.get("network", {}).get("top_quantile", 0.90)
+            thresh = float(net["network_z"].quantile(q))
+            sup |= set(net.loc[net["network_z"] >= thresh, "gene"].dropna().astype(str))
+
+    return sup if found_any else None
 
 
 def main(argv=None):
@@ -62,23 +91,29 @@ def main(argv=None):
     kd_oe_w = cfg["combine"]["kd_oe_scgpt_weight"]
     comb, flag = [], []
     for _, r in df.iterrows():
-        zs, ws, wm = [], [], []
+        zs, ws, wm, raw_zs = [], [], [], []
         for m in models:
-            z, w = r.get(f"zc_{m}", np.nan), r.get(f"w_{m}", 0.0)
-            if pd.notna(z) and pd.notna(w) and w > 0:
+            zc, zr, w = r.get(f"zc_{m}", np.nan), r.get(f"z_{m}", np.nan), r.get(f"w_{m}", 0.0)
+            if pd.notna(zc) and pd.notna(w) and w > 0:
                 arch = kd_oe_w if (m == "scgpt" and r["edit_type"] in ("KD", "OE")) else 1.0
-                zs.append(z)
-                ws.append(w * arch)
-                wm.append(w)
-        if not zs:
+                zs.append(float(zc))
+                ws.append(float(w * arch))
+                wm.append(float(w))
+                raw_zs.append(float(zr) if pd.notna(zr) else 0.0)
+        pos_idx = [i for i, v in enumerate(zs) if v > 0]
+        neg_ci = any(v < 0 for v in zs)
+        if not pos_idx:
             comb.append(0.0); flag.append("no_model_passed")
-        elif len(zs) == 1:
-            comb.append(zs[0] * wm[0]); flag.append("single_model")  # one model: its z, down-weighted if calibration failed
-        elif np.sign(zs[0]) != np.sign(zs[1]) and zs[0] != 0 and zs[1] != 0:
+        elif neg_ci or any(rz < -1.0 for i, rz in enumerate(raw_zs) if i not in pos_idx):
             comb.append(0.0); flag.append("models_disagree")
+        elif len(zs) == 1:
+            comb.append(zs[0] * wm[0]); flag.append("single_model")
+        elif len(pos_idx) == 1:
+            zs_a, ws_a = np.array(zs), np.array(ws)
+            comb.append(float((ws_a * zs_a).sum() / np.sqrt((ws_a ** 2).sum()))); flag.append("single_model_ci")
         else:
-            zs, ws = np.array(zs), np.array(ws)
-            comb.append(float((ws * zs).sum() / np.sqrt((ws ** 2).sum()))); flag.append("agree")
+            zs_a, ws_a = np.array(zs), np.array(ws)
+            comb.append(float((ws_a * zs_a).sum() / np.sqrt((ws_a ** 2).sum()))); flag.append("agree")
     df["z_combined"] = comb
     df["flag"] = flag
 
@@ -90,6 +125,19 @@ def main(argv=None):
     act = df["direction"] == "activate"
     df["druggability_mult"] = np.where(act, 0.5, 1.0) * np.where(act & ~ab, 0.5, 1.0)
     df["model_score"] = df["z_combined"].clip(lower=0) * df["druggability_mult"]
+
+    # Mechanistic biology gate (s06/s07/s08)
+    sup = mechanistic_support_genes(cfg)
+    penalty = float(cfg.get("rank", {}).get("biology_gate_penalty", 1.0))
+    if sup is not None and penalty < 1.0:
+        has_sup = df["target_gene"].isin(sup)
+        df["mechanistic_support"] = has_sup
+        df["model_score"] = np.where(has_sup, df["model_score"], df["model_score"] * penalty)
+        log.info("biology gate (x%.2f): %d / %d edits have mechanistic support",
+                 penalty, int(has_sup.sum()), len(df))
+    else:
+        df["mechanistic_support"] = True
+
     df = df.rename(columns={"target_gene": "gene"}).sort_values("model_score", ascending=False)
 
     # Best edit per gene and cell type (used for the per-cell-type quotas in s40) ...

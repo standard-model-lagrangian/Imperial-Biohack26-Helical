@@ -19,7 +19,7 @@ import pandas as pd
 import scipy.sparse as sp
 
 from common import get_logger, load_config, load_inputs, out_dir, slug
-from edits import apply_edit, parse_genes
+from edits import apply_edit, changed_rows, parse_genes
 
 log = get_logger("s12")
 
@@ -39,19 +39,24 @@ def build(cfg, label, max_edits):
     blocks, obs = [X], [a.obs.assign(perturbation=a.obs["state"].values, base_cell=a.obs_names)]
     for _, r in ed.iterrows():
         gi = np.array([var_index[g] for g in parse_genes(r["genes"]) if g in var_index], dtype=int)
+        if len(gi) == 0:
+            continue
         Xe = apply_edit(X[ci], tot[ci], gi, r["edit_type"], ref, d["kd_factor"], d["pathway"]["alpha"])
-        blocks.append(Xe)
-        o = a.obs.iloc[ci].copy()
+        ch = changed_rows(X[ci], Xe, gi)
+        if not ch.any():
+            continue
+        blocks.append(Xe[ch])
+        o = a.obs.iloc[ci[ch]].copy()
         o["perturbation"] = r["edit_id"]
-        o["base_cell"] = a.obs_names[ci]
+        o["base_cell"] = a.obs_names[ci[ch]]
         obs.append(o)
     obs = pd.concat(obs)
     obs.index = [f"{b}__{p}" for b, p in zip(obs["base_cell"], obs["perturbation"])]
     comb = ad.AnnData(sp.csr_matrix(np.vstack(blocks)), obs=obs, var=a.var[["gene_ids"]].copy())
-    comb.obs["n_counts"] = tot[np.r_[np.arange(a.n_obs), np.tile(ci, len(ed))]]
+    comb.obs["n_counts"] = comb.obs["orig_total"].values
     path = out_dir(cfg, "mcp") / f"{slug(label)}_combined.h5ad"
     comb.write_h5ad(path, compression="gzip")
-    log.info("wrote %s: %d cells (%d edits x %d control + %d unedited)", path, comb.n_obs, len(ed), len(ci), a.n_obs)
+    log.info("wrote %s: %d cells (%d edits, skipped unchanged rows)", path, comb.n_obs, len(ed))
 
 
 def import_emb(cfg, label, model, emb_path):
@@ -65,9 +70,18 @@ def import_emb(cfg, label, model, emb_path):
     E0 = E[base_mask]
     state = obs.loc[base_mask, "perturbation"].values
     ci = np.where(state == "control")[0]
+    ctrl_pos = {bc: j for j, bc in enumerate(obs.loc[base_mask, "base_cell"].values[ci])}
     edit_ids = [p for p in pd.unique(obs["perturbation"]) if p not in ("reference", "control")]
-    EMB = np.stack([E[(obs["perturbation"] == e).values] for e in edit_ids])
-    CHG = np.abs(EMB - E0[ci][None]).sum(-1) > 1e-6
+    edit_pos = {eid: k for k, eid in enumerate(edit_ids)}
+    EMB = np.repeat(E0[ci][None], len(edit_ids), axis=0)
+    CHG = np.zeros((len(edit_ids), len(ci)), dtype=bool)
+    pert_rows = np.where(~base_mask)[0]
+    p_names = obs["perturbation"].values[pert_rows]
+    b_names = obs["base_cell"].values[pert_rows]
+    for row_i, eid, bc in zip(pert_rows, p_names, b_names):
+        k, j = edit_pos[eid], ctrl_pos[bc]
+        EMB[k, j] = E[row_i]
+        CHG[k, j] = True
     nanp = np.full_like(E0, np.nan)
     np.savez_compressed(out_dir(cfg, "emb", model) / f"pert_{slug(label)}.npz", layer=-1,
                         ids=obs.index[base_mask].values, state=state,

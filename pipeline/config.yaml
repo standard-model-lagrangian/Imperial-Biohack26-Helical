@@ -132,7 +132,13 @@ rank:
   n_final: 100
   min_detection_focus: 0.10      # "expressed in focus cells" = detected in this share of some label's metacells
   model_support: 2.0             # model_score above this counts as model support
-  weights: {prior: 0.40, de: 0.25, model: 0.25, specificity: 0.10}   # applied to percentile ranks
+  # Composite score = weighted sum of percentile ranks of each evidence layer
+  weights: {prior: 0.30, de: 0.18, model: 0.17, specificity: 0.05, activity: 0.12, lr: 0.10, network: 0.08}
+  # Diversity-aware selection (s40): maximise composite + tier bonus + lambda * sum_p w_p * log(1 + n_p)
+  # over the data-derived IBD pathways (s09), so each extra gene in an already-covered pathway adds less.
+  diversity_lambda: 0.3
+  tier_bonus: {A: 1.0, B: 0.6, C: 0.45, D: 0.3, E: 0.0}
+  biology_gate_penalty: 0.5      # s30: model score multiplier for genes with no mechanistic support
   # Tiers in order; caps keep room for novel candidates and limit genes our data cannot see.
   #   A prior evidence + expressed in focus cells + (replicated DE or model support)
   #   B prior evidence + expressed in focus cells
@@ -158,7 +164,7 @@ rank:
 # Pathway enrichment of the final list (functional score check), using Enrichr gene-set libraries.
 enrichment:
   url: https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=
-  libraries: [Reactome_2022, GO_Biological_Process_2023, KEGG_2021_Human]
+  libraries: [Reactome_2022, GO_Biological_Process_2023, KEGG_2021_Human, MSigDB_Hallmark_2020]
   fdr: 0.05
   min_size: 5
   max_size: 500
@@ -184,3 +190,53 @@ programmes:
 
 evaluate:
   holdout_min_clinical: 0.5      # Open Targets clinical datatype score defining the held-out "drug target" set
+
+# ---------------------------------------------------------------- biology layers (s06-s09, s13)
+activity:                        # s06: footprint pathway (PROGENy) and TF (CollecTRI) activity
+  progeny_top: 500
+  min_cells_per_donor: 10
+  padj: 0.05
+  rep_p: 0.10
+  tf_min_targets: 10
+  # Core signalling members per PROGENy pathway: the druggable genes upstream of each footprint
+  pathway_members:
+    JAK-STAT: [JAK1, JAK2, JAK3, TYK2, STAT1, STAT3, STAT4, IL6ST, OSMR, IL6R, IFNGR1, IFNGR2, IL12RB1, IL23R, SOCS3]
+    TNFa: [TNF, TNFRSF1A, TNFRSF1B, ADAM17, RIPK1, TRADD, TNFAIP3]
+    NFkB: [NFKB1, RELA, IKBKB, CHUK, MAP3K7, IRAK4, IRAK1, MYD88, TLR2, TLR4, IL1R1, IL1B, RIPK2, NOD2, TNFSF15, TNFRSF25, MAP3K8]
+    TGFb: [TGFB1, TGFB2, TGFB3, TGFBR1, TGFBR2, SMAD2, SMAD3, SMAD4, ITGAV, ITGB6, ITGB8]
+    MAPK: [MAP2K1, MAP2K2, MAPK1, MAPK3, BRAF, RAF1, MAPK14, MAP3K8]
+    PI3K: [PIK3CA, PIK3CD, PIK3CG, AKT1, MTOR]
+    EGFR: [EGFR, ERBB2, EGF, AREG, EREG, HBEGF]
+    Hypoxia: [HIF1A, EPAS1]
+    VEGF: [VEGFA, KDR, FLT1]
+    WNT: [WNT5A, FZD4, LRP6, CTNNB1, RSPO3, LGR5]
+    p53: [TP53, MDM2]
+    Trail: [TNFSF10, TNFRSF10A, TNFRSF10B]
+    Androgen: [AR]
+    Estrogen: [ESR1]
+
+signalling:                      # s07: ligand-receptor axes between focus labels
+  resource: consensus            # LIANA+ resource name
+  min_detection: 0.10
+  include_autocrine: true
+
+network:                         # s08: network propagation of IBD genetic evidence
+  restart: 0.5
+  n_perm: 200
+  degree_bins: 10
+  seed_min: 0.05                 # genetic score needed to be a seed
+  top_quantile: 0.90             # top decile counts as network support
+
+reference:                       # s09: data-derived IBD pathway reference for functional coverage
+  libraries: [Reactome_2022, GO_Biological_Process_2023, MSigDB_Hallmark_2020]
+  ot_min_score: 0.30             # Open Targets genetic or clinical score for the "IBD genes" set
+  fdr: 0.05
+  min_size: 10
+  max_size: 300
+  weight_cap: 10.0               # -log10 FDR cap
+
+amass:                           # s13: optional target intelligence (needs AMASS_API_KEY)
+  url: https://api.amass.tech/api/v1
+  top_n: 300
+  lookup_batch: 50
+  trial_query: inflammatory bowel disease

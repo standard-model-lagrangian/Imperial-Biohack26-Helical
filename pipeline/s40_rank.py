@@ -29,28 +29,60 @@ import anndata as ad
 import numpy as np
 import pandas as pd
 
-from common import get_logger, load_config, out_dir, write_json
+from common import detection_by_label, get_logger, load_config, load_csv_if, out_dir, write_json
 
 log = get_logger("s40")
 
 
 # --------------------------------------------------------------------------- evidence
 
-def detection_by_label(cfg) -> pd.DataFrame:
-    path = out_dir(cfg) / "detection_by_label.csv"
-    if path.exists():
-        return pd.read_csv(path, index_col=0)
-    mc = ad.read_h5ad(out_dir(cfg) / "metacells.h5ad")
-    rows = {}
-    for lb in cfg["focus_labels"]:
-        sub = mc[mc.obs["label"] == lb]
-        rows[lb] = np.asarray((sub.X > 0).mean(0)).ravel()
-    df = pd.DataFrame(rows, index=mc.var_names)
-    df.to_csv(path)
-    return df
+def _biology_layers(cfg: dict, use_biology: bool) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Load optional biology layers (s06 activity, s07 LR axes, s08 network, s13 Amass)."""
+    act_df = pd.DataFrame(columns=["activity", "activity_mechanism"])
+    lr_df = pd.DataFrame(columns=["lr", "lr_axis"])
+    net_df = pd.DataFrame(columns=["network", "network_z"])
+    amass_df = pd.DataFrame(columns=["depmap_essential", "n_safety_liabilities", "n_drugs", "ibd_trial_hits"])
+    if not use_biology:
+        return act_df, lr_df, net_df, amass_df
+
+    mech = load_csv_if(out_dir(cfg, "activity") / "mechanism_genes.csv")
+    if mech is not None and not mech.empty:
+        mech = mech.copy()
+        mech["activity"] = mech["t_All"].abs() * np.where(mech["status"] == "replicated", 1.0, 0.5)
+        act_df = (mech.sort_values("activity", ascending=False)
+                  .drop_duplicates("gene")
+                  .set_index("gene")[["activity", "mechanism"]]
+                  .rename(columns={"mechanism": "activity_mechanism"}))
+
+    lr = load_csv_if(out_dir(cfg, "signalling") / "lr_axes.csv")
+    if lr is not None and not lr.empty:
+        lr = lr[lr["replicated"].astype(bool)].copy()
+        if not lr.empty:
+            lr["lr_axis"] = lr["sender"] + ":" + lr["ligand"] + "->" + lr["receiver"] + ":" + lr["receptor"]
+            lr["gene"] = lr["genes"].astype(str).str.split(";")
+            lr = lr.explode("gene")
+            lr = lr[lr["gene"].astype(bool)]
+            lr_df = (lr.sort_values("score", ascending=False)
+                     .drop_duplicates("gene")
+                     .set_index("gene")[["score", "lr_axis"]]
+                     .rename(columns={"score": "lr"}))
+
+    net = load_csv_if(out_dir(cfg, "network") / "propagation.csv")
+    if net is not None and not net.empty:
+        net = net.drop_duplicates("gene").set_index("gene")
+        net["network"] = net["network_z"].clip(lower=0.0)
+        net_df = net[["network", "network_z"]]
+
+    amass = load_csv_if(out_dir(cfg, "amass") / "genecore.csv")
+    if amass is not None and not amass.empty:
+        keep = [c for c in ["depmap_essential", "n_safety_liabilities", "n_drugs", "ibd_trial_hits"]
+                if c in amass.columns]
+        if keep:
+            amass_df = amass.drop_duplicates("gene").set_index("gene")[keep]
+    return act_df, lr_df, net_df, amass_df
 
 
-def evidence_table(cfg, prior_types=None, use_de=True, use_model=True) -> pd.DataFrame:
+def evidence_table(cfg, prior_types=None, use_de=True, use_model=True, use_biology=True) -> pd.DataFrame:
     """One row per gene with all evidence. prior_types limits which Open Targets datatypes
     count as prior evidence (None = all)."""
     out = out_dir(cfg)
@@ -102,12 +134,16 @@ def evidence_table(cfg, prior_types=None, use_de=True, use_model=True) -> pd.Dat
     tg["gene"] = tg["ensembl_id"].map(ens2sym)
     tg = tg.dropna(subset=["gene"]).drop_duplicates("gene").set_index("gene")
 
+    act_df, lr_df, net_df, amass_df = _biology_layers(cfg, use_biology)
+
     genes = sorted(set(prior.index) | set(de.index[de["replicated"]]) | set(ml.index))
     t = pd.DataFrame(index=pd.Index(genes, name="gene"))
     t = t.join(prior).join(de).join(ml).join(focus_spec).join(spec_label).join(det)
+    t = t.join(act_df).join(lr_df).join(net_df).join(amass_df)
     t = t.join(tg[["is_essential", "tractable_any", "tract_sm", "tract_ab", "clinical_any"]])
     t = t.join(gt[["ensembl_id", "exclusion"]])
-    for c in ["prior", "genetic", "clinical", "de_strength", "model_score", "specificity", "max_detection_focus"]:
+    for c in ["prior", "genetic", "clinical", "de_strength", "model_score", "specificity",
+              "max_detection_focus", "activity", "lr", "network"]:
         t[c] = t[c].fillna(0.0)
     t["replicated"] = t["replicated"].fillna(False).astype(bool)
 
@@ -134,6 +170,8 @@ def score_and_filter(cfg, t: pd.DataFrame) -> pd.DataFrame:
     t.loc[t["exclusion"].notna(), "filter"] = "excluded:" + t["exclusion"].astype(str)
     t.loc[t["filter"].isna() & t["ensembl_id"].isna(), "filter"] = "not_in_atlas"
     t.loc[t["filter"].isna() & (t["is_essential"] == True), "filter"] = "essential"  # noqa: E712
+    if "depmap_essential" in t.columns:
+        t.loc[t["filter"].isna() & (t["depmap_essential"] == True), "filter"] = "essential_depmap"  # noqa: E712
     t.loc[t["filter"].isna() & (t["tractable_any"] != True), "filter"] = "not_tractable_or_unknown"  # noqa: E712
 
     has_prior = t["prior"] >= cfg["opentargets"]["min_prior_score"]
@@ -145,9 +183,16 @@ def score_and_filter(cfg, t: pd.DataFrame) -> pd.DataFrame:
          ~has_prior & t["replicated"] & model_sup, has_prior & ~expressed, data_sup],
         ["A", "B", "C", "D", "E"], default="Z")
     w = r["weights"]
-    pct = lambda s: s.rank(pct=True)  # noqa: E731
-    t["composite"] = (w["prior"] * pct(t["prior"]) + w["de"] * pct(t["de_strength"])
-                      + w["model"] * pct(t["model_score"]) + w["specificity"] * pct(t["specificity"]))
+    pct = lambda s: s.rank(pct=True) if len(s) and s.max() > 0 else 0.0  # noqa: E731
+    t["composite"] = (
+        w.get("prior", 0.0) * pct(t["prior"])
+        + w.get("de", 0.0) * pct(t["de_strength"])
+        + w.get("model", 0.0) * pct(t["model_score"])
+        + w.get("specificity", 0.0) * pct(t["specificity"])
+        + w.get("activity", 0.0) * pct(t["activity"])
+        + w.get("lr", 0.0) * pct(t["lr"])
+        + w.get("network", 0.0) * pct(t["network"])
+    )
     return t
 
 
@@ -174,19 +219,48 @@ def select(cfg, t: pd.DataFrame) -> tuple[list[str], list[dict], dict]:
                 c[p] -= 1
         return all(c[p] < cap for p in gprogs[g])
 
-    # 1-2: greedy fill, tier caps first, then without
+    # 1-2: diversity-aware greedy fill over s09 IBD pathways (or priority order if unavailable)
+    ref_pw = load_csv_if(out_dir(cfg, "reference") / "ibd_pathways.csv")
+    lam = float(r.get("diversity_lambda", 0.0))
+    tbonus = r.get("tier_bonus", {})
+    use_div = ref_pw is not None and not ref_pw.empty and lam > 0
+    if use_div:
+        pw_w = ref_pw["weight"].to_numpy(dtype=float)
+        pw_w = pw_w / max(float(pw_w.max()), 1.0)
+        g_pw: dict[str, list[tuple[int, float]]] = {g: [] for g in priority}
+        pset = set(priority)
+        for pi, members in enumerate(ref_pw["members"].astype(str)):
+            w_p = float(pw_w[pi])
+            for g in members.split(";"):
+                if g in pset:
+                    g_pw[g].append((pi, w_p))
+        pw_counts = np.zeros(len(ref_pw), dtype=int)
+        base_score = {g: float(ok.loc[g, "composite"]) + float(tbonus.get(ok.loc[g, "tier"], 0.0)) for g in priority}
+
     for use_tier_caps in (True, False):
         tc = Counter(t.loc[g, "tier"] for g in chosen)
-        for g in priority:
-            if len(chosen) >= n:
+        while len(chosen) < n:
+            elig = [
+                g for g in priority
+                if g not in chosen and fits_cap(g)
+                and not (use_tier_caps and tc[t.loc[g, "tier"]] >= r["tier_caps"].get(t.loc[g, "tier"], n))
+            ]
+            if not elig:
                 break
-            if g in chosen or not fits_cap(g):
-                continue
-            tr = t.loc[g, "tier"]
-            if use_tier_caps and tc[tr] >= r["tier_caps"].get(tr, n):
-                continue
-            chosen.append(g)
-            tc[tr] += 1
+            if use_div:
+                best_g = max(
+                    elig,
+                    key=lambda g: (
+                        base_score[g] + lam * sum(w_p * np.log1p(1.0 / (1.0 + pw_counts[pi])) for pi, w_p in g_pw[g]),
+                        -prank[g],
+                    ),
+                )
+                for pi, _ in g_pw[best_g]:
+                    pw_counts[pi] += 1
+            else:
+                best_g = elig[0]
+            chosen.append(best_g)
+            tc[t.loc[best_g, "tier"]] += 1
 
     def group_count(gname):
         return int(t.loc[chosen, f"group_{gname}"].sum())
@@ -234,7 +308,7 @@ def select(cfg, t: pd.DataFrame) -> tuple[list[str], list[dict], dict]:
 def balance(cfg, t: pd.DataFrame, genes: list[str]) -> dict:
     progs = cfg["programmes"]
     pc = {p: [g for g in m if g in genes] for p, m in progs.items()}
-    return {
+    out_b = {
         "tier_counts": t.loc[genes, "tier"].value_counts().to_dict() if "tier" in t else {},
         "programmes_covered": sum(bool(v) for v in pc.values()),
         "programmes_total": len(progs),
@@ -246,6 +320,13 @@ def balance(cfg, t: pd.DataFrame, genes: list[str]) -> dict:
         "with_replicated_de": int(t.loc[genes, "replicated"].sum()),
         "with_prior": int((t.loc[genes, "prior"] >= cfg["opentargets"]["min_prior_score"]).sum()),
     }
+    ref_pw = load_csv_if(out_dir(cfg, "reference") / "ibd_pathways.csv")
+    if ref_pw is not None and not ref_pw.empty:
+        gset = set(genes)
+        cov = sum(bool(gset & set(str(m).split(";"))) for m in ref_pw["members"])
+        out_b["reference_pathways_covered"] = int(cov)
+        out_b["reference_pathways_total"] = int(len(ref_pw))
+    return out_b
 
 
 def build_ranking(cfg, **evidence_kw):
