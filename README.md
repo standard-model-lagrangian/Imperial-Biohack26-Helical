@@ -13,7 +13,7 @@ Run: `pipeline/run.sh` (all steps) or `pipeline/run.sh 13 14`. Inputs and versio
 | 03 | `03_genetics_mouse.py` | GWAS and rare-variant scores by source; MGI gut-inflammation mutants | 889 GWAS (CD), 48 rare, 221 mouse |
 | 04 | `04_ctgov_trials.py` | Every Crohn's drug trial, ClinicalTrials.gov | 833 trials |
 | 05 | `05_amass_trials.py` | Trial drugs to mechanism targets, Amass | 569 drugs |
-| 06 | `06_clinical_targets.py` | Drop broad drugs; verdict per target from trial outcomes | 122 targets |
+| 06 | `06_clinical_targets.py` | Drop broad and supportive drugs; verdict per target from trial outcomes | 91 targets |
 | 07 | `07_paper_evidence.py` | Source paper's DE, replicated in both cohorts | 659 genes |
 | 08 | `08_pseudobulk.py` | Sum counts per donor and cell type | 16,511 profiles |
 | 09 | `09_de_inputs.py` | DE inputs: 5 cell groups, per cohort, 10 label permutations | 39 designs |
@@ -27,7 +27,7 @@ Run: `pipeline/run.sh` (all steps) or `pipeline/run.sh 13 14`. Inputs and versio
 
 | List | Genes | In scope |
 |---|---|---|
-| L1 Crohn's trials, specific drugs | 122 | 80 |
+| L1 Crohn's trials, disease-directed drugs | 91 | see results |
 | L2 Open Targets top 500, CD | 496 | 368 |
 | L3 GWAS, CD | 889 | 617 |
 | L4 Rare variant | 48 | 32 |
@@ -43,15 +43,19 @@ Prior only 591, atlas only 7,768, both 629. Open Targets top 500: 290 have atlas
 
 ## Clinical verdicts (step 06)
 
+Dropped before scoring: broad conventional drugs (aminosalicylates, steroids, thiopurines, methotrexate, calcineurin inhibitors), drugs with more than 5 targets, and supportive or comorbidity drugs (analgesics, antihistamines, statins, bisphosphonates, growth factors, GLP-1 class). 91 targets remain.
+
 | Verdict | Targets |
 |---|---|
 | Approved in Crohn's (designed target) | 6: TNF, IL12B, IL23A, ITGA4, ITGB7, JAK1 |
 | Approved drug, secondary target | 5 |
-| Active phase 2-3 | 31 |
-| Phase 2-3 done, outcome not recorded | 54 |
-| Failed on efficacy (excluded) | 11: S1PR1/4/5, SMAD7, IL17A, PDE4A-D, IFNAR1/2 |
+| Active phase 2-3 | 18 |
+| Phase 2-3 done, outcome not recorded | 21 |
+| Failed on efficacy (excluded) | 25 |
 | Mixed | 1: CCR9 |
 | Phase 1 only | 15 |
+
+Failed = a stop reason citing efficacy or futility (11 targets), or a drug in `sources/known_negative_trials.tsv` (14 targets, from memory).
 
 ## DE robustness (steps 09-12)
 
@@ -71,7 +75,15 @@ Fold changes differ in scale between the paper's per-cell model and pseudobulk, 
 
 Filter: not a hard negative; in scope; not failed on efficacy; clinical or genetic evidence.
 
-Score = C + G + 0.5 A, each 0 to 1. Designed targets of approved Crohn's drugs first. Ties: mouse evidence, then Open Targets CD score. Mouse never qualifies or scores a gene.
+Order: tier, then score, then mouse evidence, then Open Targets CD score.
+
+| Tier | Rule | In pool | In top 100 |
+|---|---|---|---|
+| Approved | designed target of an approved Crohn's drug | 6 | 6 |
+| Clinical | reached phase 2 in Crohn's, not failed | 21 | 21 |
+| Genetic | genetic evidence only | 649 | 73 |
+
+Score = C + G + 0.5 A, each 0 to 1. Mouse never qualifies or scores a gene.
 
 | Term | Value |
 |---|---|
@@ -80,18 +92,17 @@ Score = C + G + 0.5 A, each 0 to 1. Designed targets of approved Crohn's drugs f
 | A atlas | DE confirmed by both methods 1.0; any DE or specific expression 0.5 |
 | E mouse (tie-break) | mutation protects 1.0; other phenotype 0.6; 0.5 x Open Targets animal score |
 
-Pool 711. Top 100: clinical 21, genetic 89, atlas support 91 (30 confirmed by both DE methods). Effector genes in scope 36, in top 100: 36. Approved 6 of 6. Shared with Open Targets CD top 100: 55.
+Pool 676. Top 100: clinical 27, genetic 79, atlas support 86 (30 confirmed by both DE methods). Effector genes in scope 36, in top 100: 36. Shared with Open Targets CD top 100: 49.
 
 | Change | Top 100 kept |
 |---|---|
-| No clinical | 85 |
-| No genetic | 21 |
-| No mouse tie-break | 95 |
-| Mouse as a full class | 67 |
+| No clinical | 78 |
+| No genetic | 27 |
+| Clinical not ranked first | 89 |
+| No mouse tie-break | 100 |
+| Mouse as a full class | 70 |
 | No atlas | 81 |
-| No cell-type scope | 87 |
-
-The list is genetics-led. Clinical-only targets in active trials (IL1B, IL1A, CSF3R) score 0.7 to 0.95 and fall near or below the cut.
+| No cell-type scope | 74 |
 
 ## Limits
 
@@ -99,111 +110,111 @@ The list is genetics-led. Clinical-only targets in active trials (IL1B, IL1A, CS
 - Trials that completed and missed their endpoint carry no stop reason; 54 targets have unknown outcome.
 - Experimental evidence is mouse only and is a tie-break; human functional evidence enters only through the effector list.
 - Weights are untuned. No pathway-diversity constraint. No foundation model.
-- `approved_crohns_drugs.tsv` and 9 of 25 rows in `manual_drug_target_curation.tsv` are from memory, unverified.
+- `approved_crohns_drugs.tsv`, `known_negative_trials.tsv`, the supportive-drug list and 9 of 25 rows in `manual_drug_target_curation.tsv` are from memory, unverified.
 - Steps 01-05 and 07-11 ran in a working folder, not from this layout; steps 06 and 12-14 were re-run here and give the same top 100.
 - Publisher files, the atlas and raw Amass responses are not committed.
 
 ## Top 100
 
-| # | Gene | Score | Evidence | Cell |
-|---|---|---|---|---|
-| 1 | ITGA4 | 2.50 | approved; effector; DE, both methods | mac |
-| 2 | IL12B | 1.93 | approved; GWAS 0.93; no atlas signal | mac |
-| 3 | ITGB7 | 1.50 | approved; DE, both methods; (mouse) | mac |
-| 4 | IL23A | 1.25 | approved; atlas partial; (mouse) | mac |
-| 5 | TNF | 1.25 | approved; atlas partial; (mouse) | mac |
-| 6 | JAK1 | 1.25 | approved; atlas partial | mono |
-| 7 | JAK2 | 2.20 | approved drug, secondary; effector; DE, both methods | mac |
-| 8 | IL2RA | 1.95 | active trials; effector; atlas partial; (mouse) | mac |
-| 9 | TNFSF15 | 1.86 | active trials; GWAS 0.91; atlas partial | fib |
-| 10 | TYK2 | 1.70 | approved drug, secondary; effector; no atlas signal | mono |
-| 11 | IL10RA | 1.50 | effector; DE, both methods; (mouse) | mac |
-| 12 | ITGAV | 1.50 | effector; DE, both methods; (mouse) | fib |
-| 13 | STAT3 | 1.50 | effector; DE, both methods | mono |
-| 14 | LRRK2 | 1.50 | effector; DE, both methods | mono |
-| 15 | IFNGR2 | 1.43 | phase 2-3, outcome unknown; GWAS 0.78; atlas partial | mono |
-| 16 | NFKBIA | 1.34 | GWAS 0.84; DE, both methods; (mouse) | mono |
-| 17 | MMP9 | 1.32 | phase 2-3, outcome unknown; GWAS 0.68; atlas partial; (mouse) | mono |
-| 18 | PTPN2 | 1.31 | GWAS 0.81; DE, both methods; (mouse) | mac |
-| 19 | TNFSF11 | 1.25 | phase 2-3, outcome unknown; GWAS 0.60; atlas partial | fib |
-| 20 | NOD2 | 1.25 | effector; atlas partial; (mouse) | mono |
-| 21 | IL10 | 1.25 | effector; atlas partial; (mouse) | mac |
-| 22 | TNFAIP3 | 1.25 | effector; atlas partial; (mouse) | mono |
-| 23 | CCR7 | 1.25 | effector; atlas partial; (mouse) | mac |
-| 24 | RELA | 1.25 | effector; atlas partial; (mouse) | mono |
-| 25 | TAGAP | 1.25 | effector; atlas partial | mono |
-| 26 | SP140 | 1.25 | effector; atlas partial | mono |
-| 27 | SLC39A8 | 1.25 | effector; atlas partial | mac |
-| 28 | CARD9 | 1.25 | effector; atlas partial | mac |
-| 29 | IL18RAP | 1.25 | effector; atlas partial | mono |
-| 30 | NCF4 | 1.25 | effector; atlas partial | mono |
-| 31 | OSMR | 1.25 | effector; atlas partial | fib |
-| 32 | ATG4C | 1.25 | effector; atlas partial | mac |
-| 33 | IFIH1 | 1.25 | effector; atlas partial | mono |
-| 34 | ETS2 | 1.25 | effector; atlas partial | mono |
-| 35 | PPIF | 1.25 | effector; atlas partial | mono |
-| 36 | SDF2L1 | 1.25 | effector; atlas partial | mac |
-| 37 | PTAFR | 1.25 | effector; atlas partial | mono |
-| 38 | SLAMF8 | 1.25 | effector; atlas partial | mac |
-| 39 | DOK2 | 1.25 | effector; atlas partial | mac |
-| 40 | PLCG2 | 1.25 | effector; atlas partial | fib |
-| 41 | CSF2RB | 1.25 | phase 2-3, outcome unknown; GWAS 0.60; atlas partial | mono |
-| 42 | TRIM22 | 1.20 | rare variant; DE, both methods | mono |
-| 43 | FMNL2 | 1.20 | rare variant; DE, both methods | mac |
-| 44 | SYK | 1.20 | rare variant; DE, both methods | mac |
-| 45 | IRF1 | 1.14 | GWAS 0.64; DE, both methods | mono |
-| 46 | PTPRC | 1.12 | GWAS 0.62; DE, both methods; (mouse) | mono |
-| 47 | NFKB1 | 1.12 | GWAS 0.62; DE, both methods; (mouse) | mono |
-| 48 | DENND1B | 1.11 | GWAS 0.61; DE, both methods | mac |
-| 49 | CIITA | 1.10 | GWAS 0.60; DE, both methods | mac |
-| 50 | LACC1 | 1.10 | GWAS 0.85; atlas partial | mac |
-| 51 | APOE | 1.09 | GWAS 0.59; DE, both methods | fib |
-| 52 | AKAP11 | 1.08 | GWAS 0.58; DE, both methods | mac |
-| 53 | FCGR2A | 1.07 | GWAS 0.57; DE, both methods; (mouse) | mono |
-| 54 | LITAF | 1.07 | GWAS 0.57; DE, both methods | mono |
-| 55 | SP110 | 1.07 | GWAS 0.57; DE, both methods | mono |
-| 56 | RNASET2 | 1.07 | GWAS 0.57; DE, both methods | mac |
-| 57 | CD40 | 1.06 | GWAS 0.81; atlas partial | mac |
-| 58 | SH2B3 | 1.06 | GWAS 0.81; atlas partial | mac |
-| 59 | CPEB4 | 1.06 | GWAS 0.56; DE, both methods | mono |
-| 60 | SOX4 | 1.06 | GWAS 0.56; DE, both methods; (mouse) | fib |
-| 61 | FOSL2 | 1.05 | GWAS 0.80; atlas partial | mono |
-| 62 | CDKAL1 | 1.05 | GWAS 0.80; atlas partial | mac |
-| 63 | PRKCB | 1.04 | GWAS 0.54; DE, both methods | mono |
-| 64 | FOXP1 | 1.04 | GWAS 0.54; DE, both methods | mono |
-| 65 | RUNX3 | 1.02 | GWAS 0.77; atlas partial; (mouse) | mac |
-| 66 | GALC | 1.01 | GWAS 0.76; atlas partial | mono |
-| 67 | CUL1 | 1.01 | GWAS 0.51; DE, both methods | mac |
-| 68 | FOS | 1.00 | GWAS 0.75; atlas partial | mono |
-| 69 | SMAD3 | 1.00 | effector; no atlas signal; (mouse) | fib |
-| 70 | ATG16L1 | 1.00 | effector; no atlas signal; (mouse) | mac |
-| 71 | MST1 | 1.00 | effector; no atlas signal; (mouse) | fib |
-| 72 | TMEM258 | 1.00 | effector; no atlas signal; (mouse) | fib |
-| 73 | SHARPIN | 1.00 | effector; no atlas signal; (mouse) | fib |
-| 74 | ADCY7 | 1.00 | effector; no atlas signal | mac |
-| 75 | PDLIM5 | 1.00 | effector; no atlas signal | mac |
-| 76 | IRF5 | 1.00 | GWAS 0.75; atlas partial | mac |
-| 77 | ZBTB38 | 0.99 | GWAS 0.74; atlas partial | fib |
-| 78 | GPR65 | 0.99 | GWAS 0.74; atlas partial | mono |
-| 79 | NDFIP1 | 0.99 | GWAS 0.74; atlas partial | mac |
-| 80 | IL27 | 0.99 | GWAS 0.74; atlas partial | mac |
-| 81 | UBE2L3 | 0.98 | GWAS 0.48; DE, both methods | mac |
-| 82 | SKAP2 | 0.98 | GWAS 0.48; DE, both methods | mono |
-| 83 | MAP3K8 | 0.97 | GWAS 0.72; atlas partial; (mouse) | mono |
-| 84 | TNFSF8 | 0.97 | GWAS 0.72; atlas partial | mac |
-| 85 | CCL2 | 0.97 | GWAS 0.72; atlas partial; (mouse) | fib |
-| 86 | KSR1 | 0.96 | GWAS 0.71; atlas partial | mac |
-| 87 | BCL2L11 | 0.96 | GWAS 0.71; atlas partial | mac |
-| 88 | KLF3 | 0.96 | GWAS 0.71; atlas partial | mac |
-| 89 | CCDC122 | 0.95 | GWAS 0.70; atlas partial | fib |
-| 90 | JAK3 | 0.95 | approved drug, secondary; atlas partial; (mouse) | mono |
-| 91 | PTGS2 | 0.95 | active trials; atlas partial; (mouse) | mono |
-| 92 | PTGS1 | 0.95 | active trials; atlas partial; (mouse) | mac |
-| 93 | IL10RB | 0.95 | GWAS 0.15; atlas partial; (mouse) | mono |
-| 94 | EGFR | 0.95 | rare variant; atlas partial; (mouse) | fib |
-| 95 | IL2RG | 0.95 | active trials; atlas partial; (mouse) | mono |
-| 96 | COL7A1 | 0.95 | rare variant; atlas partial; (mouse) | fib |
-| 97 | FGFR2 | 0.95 | active trials; atlas partial; (mouse) | fib |
-| 98 | RHBDF2 | 0.95 | rare variant; atlas partial; (mouse) | mono |
-| 99 | TGFBR1 | 0.95 | active trials; atlas partial; (mouse) | mac |
-| 100 | ITGB1 | 0.95 | approved drug, secondary; atlas partial | fib |
+| # | Gene | Tier | Score | Evidence | Cell |
+|---|---|---|---|---|---|
+| 1 | ITGA4 | approved | 2.50 | approved; effector; DE, both methods | mac |
+| 2 | IL12B | approved | 1.93 | approved; GWAS 0.93; no atlas signal | mac |
+| 3 | ITGB7 | approved | 1.50 | approved; DE, both methods; (mouse) | mac |
+| 4 | IL23A | approved | 1.25 | approved; atlas partial; (mouse) | mac |
+| 5 | TNF | approved | 1.25 | approved; atlas partial; (mouse) | mac |
+| 6 | JAK1 | approved | 1.25 | approved; atlas partial | mono |
+| 7 | JAK2 | clinical | 2.20 | approved drug, secondary; effector; DE, both methods | mac |
+| 8 | IL2RA | clinical | 1.95 | active trials; effector; atlas partial; (mouse) | mac |
+| 9 | TNFSF15 | clinical | 1.86 | active trials; GWAS 0.91; atlas partial | fib |
+| 10 | TYK2 | clinical | 1.70 | approved drug, secondary; effector; no atlas signal | mono |
+| 11 | JAK3 | clinical | 0.95 | approved drug, secondary; atlas partial; (mouse) | mono |
+| 12 | IL2RG | clinical | 0.95 | active trials; atlas partial; (mouse) | mono |
+| 13 | TGFBR1 | clinical | 0.95 | active trials; atlas partial; (mouse) | mac |
+| 14 | ITGB1 | clinical | 0.95 | approved drug, secondary; atlas partial | fib |
+| 15 | NCBP1 | clinical | 0.95 | active trials; atlas partial | mac |
+| 16 | IL1B | clinical | 0.95 | active trials; atlas partial | mono |
+| 17 | CD52 | clinical | 0.95 | active trials; atlas partial | mac |
+| 18 | IL1A | clinical | 0.95 | active trials; atlas partial | mono |
+| 19 | NCBP2 | clinical | 0.70 | active trials; no atlas signal | mac |
+| 20 | IL6 | clinical | 0.65 | phase 2-3, outcome unknown; atlas partial; (mouse) | fib |
+| 21 | NR3C1 | clinical | 0.65 | phase 2-3, outcome unknown; atlas partial | mono |
+| 22 | IL1RAP | clinical | 0.65 | phase 2-3, outcome unknown; atlas partial | mono |
+| 23 | RARA | clinical | 0.65 | phase 2-3, outcome unknown; atlas partial | mono |
+| 24 | IL1RL2 | clinical | 0.40 | phase 2-3, outcome unknown; no atlas signal; (mouse) | fib |
+| 25 | CX3CL1 | clinical | 0.40 | phase 2-3, outcome unknown; no atlas signal | fib |
+| 26 | DHODH | clinical | 0.40 | phase 2-3, outcome unknown; no atlas signal | fib |
+| 27 | LANCL2 | clinical | 0.40 | phase 2-3, outcome unknown; no atlas signal | fib |
+| 28 | IL10RA | genetic | 1.50 | effector; DE, both methods; (mouse) | mac |
+| 29 | ITGAV | genetic | 1.50 | effector; DE, both methods; (mouse) | fib |
+| 30 | STAT3 | genetic | 1.50 | effector; DE, both methods | mono |
+| 31 | LRRK2 | genetic | 1.50 | effector; DE, both methods | mono |
+| 32 | NFKBIA | genetic | 1.34 | GWAS 0.84; DE, both methods; (mouse) | mono |
+| 33 | PTPN2 | genetic | 1.31 | GWAS 0.81; DE, both methods; (mouse) | mac |
+| 34 | NOD2 | genetic | 1.25 | effector; atlas partial; (mouse) | mono |
+| 35 | IL10 | genetic | 1.25 | effector; atlas partial; (mouse) | mac |
+| 36 | TNFAIP3 | genetic | 1.25 | effector; atlas partial; (mouse) | mono |
+| 37 | CCR7 | genetic | 1.25 | effector; atlas partial; (mouse) | mac |
+| 38 | RELA | genetic | 1.25 | effector; atlas partial; (mouse) | mono |
+| 39 | TAGAP | genetic | 1.25 | effector; atlas partial | mono |
+| 40 | SP140 | genetic | 1.25 | effector; atlas partial | mono |
+| 41 | SLC39A8 | genetic | 1.25 | effector; atlas partial | mac |
+| 42 | CARD9 | genetic | 1.25 | effector; atlas partial | mac |
+| 43 | IL18RAP | genetic | 1.25 | effector; atlas partial | mono |
+| 44 | NCF4 | genetic | 1.25 | effector; atlas partial | mono |
+| 45 | OSMR | genetic | 1.25 | effector; atlas partial | fib |
+| 46 | ATG4C | genetic | 1.25 | effector; atlas partial | mac |
+| 47 | IFIH1 | genetic | 1.25 | effector; atlas partial | mono |
+| 48 | ETS2 | genetic | 1.25 | effector; atlas partial | mono |
+| 49 | PPIF | genetic | 1.25 | effector; atlas partial | mono |
+| 50 | SDF2L1 | genetic | 1.25 | effector; atlas partial | mac |
+| 51 | PTAFR | genetic | 1.25 | effector; atlas partial | mono |
+| 52 | SLAMF8 | genetic | 1.25 | effector; atlas partial | mac |
+| 53 | DOK2 | genetic | 1.25 | effector; atlas partial | mac |
+| 54 | PLCG2 | genetic | 1.25 | effector; atlas partial | fib |
+| 55 | TRIM22 | genetic | 1.20 | rare variant; DE, both methods | mono |
+| 56 | FMNL2 | genetic | 1.20 | rare variant; DE, both methods | mac |
+| 57 | SYK | genetic | 1.20 | rare variant; DE, both methods | mac |
+| 58 | IRF1 | genetic | 1.14 | GWAS 0.64; DE, both methods | mono |
+| 59 | PTPRC | genetic | 1.12 | GWAS 0.62; DE, both methods; (mouse) | mono |
+| 60 | NFKB1 | genetic | 1.12 | GWAS 0.62; DE, both methods; (mouse) | mono |
+| 61 | DENND1B | genetic | 1.11 | GWAS 0.61; DE, both methods | mac |
+| 62 | CIITA | genetic | 1.10 | GWAS 0.60; DE, both methods | mac |
+| 63 | LACC1 | genetic | 1.10 | GWAS 0.85; atlas partial | mac |
+| 64 | APOE | genetic | 1.09 | GWAS 0.59; DE, both methods | fib |
+| 65 | AKAP11 | genetic | 1.08 | GWAS 0.58; DE, both methods | mac |
+| 66 | FCGR2A | genetic | 1.07 | GWAS 0.57; DE, both methods; (mouse) | mono |
+| 67 | LITAF | genetic | 1.07 | GWAS 0.57; DE, both methods | mono |
+| 68 | SP110 | genetic | 1.07 | GWAS 0.57; DE, both methods | mono |
+| 69 | RNASET2 | genetic | 1.07 | GWAS 0.57; DE, both methods | mac |
+| 70 | CD40 | genetic | 1.06 | GWAS 0.81; atlas partial | mac |
+| 71 | SH2B3 | genetic | 1.06 | GWAS 0.81; atlas partial | mac |
+| 72 | CPEB4 | genetic | 1.06 | GWAS 0.56; DE, both methods | mono |
+| 73 | SOX4 | genetic | 1.06 | GWAS 0.56; DE, both methods; (mouse) | fib |
+| 74 | FOSL2 | genetic | 1.05 | GWAS 0.80; atlas partial | mono |
+| 75 | CDKAL1 | genetic | 1.05 | GWAS 0.80; atlas partial | mac |
+| 76 | PRKCB | genetic | 1.04 | GWAS 0.54; DE, both methods | mono |
+| 77 | FOXP1 | genetic | 1.04 | GWAS 0.54; DE, both methods | mono |
+| 78 | IFNGR2 | genetic | 1.03 | GWAS 0.78; atlas partial | mono |
+| 79 | RUNX3 | genetic | 1.02 | GWAS 0.77; atlas partial; (mouse) | mac |
+| 80 | GALC | genetic | 1.01 | GWAS 0.76; atlas partial | mono |
+| 81 | CUL1 | genetic | 1.01 | GWAS 0.51; DE, both methods | mac |
+| 82 | FOS | genetic | 1.00 | GWAS 0.75; atlas partial | mono |
+| 83 | SMAD3 | genetic | 1.00 | effector; no atlas signal; (mouse) | fib |
+| 84 | ATG16L1 | genetic | 1.00 | effector; no atlas signal; (mouse) | mac |
+| 85 | MST1 | genetic | 1.00 | effector; no atlas signal; (mouse) | fib |
+| 86 | TMEM258 | genetic | 1.00 | effector; no atlas signal; (mouse) | fib |
+| 87 | SHARPIN | genetic | 1.00 | effector; no atlas signal; (mouse) | fib |
+| 88 | ADCY7 | genetic | 1.00 | effector; no atlas signal | mac |
+| 89 | PDLIM5 | genetic | 1.00 | effector; no atlas signal | mac |
+| 90 | IRF5 | genetic | 1.00 | GWAS 0.75; atlas partial | mac |
+| 91 | ZBTB38 | genetic | 0.99 | GWAS 0.74; atlas partial | fib |
+| 92 | GPR65 | genetic | 0.99 | GWAS 0.74; atlas partial | mono |
+| 93 | NDFIP1 | genetic | 0.99 | GWAS 0.74; atlas partial | mac |
+| 94 | IL27 | genetic | 0.99 | GWAS 0.74; atlas partial | mac |
+| 95 | UBE2L3 | genetic | 0.98 | GWAS 0.48; DE, both methods | mac |
+| 96 | SKAP2 | genetic | 0.98 | GWAS 0.48; DE, both methods | mono |
+| 97 | MAP3K8 | genetic | 0.97 | GWAS 0.72; atlas partial; (mouse) | mono |
+| 98 | TNFSF8 | genetic | 0.97 | GWAS 0.72; atlas partial | mac |
+| 99 | CCL2 | genetic | 0.97 | GWAS 0.72; atlas partial; (mouse) | fib |
+| 100 | KSR1 | genetic | 0.96 | GWAS 0.71; atlas partial | mac |

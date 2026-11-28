@@ -37,21 +37,22 @@ if STAB:
 m["n_classes"] = (m.C > 0).astype(int) + (m.G > 0)
 
 
-def rank(d, use=("C", "G", "A"), scope=True, mouse_tiebreak=True):
+def rank(d, use=("C", "G", "A"), scope=True, mouse_tiebreak=True, clinical_first=True):
     k = d[(d.neg_hard == "") & (d.clin_verdict != "failed on efficacy")]
     if scope:
         k = k[k.in_focus_cells]
     prior = sum(k[c] for c in use if c != "A")
     k = k.assign(score=prior + (0.5 * k.A if "A" in use else 0))[prior > 0]      # needs clinical or genetic evidence
-    k = k.assign(approved=(k.C >= 1) if "C" in use else False,                # approved Crohn's targets lead the list
-                 tie=k.E if mouse_tiebreak else 0)                             # mouse evidence only breaks ties
-    return k.sort_values(["approved", "score", "tie", "ot_cd_overall"], ascending=False)
+    # tiers: 2 approved designed target, 1 reached phase 2 in Crohn's, 0 genetics only
+    tier = (np.where(k.C >= 1, 2, np.where(k.C >= 0.4, 1, 0)) if "C" in use and clinical_first else 0)
+    k = k.assign(tier=tier, tie=k.E if mouse_tiebreak else 0)                # mouse evidence only breaks ties
+    return k.sort_values(["tier", "score", "tie", "ot_cd_overall"], ascending=False)
 
 
 full = rank(m)
 top = full.head(100).copy()
 top.insert(0, "rank", range(1, len(top) + 1))
-cols = ["rank", "symbol", "score", "C", "G", "E", "A", "n_classes", "clin_verdict", "clin_drugs", "gwas_cd_score", "L6_effector45", "mouse_direction",
+cols = ["rank", "symbol", "tier", "score", "C", "G", "E", "A", "n_classes", "clin_verdict", "clin_drugs", "gwas_cd_score", "L6_effector45", "mouse_direction",
         "ot_cd_rank", "focus_best", "focus_cpm_max", "de_confirmed_both_methods", "paper_de_where", "our_de_where", "neg_soft"] + [c for c in ("lit_papers", "lit_mouse", "de_stability") if c in top]
 top[cols].round(3).to_csv(f"{OUT}/top100_evidence.tsv", sep="\t")
 top[["rank", "symbol"]].rename(columns={"symbol": "gene"}).to_csv(f"{OUT}/top100.csv", index=False)
@@ -65,9 +66,11 @@ eff = m[m.L6_effector45]
 print(f"effector genes: {len(eff)} in table, {int(eff.in_focus_cells.sum())} in scope, {len(T & set(eff.symbol))} in top 100")
 ap = m[m.clin_verdict == "approved in Crohn's"]
 print(f"approved Crohn's targets: {len(ap)}, in scope {int(ap.in_focus_cells.sum())}, in top 100 {len(T & set(ap.symbol))}")
+print("tiers in top 100:", top.tier.value_counts().sort_index(ascending=False).to_dict(), "| in pool:", full.tier.value_counts().sort_index(ascending=False).to_dict())
+print("effector genes left out:", ", ".join(sorted(set(eff[eff.in_focus_cells].symbol) - T)))
 print(f"Open Targets Crohn's top 100: {len(T & set(m[m.ot_cd_rank <= 100].symbol))} shared")
 print("\nrobustness: top-100 overlap when one input is removed")
-for name, kw in (("no clinical", dict(use=("G", "A"))), ("no genetic", dict(use=("C", "A"))), ("no mouse tie-break", dict(mouse_tiebreak=False)),
+for name, kw in (("no clinical", dict(use=("G", "A"))), ("no genetic", dict(use=("C", "A"))), ("clinical not first", dict(clinical_first=False)), ("no mouse tie-break", dict(mouse_tiebreak=False)),
                  ("mouse as a full class", dict(use=("C", "G", "E", "A"))), ("no atlas", dict(use=("C", "G"))), ("no cell-type scope", dict(scope=False))):
     alt = set(rank(m, **kw).head(100).symbol)
     print(f"  {name:20s} {len(T & alt):3d}/100 kept | enter: {', '.join(sorted(alt - T)[:12])}")

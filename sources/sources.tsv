@@ -10,3 +10,4 @@ Amass	TrialCore, DrugCore: IBD trials, drug mechanisms	2026-11-28; every query i
 ClawBio rnaseq-de	pseudobulk DE wrapper around PyDESeq2	commit 45498629	https://github.com/ClawBio/ClawBio	MIT	11
 manual_drug_target_curation.tsv	targets of 25 trial drugs absent from DrugCore	2026-11-28; 16 confirmed by web search	sources/	own work	06
 approved_crohns_drugs.tsv	drugs approved for Crohn's and their designed target	2026-11-28, unverified	sources/	own work	06
+known_negative_trials.tsv	Crohn's drugs with completed negative trials	2026-11-28, unverified	sources/	own work	06

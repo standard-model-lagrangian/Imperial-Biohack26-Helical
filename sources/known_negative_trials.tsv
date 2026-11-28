@@ -1,0 +1,16 @@
+# Drugs whose Crohn's trials completed without showing efficacy (no stop reason in the registry). Assistant's knowledge: verify before citing.
+drug	note	confidence
+BRODALUMAB	phase 2 stopped early, disease worsening	high
+ABATACEPT	phase 3 negative in CD and UC	high
+ANDECALIXIMAB	phase 2 negative	high
+ELDELUMAB	phase 2a missed primary endpoint	medium
+ALICAFORSEN	phase 3 negative	high
+SARGRAMOSTIM	phase 3 negative	medium
+SEMAPIMOD	phase 2 negative	high
+DORAMAPIMOD	phase 2 negative	high
+APILIMOD	phase 2 negative	high
+APILIMOD MESYLATE	phase 2 negative	high
+GSK-1070806	phase 2 negative	medium
+OPRELVEKIN	phase 2 negative	medium
+AMISELIMOD	phase 2a negative	medium
+AMISELIMOD HYDROCHLORIDE	phase 2a negative	medium

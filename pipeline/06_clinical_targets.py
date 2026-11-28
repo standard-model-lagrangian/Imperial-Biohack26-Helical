@@ -9,7 +9,10 @@ from collections import defaultdict
 R = sys.argv[1]
 BROAD = re.compile(r"mesala|5-asa|aminosalicyl|sulfasalazine|balsalazide|olsalazine|budesonide|predniso|hydrocortisone|beclomet|dexamethasone|"
                    r"methylprednis|cortico|azathioprine|mercaptopurine|thioguanine|tioguanine|methotrexate|hydroxychloroquine|riboflavin|"
-                   r"vitamin|cholecalciferol|ursodiol|curcumin|naltrexone|cannabi|thalidomide|lenalidomide|mycophenol|tacrolimus|c[iy]closporin|sirolimus", re.I)
+                   r"vitamin|cholecalciferol|ursodiol|curcumin|naltrexone|cannabi|thalidomide|lenalidomide|mycophenol|tacrolimus|c[iy]closporin|sirolimus|"
+                   # supportive or comorbidity drugs, not aimed at intestinal inflammation
+                   r"acetaminophen|paracetamol|aspirin|diphenhydramine|promethazine|statin|dronate|dronic|doxycycline|mirtazapine|somatropin|mecasermin|tirzepatide|"
+                   r"semaglutide|teduglutide|calcitriol|calciferol|denosumab|vorinostat|filgrastim|lenograstim|palifermin|interferon gamma", re.I)
 EFF = re.compile(r"efficacy|futil|lack of (emerging )?benefit|ineffect|did not meet|not meet|no benefit|insufficient (clinical )?(response|effect)", re.I)
 NOT_EFF = re.compile(r"not (due|related) to (any )?(safety or |safety, or )?efficacy|no(t)? (any )?(safety or )?efficacy concern|unrelated to (safety|efficacy)", re.I)
 SAFE = re.compile(r"safety|adverse|toxic|risk[- ]benefit|benefit[- ]risk", re.I)
@@ -29,6 +32,7 @@ manual = []
 for r in csv.DictReader((l for l in open(f"{R}/tables/manual_drug_target_curation.tsv") if not l.startswith("#")), delimiter="\t"):
     names = [r["drug"]] + [a.strip() for a in r["aliases"].split(";") if a.strip()]
     manual.append((re.compile("|".join(re.escape(n) for n in names), re.I), r["drug"], r["target_symbols"].split(";"), r["action"], r["web_check"]))
+negative = {r["drug"] for r in csv.DictReader((l for l in open(f"{R}/tables/known_negative_trials.tsv") if not l.startswith("#")), delimiter="\t")}
 amass = {r["nct_or_registry_id"]: r for r in csv.DictReader(open(f"{R}/literature/amass/ibd_trials.tsv"), delimiter="\t")}
 approved_cd, primary = set(), set()      # (drug, target) pairs: any listed target of an approved drug / its designed target
 for r in csv.DictReader((l for l in open(f"{R}/tables/approved_crohns_drugs.tsv") if not l.startswith("#")), delimiter="\t"):
@@ -76,7 +80,7 @@ for sym, g in T.items():
         verdict = "approved in Crohn's"
     elif appr:
         verdict = "approved drug, secondary target"
-    elif eff and not active:
+    elif (eff or g["drugs"] & negative) and not active:
         verdict = "failed on efficacy"
     elif eff and active:
         verdict = "mixed: an efficacy failure, but still in trials"
