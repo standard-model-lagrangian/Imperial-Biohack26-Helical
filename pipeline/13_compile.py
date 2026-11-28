@@ -52,8 +52,14 @@ cl = pd.read_csv(f"{T}/crohns_clinical_targets.tsv", sep="\t")
 cl["ens"] = cl.ensembl_id.where(cl.ensembl_id.notna() & (cl.ensembl_id != ""), cl.symbol.map(sym2ens))
 cl = cl.dropna(subset=["ens"]).drop_duplicates("ens").set_index("ens")
 m["list_clinical_trials"] = m.index.isin(cl.index)
-for c in ("verdict", "max_phase_crohns", "drugs", "actions"):
+for c in ("verdict", "max_phase", "drugs", "actions"):
     m["clin_" + c] = m.index.map(cl[c]).fillna("")
+uc = pd.read_csv(f"{T}/uc_clinical_targets.tsv", sep="\t")
+uc["ens"] = uc.ensembl_id.where(uc.ensembl_id.notna() & (uc.ensembl_id != ""), uc.symbol.map(sym2ens))
+uc = uc.dropna(subset=["ens"]).drop_duplicates("ens").set_index("ens")
+m["list_clinical_trials_uc"] = m.index.isin(uc.index)
+for c in ("verdict", "drugs"):
+    m["uc_" + c] = m.index.map(uc[c]).fillna("")
 # ---- Open Targets ----
 ot = pd.read_csv(f"{T}/candidates_open_targets.tsv", sep="\t", low_memory=False).drop_duplicates("ensembl_id").set_index("ensembl_id")
 pc = ot[ot.biotype == "protein_coding"]

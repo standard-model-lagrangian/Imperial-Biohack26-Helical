@@ -7,16 +7,23 @@ import sys
 from collections import defaultdict
 
 R = sys.argv[1]
+TAG = sys.argv[2] if len(sys.argv) > 2 else "crohns"          # crohns or uc
+NAME = {"crohns": "Crohn's", "uc": "ulcerative colitis"}[TAG]
+TRIALS = {"crohns": "crohn", "uc": "uc"}[TAG]
 BROAD = re.compile(r"mesala|5-asa|aminosalicyl|sulfasalazine|balsalazide|olsalazine|budesonide|predniso|hydrocortisone|beclomet|dexamethasone|"
                    r"methylprednis|cortico|azathioprine|mercaptopurine|thioguanine|tioguanine|methotrexate|hydroxychloroquine|riboflavin|"
                    r"vitamin|cholecalciferol|ursodiol|curcumin|naltrexone|cannabi|thalidomide|lenalidomide|mycophenol|tacrolimus|c[iy]closporin|sirolimus|"
                    # supportive or comorbidity drugs, not aimed at intestinal inflammation
                    r"acetaminophen|paracetamol|aspirin|diphenhydramine|promethazine|statin|dronate|dronic|doxycycline|mirtazapine|somatropin|mecasermin|tirzepatide|"
-                   r"semaglutide|teduglutide|calcitriol|calciferol|denosumab|vorinostat|filgrastim|lenograstim|palifermin|interferon gamma", re.I)
-EFF = re.compile(r"efficacy|futil|lack of (emerging )?benefit|ineffect|did not meet|not meet|no benefit|insufficient (clinical )?(response|effect)", re.I)
+                   r"semaglutide|teduglutide|calcitriol|calciferol|denosumab|vorinostat|filgrastim|lenograstim|palifermin|interferon gamma|"
+                   # probe drugs from drug-interaction studies, and other non-disease-directed drugs seen in UC trials
+                   r"caffeine|dextromethorphan|warfarin|midazolam|omeprazole|digoxin|metformin|rosuvastatin|amlodipine|gabapentin|glycopyrronium|"
+                   r"montelukast|loratadine|dimenhydrinate|cimetidine|methylene blue|fenofibrate|everolimus|dupilumab|somatostatin|octreotide|"
+                   r"methasone|triamcinolone|vamorolone|rupatadine|levocabastine|indomethacin|catridecacog|nicotine|heparin|enoxaparin|tranexamic|lidocaine|ropivacaine|bupivacaine|propofol|ketamine|morphine|oxycodone|fentanyl", re.I)
+EFF = re.compile(r"efficacy|futil|did not support the medical hypothesis|lack of (emerging )?benefit|ineffect|did not meet|not meet|no benefit|insufficient (clinical )?(response|effect)", re.I)
 NOT_EFF = re.compile(r"not (due|related) to (any )?(safety or |safety, or )?efficacy|no(t)? (any )?(safety or )?efficacy concern|unrelated to (safety|efficacy)", re.I)
 SAFE = re.compile(r"safety|adverse|toxic|risk[- ]benefit|benefit[- ]risk", re.I)
-NOT_SAFE = re.compile(r"not (due|related) to (any )?(efficacy or )?safety|no (new )?(emergent )?safety|not safety|non-safety|unrelated to safety|no new emergent safe", re.I)
+NOT_SAFE = re.compile(r"not (due|related) to (any )?(efficacy or )?safety|no (new )?(emergent )?safety|not safety|non-safety|unrelated to safety|no new emergent safe|not linked to (any )?safety", re.I)
 RANK = {"EARLY_PHASE1": 0, "PHASE1": 1, "PHASE1/PHASE2": 2, "PHASE2": 3, "PHASE2/PHASE3": 4, "PHASE3": 5, "PHASE4": 6}
 
 # drug name -> (targets, action) from the cached Amass DrugCore records
@@ -35,7 +42,7 @@ for r in csv.DictReader((l for l in open(f"{R}/tables/manual_drug_target_curatio
 negative = {r["drug"] for r in csv.DictReader((l for l in open(f"{R}/tables/known_negative_trials.tsv") if not l.startswith("#")), delimiter="\t")}
 amass = {r["nct_or_registry_id"]: r for r in csv.DictReader(open(f"{R}/literature/amass/ibd_trials.tsv"), delimiter="\t")}
 approved_cd, primary = set(), set()      # (drug, target) pairs: any listed target of an approved drug / its designed target
-for r in csv.DictReader((l for l in open(f"{R}/tables/approved_crohns_drugs.tsv") if not l.startswith("#")), delimiter="\t"):
+for r in csv.DictReader((l for l in open(f"{R}/tables/approved_{TAG}_drugs.tsv") if not l.startswith("#")), delimiter="\t"):
     for sname, (canon, tg) in drug_t.items():
         if canon == r["drug"]:
             approved_cd |= {(canon.lower(), s) for s, _, _ in tg}
@@ -43,7 +50,7 @@ for r in csv.DictReader((l for l in open(f"{R}/tables/approved_crohns_drugs.tsv"
 
 T = defaultdict(lambda: {"ens": "", "trials": {}, "drugs": set(), "actions": set(), "src": set()})
 n_trials = n_mapped = n_broad_only = 0
-for tr in csv.DictReader(open(f"{R}/literature/ctgov/crohn_drug_trials.tsv"), delimiter="\t"):
+for tr in csv.DictReader(open(f"{R}/literature/ctgov/{TRIALS}_drug_trials.tsv"), delimiter="\t"):
     n_trials += 1
     hits = []   # (drug, symbol, ensembl, action, source)
     for name in (amass.get(tr["nct"], {}).get("drugs") or "").split("; "):
@@ -77,7 +84,7 @@ for sym, g in T.items():
     appr = sorted({d for d in g["drugs"] if (d.lower(), sym) in approved_cd})
     maxp = max((RANK.get(p, -1) for t in trs for p in [t["phase"]]), default=-1)
     if any((d.lower(), sym) in primary for d in g["drugs"]):
-        verdict = "approved in Crohn's"
+        verdict = f"approved in {NAME}"
     elif appr:
         verdict = "approved drug, secondary target"
     elif (eff or g["drugs"] & negative) and not active:
@@ -92,19 +99,19 @@ for sym, g in T.items():
         verdict = "phase 2-3 completed or stopped, outcome not recorded"
     else:
         verdict = "phase 1 only"
-    rows.append({"symbol": sym, "ensembl_id": g["ens"], "verdict": verdict, "max_phase_crohns": next((k for k, v in RANK.items() if v == maxp), ""),
+    rows.append({"symbol": sym, "ensembl_id": g["ens"], "verdict": verdict, "max_phase": next((k for k, v in RANK.items() if v == maxp), ""),
                  "approved_drugs_cd": "; ".join(appr), "n_trials": len(trs), "n_phase2_3": len(p23), "n_active_phase2_3": len(active),
                  "n_stopped_efficacy": len(eff), "n_stopped_safety": len(saf), "n_stopped_other": len(stop) - len(eff) - len(saf),
                  "actions": ";".join(sorted(a for a in g["actions"] if a)), "drugs": "; ".join(sorted(g["drugs"])), "target_source": "; ".join(sorted(g["src"])),
                  "efficacy_stop_reasons": " | ".join(f"{t['nct']}: {t['why_stopped'][:150]}" for t in eff[:4]),
                  "safety_stop_reasons": " | ".join(f"{t['nct']}: {t['why_stopped'][:150]}" for t in saf[:3]),
                  "trial_ids": ";".join(sorted(g["trials"]))})
-order = ["approved in Crohn's", "approved drug, secondary target", "in active phase 2-3 trials", "mixed: an efficacy failure, but still in trials", "phase 2-3 completed or stopped, outcome not recorded",
+order = [f"approved in {NAME}", "approved drug, secondary target", "in active phase 2-3 trials", "mixed: an efficacy failure, but still in trials", "phase 2-3 completed or stopped, outcome not recorded",
          "stopped for safety", "failed on efficacy", "phase 1 only"]
 rows.sort(key=lambda r: (order.index(r["verdict"]), -r["n_phase2_3"]))
-with open(f"{R}/tables/crohns_clinical_targets.tsv", "w", newline="") as f:
+with open(f"{R}/tables/{TAG}_clinical_targets.tsv", "w", newline="") as f:
     w = csv.DictWriter(f, list(rows[0]), delimiter="\t"); w.writeheader(); w.writerows(rows)
-print(f"Crohn's drug trials: {n_trials}; with a specific mapped target: {n_mapped}; mapped only to broad drugs (dropped): {n_broad_only}")
+print(f"{NAME} drug trials: {n_trials}; with a specific mapped target: {n_mapped}; mapped only to broad drugs (dropped): {n_broad_only}")
 print(f"targets: {len(rows)}")
 for v in order:
     x = [r for r in rows if r["verdict"] == v]

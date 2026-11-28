@@ -1,0 +1,701 @@
+symbol	n_returned	n_mentioning_gene	max_citations	top_pmids	n_fibroblast	n_macrophage	n_monocyte	n_mouse_model	n_genetic	n_clinical	n_protective	n_pathogenic	top_titles
+PTGS2	8	6	160	16273614;42598197;17206675;42978631;39458516;31627210	0	0	1	3	1	1	3	1	Haplotype of prostaglandin synthase 2/cyclooxygenase 2 is involved in the susceptibility t | Bioinspired nanoparticles deliver DNase I to attenuate ulcerative colitis by degrading NET | Comparative analysis of colonic gene expression of three experimental colitis models mimic
+PTGS1	8	1	56	15159324	0	0	0	0	1	0	0	0	Polymorphisms in PTGS1 (=COX-1) and risk of colorectal polyps
+PPARG	8	4	125	20722066;24971461;35667414;41700170	0	0	0	1	2	0	2	0	Role of PPARG gene variants in inflammatory bowel disease | Polymorphisms in the inflammatory pathway genes TLR2, TLR4, TLR9, LY96, NFKBIA, NFKB1, TNF | PPARGC1A affects inflammatory responses in photodynamic therapy (PDT)-treated inflammatory
+ALOX5	8	6	85	33116744;38340032;41047136;17230539;8094984;34677413	0	3	0	3	0	0	3	0	Identification of Novel Therapeutic Molecular Targets in Inflammatory Bowel Disease by Usi | Magnolin alleviated DSS-induced colitis by inhibiting ALOX5-mediated ferroptosis | Isopimpinellin: A Promising Treatment for Colitis-Related Colorectal Cancer That Targets A
+TNF	8	6	156	20432590;19724079;26900160;17547858;36967304;19740722	0	1	1	0	0	3	0	2	Chronic inflammatory bowel disease: Crohn's disease and ulcerative colitis | The cytokines in inflammatory bowel disease | Inflammatory Bowel Disease
+TYK2	8	7	74	34089259;19653082;None;33949620;33005945;33207299;35277286	0	0	0	2	2	1	3	1	Selective Tyrosine Kinase 2 Inhibition for Treatment of Inflammatory Bowel Disease: New Ho | Strong evidence of a combination polymorphism of the tyrosine kinase 2 gene and the signal | DOP063 Inhibition of tyrosine kinase 2 signalling ameliorates T cell transfer colitis
+JAK1	8	7	61	42549219;None;33950226;41148563;39865252;41670692;23627915	0	1	1	3	0	2	2	1	JAK1-preferential inhibition in refractory inflammatory bowel disease: reframing upadaciti | P056 Local nanocarrier delivery of JAK1 siRNA for IBD treatment: an in vivo mouse model | JAK1 inhibition and inflammatory bowel disease
+JAK3	8	7	149	24045942;31227590;None;None;33207299;12039914;23627915	0	2	2	4	0	2	0	2	Role of Janus kinase 3 in mucosal differentiation and predisposition to colitis | JAK selectivity for inflammatory bowel disease treatment: does it clinically matter? | Role of Jak3 in hepatic inflammation during ulcerative colitis.
+NR3C1	8	4	140	21448414;33747278;31657630;34669484	1	0	0	2	2	1	1	1	Molecular mechanism of glucocorticoid resistance in inflammatory bowel disease | NGS study of glucocorticoid response genes in inflammatory bowel disease patients | Intestinal epithelial deletion of the glucocorticoid receptor NR3C1 alters expression of i
+JAK2	8	8	92	27852544;22269120;27664279;19817673;34594215;41998248;31069840;41289504	1	1	0	3	5	0	3	0	Investigation of IL23R, JAK2, and STAT3 gene polymorphisms and gene-gene interactions in C | Investigation of JAK2, STAT3 and CCR6 polymorphisms and their gene-gene interactions in in | JAK2 Disease-Risk Variants Are Gain of Function and JAK Signaling Threshold Determines Inn
+IL23A	8	5	117	23468882;30193869;30774807;24662057;21144017	0	0	0	0	1	0	0	0	Whole genome gene expression meta-analysis of inflammatory bowel disease colon mucosa demo | Importance of TLR9-IL23-IL17 axis in inflammatory bowel disease development: Gene expressi | Evaluation of IL-12A, IL-12B, IL-23A and IL-27 mRNA expression level genes in peripheral m
+IL12B	8	7	922	22479607;32947150;18500230;40118817;23573954;19817673;32464244	0	0	0	0	6	0	0	0	Analysis of IL12B gene variants in inflammatory bowel disease | Association between IL12B polymorphisms and inflammatory bowel disease in Caucasian popula | The genetics and immunopathogenesis of inflammatory bowel disease
+ITGB7	8	6	27	None;None;None;42422736;20926792;32776006	0	0	0	3	1	0	1	1	P062 INTEGRIN ß7 DEFICIENCY RESULTS IN PAUCITY OF TERTIARY LYMPHOID TISSUES AND DECREASED  | P025 Colonic rather than ileal expression of ITGA4/ITGB7 correlates with local intestinal  | P082 The CCR9/CCL25 axis is specific to the ileum and is correlated with stricturing disea
+ITGA4	8	6	25	39273699;42298187;None;38311553;None;32848229	0	2	1	1	3	0	1	0	Key Disease-Related Genes and Immune Cell Infiltration Landscape in Inflammatory Bowel Dis | Single-cell RNA sequencing of terminal ileal biopsies identifies signatures of Crohn's dis | P025 Colonic rather than ileal expression of ITGA4/ITGB7 correlates with local intestinal 
+S1PR1	8	7	558	39322927;None;37560160;None;24069553;23273921;22162719	0	0	0	3	0	1	0	5	Targeting the Sphingosine-1-Phosphate Pathway: New Opportunities in Inflammatory Bowel Dis | P-168 S1P Signaling in Inflammatory Bowel Disease and Colitis-Associated Cancer | The role of sphingosine-1-phosphate in the gut mucosal microenvironment and inflammatory b
+S1PR5	8	5	149	39322927;28279838;None;41712781;None	0	0	1	2	0	3	2	0	Targeting the Sphingosine-1-Phosphate Pathway: New Opportunities in Inflammatory Bowel Dis | Modulation of sphingosine-1-phosphate in inflammatory bowel disease | P112 S1PR expression on circulating immune cells is not limited to lymphocytes in patients
+PPAT	8	0			0	0	0	0	0	0	0	0	
+S1PR4	8	3	5	None;38675452;None	0	0	1	1	0	0	0	1	P-168 S1P Signaling in Inflammatory Bowel Disease and Colitis-Associated Cancer | Exploring Microbial Metabolite Receptors in Inflammatory Bowel Disease: An In Silico Analy | P112 S1PR expression on circulating immune cells is not limited to lymphocytes in patients
+IL12A	8	2	16	30774807;31131860	0	0	0	0	0	0	0	0	Evaluation of IL-12A, IL-12B, IL-23A and IL-27 mRNA expression level genes in peripheral m | Expression Profiling of Inflammatory and Immunological Genes in Collagenous Colitis
+NCBP1	8	1	0	42805014	0	0	0	0	0	0	0	0	Integrated bioinformatics analysis of m6A/m7G/m5C/m1A RNA methylation-related genes in ulc
+NCBP2	8	2	12	41872454;36092349	0	0	0	0	0	0	0	1	NCBP2 drives colorectal cancer growth and metastasis through LIPG-mediated lipid droplet a | Diagnostic and prognostic potential of the novel biomarker nuclear cap binding protein sub
+CCR9	8	8	119	19236152;25897254;26117562;19758172;23254312;None;None;30137309	0	1	1	1	0	3	1	0	CCR9 and inflammatory bowel disease | CCR9 antagonism: potential in the treatment of Inflammatory Bowel Disease | Biarylsulfonamide CCR9 inhibitors for inflammatory bowel disease
+VDR	8	8	161	39829252;27915991;26000293;None;42279156;23814529;33396382;29718408	0	1	0	5	2	1	2	2	The Colonic Vitamin D Receptor and Inflammatory Bowel Disease: No Correlation to Histologi | Control of Inflammatory Bowel Disease and Colorectal Cancer by Synthetic Vitamin D Recepto | Vitamin D and inflammatory bowel disease
+HMGCR	8	3	7	37515404;38191425;38287401	0	0	0	0	1	0	0	0	Association between the use of lipid-lowering drugs and the risk of inflammatory bowel dis | Lipid-lowering drugs and inflammatory bowel disease's risk: a drug-target Mendelian random | Correlations between genetically predicted lipid-lowering drug targets and inflammatory bo
+DHFR	8	1	20	12877583	0	0	0	1	0	0	0	0	Design and synthesis of dihydrofolate reductase inhibitors encompassing a bridging ester g
+MADCAM1	8	7	219	42650926;None;10562584;9214052;37954590;None;None	0	0	1	1	1	1	0	0	MADCAM1 Gene Variants as Potential Pharmacogenomics Markers for Vedolizumab Response in Cr | P025 Colonic rather than ileal expression of ITGA4/ITGB7 correlates with local intestinal  | Expression of lymphocyte-endothelial receptor-ligand pairs, alpha4beta7/MAdCAM-1 and OX40/
+PDE4A	8	5	163	17714033;22303952;40319156;33807944;37455149	0	0	0	0	0	2	1	1	Phosphodiesterase 4 inhibitors and inflammatory bowel disease: emerging therapies in infla | Phosphodiesterase inhibitors in inflammatory bowel disease | Comprehensive computational strategies for multi-target drug discovery in inflammatory bow
+PDE4C	8	1	84	22735051	0	0	0	1	0	1	0	0	Phosphodiesterase 4 and its inhibitors in inflammatory diseases
+PDE4B	8	5	309	33240279;43044749;31730855;40319156;39126032	0	3	1	2	0	0	4	1	Therapeutic Potential of Triptolide as an Anti-Inflammatory Agent in Dextran Sulfate Sodiu | PDE4B inhibition attenuates intestinal inflammation with reducing glycolysis in macrophage | Mucosal Profiling of Pediatric-Onset Colitis and IBD Reveals Common Pathogenics and Therap
+PDE4D	8	1	8	39098133	0	0	0	1	0	0	0	0	Discovery of novel N2-indazole derivatives as phosphodiesterase 4 inhibitors for the treat
+SMAD7	8	8	107	23155305;33920230;26651974;36678723;26230862;23287011;36714553;16285943	0	0	0	6	1	2	7	5	Role of Smad7 in inflammatory bowel diseases | Involvement of Smad7 in Inflammatory Diseases of the Gut and Colon Cancer | Smad7 and its Potential as Therapeutic Target in Inflammatory Bowel Diseases
+FKBP1A	8	0			0	0	0	0	0	0	0	0	
+SLC6A2	8	0			0	0	0	0	0	0	0	0	
+OPRM1	8	2	27	31627210;19167252	0	0	0	0	1	0	0	0	Characterizing Clinical Features and Creating a Gene Expression Profile Associated With Pa | High post surgical opioid requirements in Crohn's disease are not due to a general change 
+ATP4B	8	0			0	0	0	0	0	0	0	0	
+ATP4A	8	1	4	33889580	0	0	0	0	0	0	0	0	Case Report: CMV Infection and Same Mechanism-Originated Intestinal Inflammation Compatibl
+CSF2RA	8	2	54	30124884;21557945	0	2	1	0	0	0	0	0	Genetic and Transcriptomic Variation Linked to Neutrophil Granulocyte-Macrophage Colony-St | Defective leukocyte GM-CSF receptor (CD116) expression and function in inflammatory bowel 
+CSF2RB	8	4	64	None;None;30124884;27377463	0	3	1	1	3	1	1	1	THE ROLE OF GROUP 3 INNATE LYMPHOID CELLS (ILC3) IN GM-CSF/CSF2RB-DEPENDENT INTESTINAL HOM | P094 Defective CSF2RB signaling in Crohn's disease patients bearing the NCF4 risk allele | Genetic and Transcriptomic Variation Linked to Neutrophil Granulocyte-Macrophage Colony-St
+CSF3R	8	4	24	42482462;None;38349973;None	0	0	0	1	1	0	2	2	Crohn's Disease Phenotype in a Patient With Severe Congenital Neutropenia Caused by CSF3R  | P039 Identifying Key Genes in CROHN'S DISEASE and Acute Pancreatitis: A Bioinformatics and | Neutrophils Mediate Protection Against Colitis and Carcinogenesis by Controlling Bacterial
+BTK	8	5	153	33931590;None;40666956;41255012;36183125	0	0	0	2	1	0	2	1	Bruton's tyrosine kinase regulates gut immune homeostasis through attenuating Th1 response | BULK RNA-SEQUENCING OF BLOOD INFORMS MOLECULAR DIAGNOSES IN VERY EARLY ONSET INFLAMMATORY  | A collection of patient-derived intestinal organoid lines reveals epithelial phenotypes as
+TLR9	8	7	39	40722611;38918662;30193869;25318894;24007656;22649567;36171063	0	0	1	2	2	0	2	2	Toll-like Receptor 9 Mediates Epstein-Barr Virus-Aggravated Inflammation in a Mouse Model  | Investigation of TLR2 (-196 to -174del) and TLR9 (T-1486C) Gene Polymorphisms Association  | Importance of TLR9-IL23-IL17 axis in inflammatory bowel disease development: Gene expressi
+IMPDH1	8	1	0	42112146	0	0	0	0	0	0	0	0	Aimed at Subtype Discrimination but Yielding a Shared Marker: Integrative Analysis of Bloo
+IMPDH2	8	2	11	40177575;40251939	0	1	0	1	0	0	1	1	Deubiquitinase JOSD2 alleviates colitis by inhibiting inflammation via deubiquitination of | IMPDH2's Central Role in Cellular Growth and Diseases: A Potential Therapeutic Target
+DDB1	8	0			0	0	0	0	0	0	0	0	
+CUL4A	8	0			0	0	0	0	0	0	0	0	
+CRBN	8	2	4	41270647;37257228	0	0	0	0	0	0	0	0	Development of potent JAK1/2 PROTAC degraders for the treatment of inflammatory bowel dise | Gene expression profiling in white blood cells reveals new insights into the molecular mec
+RBX1	8	0			0	0	0	0	0	0	0	0	
+SLC6A4	8	6	49	32967429;36555276;38467948;35453516;43067172;28316763	1	0	0	1	2	1	1	0	The serotonin reuptake transporter is reduced in the epithelium of active Crohn's disease  | Interplay between Serotonin, Immune Response, and Intestinal Dysbiosis in Inflammatory Bow | Huang Qin decoction increases SLC6A4 expression and blocks the NFκB-mediated NLRP3/Caspase
+XDH	8	1	2	32282298	0	0	0	0	1	0	0	0	AOX1 and XDH Enzymes Genotyping and its Effect on Clinical Response to Azathioprine in Inf
+MS4A1	8	2	38	41267169;15578077	0	0	0	1	0	0	0	1	Mucosal B Cell Expansion and Maturation Contribute to Colitis Pathogenesis | Morphology of colorectal lymphoid aggregates in cancer, diverticular and inflammatory bowe
+ITGB1	8	2	39	16534417;26722470	0	0	0	1	0	0	1	0	Integrin alpha2beta1 regulates neutrophil recruitment and inflammatory activity in experim | Expression of ITGB1 predicts prognosis in colorectal cancer: a large prospective study bas
+MMP7	8	5	93	27034654;17075343;36275703;28129359;None	0	2	0	1	1	0	2	1	Expressions of Matrix Metalloproteinases (MMP-2, MMP-7, and MMP-9) and Their Inhibitors (T | Enhanced expression of MMP-7 and MMP-13 in inflammatory bowel disease: a precancerous pote | Matrix metalloproteinase 7 contributes to intestinal barrier dysfunction by degrading tigh
+MMP13	8	6	143	16938718;17075343;39738398;23723167;None;20568971	0	0	0	2	0	0	1	0	Collagenase-3 (MMP-13) expression by inflamed mucosa in inflammatory bowel disease | Enhanced expression of MMP-7 and MMP-13 in inflammatory bowel disease: a precancerous pote | Analysis of diagnostic genes and molecular mechanisms of Crohn's disease and colon cancer 
+MMP1	8	2	389	10861266;31526198	0	0	0	0	0	0	0	0	Differential expression of matrix metalloproteinases and their tissue inhibitors in colon  | Identification of key genes and pathways associated with Crohn's disease by bioinformatics
+MMP8	8	2	177	12645796;23525573	0	0	0	2	0	0	0	0	Gelatinase A (MMP-2), collagenase-2 (MMP-8), and laminin-5 gamma2-chain expression in muri | Collagen degradation and neutrophilic infiltration: a vicious circle in inflammatory bowel
+PPIA	8	1	45	24859296	0	0	0	0	0	0	0	0	Expression stability of common housekeeping genes is differently affected by bowel inflamm
+GLP1R	8	6	44	40426955;40699782;None;38544428;40723884;40735319	0	0	0	1	0	1	4	1	GLP-1R Agonists and Their Therapeutic Potential in Inflammatory Bowel Disease and Other Im | Relevance of Glucagon-Like Peptide 1 (GLP-1) in Inflammatory Bowel Diseases: A Narrative R | S1936 Glucagon Like Peptide 1 Receptor Agonist Use Is Associated With Improved Clinical Ou
+CD86	8	6	51	15628695;10524639;20019769;41710888;25574091;37918715	1	2	0	2	0	0	0	2	The role of costimulatory molecules CD80 and CD86 and IFNgamma in the pathogenesis of ulce | T-cell co-stimulatory molecules are upregulated on intestinal macrophages from inflammator | Expression of co-stimulatory molecule CD86 and its inducible co-stimulator in Crohn diseas
+CD80	8	8	32	18186109;None;26706980;19811954;15628695;None;42482072;23638224	0	2	0	4	0	0	5	1	Suppression of colon inflammation by CD80 blockade: evaluation in two murine models of inf | CD80 blockade suppresses inflammatory response to syngenic flora in TNBS colitis. (B100) | Evaluation of CD40 and CD80 receptors in the colonic mucosal membrane of children with inf
+ICAM1	8	5	84	9493790;11726228;9794195;38065859;22900953	0	0	0	1	2	0	1	0	Analysis of ICAM-1 gene polymorphism in immunologic subsets of inflammatory bowel disease | Polymorphisms of the ICAM-1 gene are associated with inflammatory bowel disease, regardles | Effects of the anti-ICAM-1 monoclonal antibody on dextran sodium sulphate-induced colitis 
+MTNR1B	8	0			0	0	0	0	0	0	0	0	
+MTNR1A	8	1	11	34431007	0	0	0	0	0	0	0	0	Melatonin reduces inflammation in intestinal cells, organoids and intestinal explants
+NR1H4	8	3	52	22929053;42521008;42697461	0	0	0	0	1	0	0	2	Association of genetic variation in the NR1H4 gene, encoding the nuclear bile acid recepto | The tire antioxidant derivative 6PPD-quinone exacerbates IBD by targeting NR1H4-mediated l | The tire antioxidant derivative 6PPD-quinone exacerbates IBD by targeting NR1H4-mediated l
+CYSLTR1	8	2	38	28410235;11249493	0	1	0	1	0	0	0	0	Cysteinyl leukotriene receptor 1 facilitates tumorigenesis in a mouse model of colitis-ass | Current treatment of asthma--focus on leukotrienes
+GIPR	8	0			0	0	0	0	0	0	0	0	
+ADRA2B	8	0			0	0	0	0	0	0	0	0	
+ADRA2C	8	0			0	0	0	0	0	0	0	0	
+ADRA2A	8	1	59	38788722	0	0	0	1	0	0	1	1	Enterococcus-derived tyramine hijacks α2A-adrenergic receptor in intestinal stem cells to 
+ADRB1	8	0			0	0	0	0	0	0	0	0	
+CACNA1D	8	2	10	27932504;41223220	0	1	0	2	0	0	1	0	Expression of Cav1.3 calcium channel in the human and mouse colon: posttranscriptional inh | The SWI/SNF chromatin-remodeling subunit DPF2 regulates macrophage inflammation in intesti
+CACNA1C	8	1	33	36598608	0	0	0	0	0	0	0	0	CACNA1C-Related Channelopathies
+CACNA1F	8	0			0	0	0	0	0	0	0	0	
+CACNA1S	8	0			0	0	0	0	0	0	0	0	
+ACHE	8	1	14	32995327	0	0	0	0	0	0	0	0	Anti-inflammatory effect of Adiantum capillus-veneris hydroalcoholic and aqueous extracts 
+ADRB2	8	4	188	33546600;None;33156843;32676577	0	1	0	1	1	0	0	0	Abdominal pain in patients with inflammatory bowel disease: association with single-nucleo | Sympathetic neural control of inflammation by ADRB2-mediated IL-10 secretion | A network medicine approach to investigation and population-based validation of disease ma
+FAAH	8	7	165	27327245;22917662;19053981;41700170;18493729;None;24530133	0	2	0	4	2	0	5	0	Fatty acid amide hydrolase (FAAH) blockade ameliorates experimental colitis by altering mi | The endocannabinoid system in inflammatory bowel diseases: from pathophysiology to therape | The role of fatty acid hydrolase gene variants in inflammatory bowel disease
+TRPV1	8	8	87	42507268;31966488;41096659;30935063;32760089;20411352;33251043;41700170	0	1	0	3	0	0	2	1	Transient receptor potential vanilloid channels in inflammatory bowel diseases: linking in | Upregulation of the transient receptor potential vanilloid 1 in colonic epithelium of pati | The Role of TRP Channels in Colitis and Inflammatory Bowel Disease: A Systematic Review
+PDGFRA	8	6	16	42001187;None;34347074;None;None;40823575	2	0	0	0	3	0	1	2	Deciphering immune and cellular reprogramming during the progression from inflammatory bow | Genomic analysis of colitis-associated cancers. | Germline Alterations in Patients With IBD-associated Colorectal Cancer
+PDGFRB	8	2	145	None;21037074	2	0	0	0	0	0	0	0	Upregulation of PDGF/PDGFR signaling contributes to intestinal fibrosis in Crohn’s disease | Inflammatory bowel disease-associated interleukin-33 is preferentially expressed in ulcera
+KIT	8	0			0	0	0	0	0	0	0	0	
+FGFR3	8	1	37	28524162	0	0	0	0	1	0	0	0	Targeted sequencing-based analyses of candidate gene variants in ulcerative colitis-associ
+HTR4	8	2	124	27480173;31294376	0	0	0	1	0	0	1	0	Protective Actions of Epithelial 5-Hydroxytryptamine 4 Receptors in Normal and Inflamed Co | Characterization of Serotonin Signaling Components in Patients with Inflammatory Bowel Dis
+CHRM1	8	0			0	0	0	0	0	0	0	0	
+FDPS	8	1	1	39407121	0	0	0	0	1	0	0	0	Identification of novel proteins in inflammatory bowel disease based on the gut-brain axis
+MME	8	5	3	None;None;None;None;None	0	0	0	0	0	2	0	0	S997 Opioid Exposure in Hospitalized Patients With Inflammatory Bowel Disease, in a Commun | P133 PRESCRIPTION OPIOID USE AMONG VETERANS WITH INFLAMMATORY BOWEL DISEASE | S0790 Correlations of Pain, Sleep, and Physical Activity in Hospitalized Subjects With Inf
+HRH2	8	1	61	30462522	0	1	0	1	0	0	1	0	Distinct roles of histamine H1- and H2-receptor signaling pathways in inflammation-associa
+CHRM3	8	1	0	41644789	0	0	0	0	0	0	0	0	Identification of key bioactive compounds of medicine-food homologous substances and their
+CHRM2	8	0			0	0	0	0	0	0	0	0	
+CHRM5	8	0			0	0	0	0	0	0	0	0	
+CHRM4	8	0			0	0	0	0	0	0	0	0	
+GUCY1B1	8	0			0	0	0	0	0	0	0	0	
+GUCY1A2	8	0			0	0	0	0	0	0	0	0	
+GUCY1A1	8	0			0	0	0	0	0	0	0	0	
+CLCN2	8	2	30	40038149;26716076	0	0	0	1	0	0	0	1	Chloride channels and mast cell function: pioneering new frontiers in IBD therapy | ClC-2 regulation of intestinal barrier function: Translation of basic science to therapeut
+CD3E	8	0			0	0	0	0	0	0	0	0	
+CNR1	8	4	85	20195480;21472688;30787385;38675452	0	0	0	0	1	0	1	0	The cannabinoid 1 receptor (CNR1) 1359 G/A polymorphism modulates susceptibility to ulcera | Role of cannabinoid receptors and RAGE in inflammatory bowel disease | Members of the endocannabinoid system are distinctly regulated in inflammatory bowel disea
+HRH1	8	0			0	0	0	0	0	0	0	0	
+IL1RAP	8	1	139	15498044	0	0	0	0	0	0	0	0	Imbalance between interleukin-1 agonists and antagonists: relationship to severity of infl
+IL36R	8	6	199	37292643;36376594;30452921;35177818;26813344;None	2	1	0	5	0	0	0	2	IL-36/IL-36R Signaling Promotes CD4+ T Cell-Dependent Colitis via Pro-Inflammatory Cytokin | Pro- and anti-inflammatory roles of interleukin (IL)-33, IL-36, and IL-38 in inflammatory  | Inhibiting Interleukin 36 Receptor Signaling Reduces Fibrosis in Mice With Chronic Intesti
+SLC6A3	8	0			0	0	0	0	0	0	0	0	
+PDE3A	8	0			0	0	0	0	0	0	0	0	
+TLR7	8	5	128	None;34659656;39464882;18220957;21953855	0	0	0	3	1	1	3	0	Toll-like receptor 7 protects against intestinal inflammation and restricts the developmen | Virus in the pathogenesis of inflammatory bowel disease: role of Toll-like receptor 7/8/3 | Toll-like receptor 7 protects against intestinal inflammation and restricts the developmen
+MMP9	8	7	108	23471340;None;24126633;36933193;None;27861153;29212256	3	0	0	5	1	0	5	0	Constitutive expression of MMP9 in intestinal epithelium worsens murine acute colitis and  | O-033 Overexpression of Matrix Metalloproteinase (MMP9) in Colonic Epithelium Mediates Pro | EMerging BiomARKers in Inflammatory Bowel Disease (EMBARK) study identifies fecal calprote
+SLC5A2	8	1	1	40023995	0	0	0	0	0	0	0	0	Genetic variation in targets of antihyperglycemic drugs and inflammatory bowel disease' ri
+GHR	8	3	41	28486400;28946616;None	0	0	0	2	0	0	0	0	Growth Hormone Resistance-Special Focus on Inflammatory Bowel Disease | Characterization of Growth Hormone Resistance in Experimental and Ulcerative Colitis | P0624 LIVER GROWTH HORMONE RESISTANCE PRECEDES GROWTH FAILURE IN EXPERIMENTAL COLITIS
+HTR3A	8	1	0	42821156	0	0	0	0	0	0	0	0	HTR3A Receptor Signaling in Human Disease: From Bioelectrical Regulation to Therapeutic Ta
+PPARA	8	5	182	32536865;20650341;20671959;None;42123407	0	2	0	4	1	0	3	0	Peroxisome Proliferator-Activated Receptors: Experimental Targeting for the Treatment of I | PPARα contributes to colonic protection in mice with DSS-induced colitis | Molecular Characterization of the Onset and Progression of Colitis in Inoculated Interleuk
+IGF1R	8	1	29	29290648	0	0	0	0	0	0	0	0	Relation of the IGF/IGF1R system to autophagy in colitis and colorectal cancer
+S1PR2	8	6	63	None;35537530;42628143;35707833;29854830;29788359	0	1	0	5	0	0	3	3	P-168 S1P Signaling in Inflammatory Bowel Disease and Colitis-Associated Cancer | S1PR2/RhoA/ROCK1 pathway promotes inflammatory bowel disease by inducing intestinal vascul | Tetrastigma hemsleyanum polysaccharides ameliorate inflammatory bowel disease via sphingos
+S1PR3	8	4	149	28279838;35885040;41712781;None	0	0	1	1	0	2	1	0	Modulation of sphingosine-1-phosphate in inflammatory bowel disease | Sphingosine 1-Phosphate Modulation in Inflammatory Bowel Diseases: Keeping Lymphocytes Out | Discovery of Novel Selective Dual Agonists Targeting S1PR1 and S1PR5 for the Treatment of 
+IL2RG	8	4	9	39570897;42969327;37461086;32490820	0	0	0	3	2	0	0	0	Development of a novel complex inflammatory bowel disease mouse model: Reproducing human i | Atypical X-Linked Severe Combined Immunodeficiency in a Patient With Early-Onset Inflammat | A novel X-linked mutation in IL2RG associated with early-onset inflammatory bowel disease:
+IL2RB	8	2	54	23972291;19471255	0	0	0	1	2	0	1	0	Polymorphisms in the IL2RA and IL2RB genes in inflammatory bowel disease risk | Novel association of the interleukin 2-interleukin 21 region with inflammatory bowel disea
+IL2RA	8	4	54	23972291;None;19471255;34226674	0	0	0	1	4	0	1	0	Polymorphisms in the IL2RA and IL2RB genes in inflammatory bowel disease risk | P095 Consequences of an IL2RA locus duplication in a very early onset inflammatory bowel d | Novel association of the interleukin 2-interleukin 21 region with inflammatory bowel disea
+ADORA2B	8	5	96	25850656;23638125;19253308;None;22038827	1	0	0	2	0	0	2	0	Epithelial-specific A2B adenosine receptor signaling protects the colonic epithelial barri | The stimulatory adenosine receptor ADORA2B regulates serotonin (5-HT) synthesis and releas | New bioinformatics approach to analyze gene expressions and signaling pathways reveals uni
+ADORA2A	8	1	55	19253308	0	0	0	0	0	0	0	0	New bioinformatics approach to analyze gene expressions and signaling pathways reveals uni
+SCN4A	8	0			0	0	0	0	0	0	0	0	
+MAPK14	8	2	392	11994493;33747278	0	1	1	0	1	1	0	0	p38 mitogen-activated protein kinase is activated and linked to TNF-alpha signaling in inf | NGS study of glucocorticoid response genes in inflammatory bowel disease patients
+PDCD1	8	4	48	29065967;19160029;15959535;38044341	0	0	0	2	2	0	1	0	PD-1 deficiency protects experimental colitis via alteration of gut microbiota | Polymorphisms of PTPN11 coding SHP-2 as biomarkers for ulcerative colitis susceptibility i | PDCD1: a tissue-specific susceptibility locus for inherited inflammatory disorders
+SCN5A	8	2	57	25898860;29167113	0	0	0	0	1	0	0	0	The role of the SCN5A-encoded channelopathy in irritable bowel syndrome and other gastroin | Irritable bowel syndrome patients have SCN5A channelopathies that lead to decreased NaV1.5
+PIKFYVE	8	1	37	24767819	0	1	1	0	0	0	1	0	Structure-activity relationship study, target identification, and pharmacological characte
+HDAC3	8	7	115	38903915;39143689;39050859;37788331;25367825;41110099;36602872	0	2	2	4	0	0	3	0	Macrophagic HDAC3 inhibition ameliorates Dextran Sulfate Sodium induced inflammatory bowel | HDAC3 in action: Expanding roles in inflammation and inflammatory diseases | The role of HDAC3 in inflammation: mechanisms and therapeutic implications
+HDAC6	8	8	115	None;None;27827303;28321036;25367825;None;35330829;41218099	0	2	0	7	0	1	5	0	OP23 CKD-506, a novel histone deacetylase (HDAC) 6 inhibitor, ameliorates colitis in vario | DOP67 CKD-506, a selective histone deacetylase (HDAC) 6 inhibitor, ameliorates colitis thr | An HDAC6 Inhibitor Confers Protection and Selectively Inhibits B-Cell Infiltration in DSS-
+HDAC1	8	7	103	36106389;39553425;24040068;24525021;25606026;42692662;None	0	1	0	5	0	0	5	0	Histone deacetylase 1 and 3 inhibitors alleviate colon inflammation by inhibiting Th17 cel | Propionate-producing engineered probiotics ameliorated murine ulcerative colitis by restor | HDAC1 and HDAC2 restrain the intestinal inflammatory response by regulating intestinal epi
+HDAC2	8	7	115	25367825;24525021;40776401;24040068;None;None;30375383	1	0	0	5	1	0	2	0	Review article: selective histone deacetylase isoforms as potential therapeutic targets in | The acetylome regulators Hdac1 and Hdac2 differently modulate intestinal epithelial cell d | Akkermansia muciniphila-Derived N-Acetylspermidine Modulates the Localization of Intestina
+CXCL10	8	8	304	22685032;26520877;19758172;37228614;17584151;16116313;18370870;37328529	0	1	0	3	0	0	2	0	Enhanced expression of CXCL10 in inflammatory bowel disease: potential role of mucosal Tol | Chemokine and cytokine levels in inflammatory bowel disease patients | Chemokines as novel therapeutic targets for inflammatory bowel disease
+IFNAR1	8	5	100	41835400;24555997;21365015;23913971;29190678	0	1	0	5	1	1	3	3	Type I interferon signaling promotes mucosal inflammation in murine models of colitis | Type I interferon signalling in the intestinal epithelium affects Paneth cells, microbial  | Localized delivery of interferon-β by Lactobacillus exacerbates experimental colitis
+IFNAR2	8	0			0	0	0	0	0	0	0	0	
+OPRD1	8	0			0	0	0	0	0	0	0	0	
+OPRK1	8	1	0	42386506	0	0	0	0	1	0	0	0	Peripheral κ opioid receptor in pain and inflammation: From molecular signalling and gene 
+CX3CL1	8	7	333	19758172;28842393;22045567;None;17285595;27942903;12940913	0	2	0	4	1	0	2	0	Chemokines as novel therapeutic targets for inflammatory bowel disease | E6130, a Novel CX3C Chemokine Receptor 1 (CX3CR1) Modulator, Attenuates Mucosal Inflammati | CX3CR1 regulates intestinal macrophage  homeostasis, bacterial translocation,  and colitog
+IL6	8	6	129	17031175;18535667;29775600;33047210;38085149;33979652	0	1	1	2	2	0	2	1	Mechanisms of tissue damage in inflammatory bowel disease | The transcription factor IFN regulatory factor-4 controls experimental colitis in mice via | Variation in Interleukin 6 Receptor Gene Associates With Risk of Crohn's Disease and Ulcer
+IL13	8	5	149	29081776;42418669;18277086;42245149;28132889	0	0	0	2	0	0	1	0	Innate Lymphoid Cells in Intestinal Inflammation | Mast cell-derived IL-13 as a driver of Crohn disease-associated intestinal fibrosis | Immune system alterations in patients with inflammatory bowel disease during remission
+DHODH	8	3	74	34957834;20310011;23078909	0	0	0	2	0	0	2	0	Discovery of Orally Available Retinoic Acid Receptor-Related Orphan Receptor γ-t/Dihydroor | 4SC-101, a novel immunosuppressive drug, inhibits IL-17 and attenuates colitis in two muri | Efficacy, safety and tolerability of vidofludimus in patients with inflammatory bowel dise
+RIPK1	8	8	94	42593061;36466854;31164887;None;38586767;34462571;31427374;None	0	0	3	5	3	1	2	3	Receptor interacting protein kinase 1 as a potential therapeutic target in inflammatory bo | RIPK1 mutations causing infantile-onset IBD with inflammatory and fistulizing features | Dysregulation of Intestinal Epithelial Cell RIPK Pathways Promotes Chronic Inflammation in
+CD52	8	4	28	25087772;29899181;24160470;35159124	0	0	0	3	0	0	3	0	Anti-mouse CD52 monoclonal antibody ameliorates intestinal epithelial barrier function in  | Anti-mouse CD52 Treatment Ameliorates Colitis through Suppressing Th1/17 Mediated Inflamma | Anti-mouse CD52 monoclonal antibody ameliorates iron-deficient anaemia in IL-10 knockout m
+GLP2R	8	2	73	42285360;24875097	1	0	1	2	0	0	1	0	Gly2]-GLP-2(1-5): An ultra-short GLP-2 peptide for intestinal mucosal protection in inflam | Glugacon-like peptide-2: broad receptor expression, limited therapeutic effect on intestin
+IL17RA	8	1	0	42056229	0	0	0	1	0	0	1	0	CXCL5 is associated with neutrophil-driven intestinal inflammation and IL-17-associated ep
+IL17A	8	7	753	33859636;21144017;30193869;31755523;23652560;37260537;19448631	0	1	0	2	1	0	2	2	Role of the IL23/IL17 Pathway in Crohn's Disease | Differential mucosal expression of Th17-related genes between the inflamed colon and ileum | Importance of TLR9-IL23-IL17 axis in inflammatory bowel disease development: Gene expressi
+IFNGR1	8	2	66	28139755;42120015	1	0	0	1	2	0	0	0	Genetically determined high activity of IL-12 and IL-18 in ulcerative colitis and TLR5 in  | The interleukin-10/interleukin-10Rα axis in fibroblasts limits large intestinal pathology 
+IFNGR2	8	2	66	None;28139755	0	0	0	1	1	0	0	0	P064 INTERFERON-GAMMA INDUCED VASCULAR IMPAIRMENT CONTRIBUTES TO THE PATHOGENESIS OF INFLA | Genetically determined high activity of IL-12 and IL-18 in ulcerative colitis and TLR5 in 
+IL1A	8	0			0	0	0	0	0	0	0	0	
+IL1B	8	5	144	10380697;10192196;35022690;18942754;None	0	0	0	1	3	0	0	0	IL1B gene polymorphisms influence the course and severity of inflammatory bowel disease | Significant differences in the interleukin-1beta and interleukin-1 receptor antagonist gen | Detailed Transcriptional Landscape of Peripheral Blood Points to Increased Neutrophil Acti
+EPCAM	8	7	173	39188786;34974569;27302973;38415550;33201212;27521512;35493520	1	0	0	2	1	0	0	1	The downregulation of tight junction proteins and pIgR in the colonic epithelium causes th | Very early onset inflammatory bowel disease: Spectrum of clinical presentation, diagnostic | Phenotypic and Genotypic Characterisation of Inflammatory Bowel Disease Presenting Before 
+TNFRSF4	8	4	219	None;39085655;41710888;10562584	1	1	0	2	0	0	1	1	P106 INFLAMMATORY BOWEL DISEASE CHARACTERIZATION OF SHARED AND UNIQUE ALTERATIONS IN IMMUN | Characterization of novel CD8+ regulatory T cells and their modulatory effects in murine m | The interaction between dendritic cells and T follicular helper cells drives inflammatory 
+OSMR	8	7	805	None;28368383;33624092;None;None;37841259;32195265	1	1	2	2	1	2	1	1	P247 Oncostatin M and its receptor are markers of endoscopic and histological disease acti | Oncostatin M drives intestinal inflammation and predicts response to tumor necrosis factor | Oncostatin M Is a Biomarker of Diagnosis, Worse Disease Prognosis, and Therapeutic Nonresp
+ACVR1	8	2	84	31683698;36003055	0	0	0	0	1	0	0	0	ACVR1 Function in Health and Disease | Multi-omics therapeutic perspective on ACVR1 gene: from genetic alterations to potential t
+ITGA2	8	2	31	30718226;16534417	0	1	0	2	0	0	1	1	Loss of Forkhead Box O3 Facilitates Inflammatory Colon Cancer: Transcriptome Profiling of  | Integrin alpha2beta1 regulates neutrophil recruitment and inflammatory activity in experim
+REN	8	0			0	0	0	0	0	0	0	0	
+ALOX5AP	8	0			0	0	0	0	0	0	0	0	
+IL11RA	8	0			0	0	0	0	0	0	0	0	
+RARB	8	2	44	35275975;33390653	0	0	0	0	0	0	0	0	Profound gene expression changes in the epithelial monolayer of active ulcerative colitis  | An initial genome-wide investigation of protein-losing enteropathy in Gordon setters: Expl
+RARA	8	1	44	35275975	0	0	0	0	0	0	0	0	Profound gene expression changes in the epithelial monolayer of active ulcerative colitis 
+IL21	8	7	137	19201773;19471255;16760750;28685527;None;19455118;21144017	0	0	0	2	3	0	2	1	Genetic variants in the region harbouring IL2/IL21 associated with ulcerative colitis | Novel association of the interleukin 2-interleukin 21 region with inflammatory bowel disea | New mediators of immunity and inflammation in inflammatory bowel disease
+MC4R	8	1	1	41002740	0	1	1	1	1	0	0	0	Polymorphism of Melanocortin Receptor Genes-Association with Inflammatory Traits and Disea
+CNR2	8	5	21	21472688;35717484;41700170;25599774;42133571	0	0	0	1	2	0	2	1	Role of cannabinoid receptors and RAGE in inflammatory bowel disease | Increased expression of CB2 receptor in the intestinal biopsies of children with inflammat | Altered endocannabinoid system gene expression in inflammatory bowel disease mucosa: New p
+CXCR2	8	7	473	None;14738862;None;33042416;18653784;24229710;17656654	0	0	0	7	0	0	3	2	CXCR2 plays critical roles in colitis and colitis-associated cancer through trafficking of | Contrasting roles for CXCR2 during experimental colitis | CXCR2 may be critical in recruiting neutrophils (PMN) into the inflamed colon in DSS‐induc
+PTGER4	8	8	91	20561984;23300802;24793213;32464244;20117335;32846747;21818367;33558271	0	1	1	2	6	0	0	1	Study of chromosomal region 5p13.1 in Crohn's disease, ulcerative colitis, and rheumatoid  | PTGER4 expression-modulating polymorphisms in the 5p13.1 region predispose to Crohn's dise | PTGER4 modulating variants in Crohn's disease
+SERPINC1	8	1	3	38923313	1	0	0	0	0	0	0	0	SERPINC1, a new prognostic predictor of colon cancer, promote colon cancer progression thr
+FFAR2	8	6	185	34480991;31846762;34444876;43043694;38467381;33897470	0	0	0	3	0	0	3	1	The role of fatty acids in Crohn's disease pathophysiology - An overview | Free Fatty Acid Receptors as new potential therapeutic target in inflammatory bowel diseas | Activation of Free Fatty Acid Receptor 4 Affects Intestinal Inflammation and Improves Colo
+CD14	8	8	141	7538056;19637338;28411859;12126249;11843056;15764151;22219617;19072354	0	1	1	2	5	0	2	1	Evidence for a CD14+ population of monocytes in inflammatory bowel disease mucosa--implica | Analysis of Cd14 as a genetic modifier of experimental inflammatory bowel disease (IBD) in | CD14 Plays a Protective Role in Experimental Inflammatory Bowel Disease by Enhancing Intes
+TLR2	8	8	163	19072354;28388655;18040078;22101184;20034678;26023918;25318894;36768553	0	1	0	0	4	0	0	0	Expression of Toll-like receptors in the intestinal mucosa of patients with inflammatory b | Functional Toll-Like Receptor (TLR)2 polymorphisms in the susceptibility to inflammatory b | Expression of Toll-like receptor 2 (TLR2), TLR4, and CD14 in biopsy samples of patients wi
+GPR84	8	6	76	None;40930295;34912006;34661077;35427647;35195005	0	5	3	4	1	1	2	1	P0033 GPR84, which is increased in Ulcerative Colitis patients, regulates the cytokine sec | Isobavachalcone ameliorates TNBS-induced Crohn's disease-like colitis via GPR84-PI3K-AKT a | GPR84 signaling promotes intestinal mucosal inflammation via enhancing NLRP3 inflammasome 
+TPH2	8	1	1	40803543	0	0	0	1	0	0	1	0	Protective role of bovine lactoferrin in modulating the intestinal serotonergic system: Im
+TPH1	8	6	391	41465348;31294376;None;29382152;19706294;None	0	1	0	3	1	0	3	0	Expression Alterations and Correlative Analysis of TPH1/hsa-miR-194-5p/NEAT1 and MAOA/hsa- | Characterization of Serotonin Signaling Components in Patients with Inflammatory Bowel Dis | A33 ROLE OF SEROTONIN-AUTOPHAGY AXIS IN INTESTINAL INFLAMMATION
+CCL11	8	8	161	34625710;None;21498668;30417021;11346206;26874691;18981162;23562811	0	3	1	5	2	0	4	2	CCL11 exacerbates colitis and inflammation-associated colon tumorigenesis | 16 CCL11 EXACERBATES COLITIS VIA MODULATION OF EPITHELIAL WOUND REPAIR | Colonic eosinophilic inflammation in experimental colitis is mediated by Ly6C(high) CCR2(+
+F13A1	8	1	36	33535700	0	0	0	1	0	0	0	0	Factor XIII-A in Diseases: Role Beyond Blood Coagulation
+MAP3K8	8	5	271	None;26215868;34944097;12486099;None	0	1	1	2	3	0	1	1	Risk of Inflammatory Bowel Disease Following Hospital-Treated Infections and Modulatory Ro | A TPL2 (MAP3K8) disease-risk polymorphism increases TPL2 expression thereby leading to inc | Unravelling the Impact of the Genetic Variant rs1042058 within the TPL2 Risk Gene Locus on
+CD40LG	8	6	124	26528290;17075342;28333213;29909694;15055038;10820284	0	3	0	2	1	1	0	0	The Contribution of CD40/CD40L Axis in Inflammatory Bowel Disease: An Update | The proportion of CD40+ mucosal macrophages is increased in inflammatory bowel disease whe | X Chromosome-wide Association Study Identifies a Susceptibility Locus for Inflammatory Bow
+SELPLG	8	0			0	0	0	0	0	0	0	0	
+PTAFR	8	2	0	None;None	0	1	0	2	0	0	1	0	Platelet Activating Factor Receptor (PAFR) Regulates Colitis‐induced Pulmonary Inflammatio | Platelet‐activating Factor (PAF) Regulates T Cell Activation and Trafficking in Dextran Su
+IL4R	8	2	78	10663555;25526479	0	0	0	0	1	0	0	0	Analysis of single-nucleotide polymorphisms in the interleukin-4 receptor gene for associa | DNA methylation profile of genes involved in inflammation and autoimmunity in inflammatory
+DRD2	8	2	41	16977509;41155360	0	0	0	1	1	0	0	0	Dopamine D2 receptor polymorphisms in inflammatory bowel disease and the refractory respon | The Heteromeric Dopamine Receptor D2:D3 Controls the Gut Recruitment and Suppressive Activ
+PTHLH	8	1	32	29577935	1	0	0	1	0	0	0	0	Parathyroid Hormone-Like Hormone Induces Epithelial-to-Mesenchymal Transition of Intestina
+HTR2A	8	1	4	28900078	0	0	0	0	1	0	1	0	Polymorphic Variants of Glutamate Receptor (GRIK5, GRIN2B) and Serotonin Receptor (HTR2A) 
+HTR2C	8	0			0	0	0	0	0	0	0	0	
+IL18	8	7	570	17710779;15190610;12572878;26638073;40118817;31253830;21388882	0	1	1	1	2	1	1	1	Interleukin-18 and its binding protein in patients with inflammatory bowel disease during  | Interleukin 18 as a new immunomodulator of some digestive tract diseases | IL18 polymorphism is associated with an increased risk of Crohn's disease
+CD3G	8	0			0	0	0	0	0	0	0	0	
+CD3D	8	1	15	29909694	0	0	0	1	0	0	0	0	Crucial genes of inflammatory bowel diseases explored by gene expression profiling analysi
+TNFSF11	8	4	14	32670246;43002066;41425598;41282744	0	0	0	1	2	0	0	0	Denosumab Regulates Gut Microbiota Composition and Cytokines in Dinitrobenzene Sulfonic Ac | Interpretable machine learning applied to high-dimensional salivary proteomics in pediatri | Stratified shared genetic architecture of IBD and RA: an integrated analysis from polygeni
+FGFR2	8	5	189	None;27063727;None;40869955;40188210	1	0	0	2	0	0	1	1	Genomic analysis of colitis-associated cancers. | Genomic Alterations Observed in Colitis-Associated Cancers Are Distinct From Those Found i | Colorectal cancer in inflammatory bowel disease
+NR3C2	8	2	0	42606759;42315073	0	0	0	1	0	0	1	0	Recombinant human Thymosin β4 ameliorates experimental colitis and intestinal fibrosis thr | Brominated flame retardants: UQCRC1 and NR3C2 as potential targets in IBD and CRC
+GCGR	8	2	10	40041889;None	1	0	0	2	0	0	2	1	Dual activation of GCGR/GLP1R signaling ameliorates intestinal fibrosis via metabolic regu | OP25 Dual activation of GCGR/GLP1R signaling ameliorates intestinal fibrosis via metabolic
+ADORA1	8	0			0	0	0	0	0	0	0	0	
+ADORA3	8	2	55	19253308;39098229	0	0	0	1	0	0	1	0	New bioinformatics approach to analyze gene expressions and signaling pathways reveals uni | ADORA3 activation promotes goblet cell differentiation via enhancing HMGCS2-mediated ketog
+VKORC1	8	1	1	None	0	0	0	0	1	0	0	0	S958 Pharmacogene CYP1A2*1F Polymorphism Lowers Anti-TNF (infliximab) Response in Inflamma
+SIGMAR1	8	3	8	40669713;None;37051024	0	0	0	2	2	0	1	0	Antidepressants and risk of inflammatory bowel disease: A drug-target Mendelian randomizat | Sigmar1 Deficiency Promotes Inflammatory Signals By Altering Nitric Oxide Bioavailability  | Sigmar1 ablation leads to lung pathological changes associated with pulmonary fibrosis, in
+GRIN2A	8	0			0	0	0	0	0	0	0	0	
+AR	8	7	123	31678552;39432625;36018043;17218473;37611322;42511821;None	0	1	0	3	0	0	2	0	Clematichinenoside AR ameliorated spontaneous colitis in Il-10-/- mice associated with imp | Atopic disease and inflammatory bowel disease: A bidirectional Mendelian randomization stu | Aeroallergen-related Diseases Predate the Diagnosis of Inflammatory Bowel Disease
+ESR2	8	0			0	0	0	0	0	0	0	0	
+TNFSF14	8	6	69	41030453;24560868;30524422;None;None;33568785	0	1	0	5	0	1	3	3	TNFSF14 (LIGHT) in intestinal inflammation: balancing immune activation and resolution in  | The tumor necrosis factor family member TNFSF14 (LIGHT) is required for resolution of inte | The Tumor Necrosis Factor Superfamily Members TNFSF14 (LIGHT), Lymphotoxin β and Lymphotox
+CTLA4	8	7	107	12465728;20537165;20491567;16015687;19103559;22346247;15784471	0	0	0	0	6	0	1	0	CTLA4 gene polymorphisms in Dutch and Chinese patients with inflammatory bowel disease | The CTLA4 variants may interact with the IL23R- and NOD2-conferred risk in development of  | CTLA4 CT60 single-nucleotide polymorphism is associated with Slovenian inflammatory bowel 
+KDR	8	1	37	15549445	0	0	0	0	0	0	0	0	Altered expression of angiogenic factors in the VEGF-Ets-1 cascades in inflammatory bowel 
+MET	8	3	32	37897556;22112433;None	0	0	0	0	0	0	0	0	Co-design and Consultation Ensure Consumer Needs Are Met: Building an eHealth Platform for | Met-enkephalins in patients with inflammatory bowel diseases | P118 Inflammatory Bowel Disease Unclassified and Ulcerative Colitis: different outcomes? M
+CCR5	8	8	52	11354628;36341422;28140695;15492753;42794723;11141322;11393656;None	0	0	0	2	3	0	2	1	Analysis of the CC chemokine receptor 5 (CCR5) delta-32 polymorphism in inflammatory bowel | Role of periostin in inflammatory bowel disease development and synergistic effects mediat | CCR5 expression in inflammatory bowel disease and its correlation with inflammatory cells 
+SIRT1	8	8	96	24850427;38729522;25013930;32765699;35893393;24549276;36574744;40076434	0	0	0	7	0	0	6	1	Defective expression of SIRT1 contributes to sustain inflammatory pathways in the gut | SIRT1 Stabilizes β-TrCP1 to Inhibit Snail1 Expression in Maintaining Intestinal Epithelial | Loss of Sirt1 function improves intestinal anti-bacterial defense and protects from coliti
+CYP17A1	8	1	0	41644789	0	0	0	0	0	0	0	0	Identification of key bioactive compounds of medicine-food homologous substances and their
+SRD5A3	8	1	0	41569127	0	0	0	0	0	0	0	0	Genome-wide Mendelian randomization implicates metabolism-related gene expression in infla
+SRD5A2	8	0			0	0	0	0	0	0	0	0	
+SRD5A1	8	0			0	0	0	0	0	0	0	0	
+F8	8	2	17	32259068;25993691	0	0	0	2	0	0	1	0	Antibody-Mediated Delivery of VEGFC Ameliorates Experimental Chronic Colitis | Alternatively Spliced EDA Domain of Fibronectin Is a Target for Pharmacodelivery Applicati
+PGR	8	0			0	0	0	0	0	0	0	0	
+ESR1	8	3	27	31450614;32456486;None	0	0	0	0	1	0	0	0	ESR1 Gene Variants Are Predictive of Osteoporosis in Female Patients with Crohn's Disease | Methylation patterns in dysplasia in inflammatory bowel disease patients | P829 Methylation patterns in dysplasia in inflammatory bowel disease patients
+FUT2	8	8	104	None;42484923;28167958;21725903;None;35923409;23075394;34419617	0	0	0	3	5	0	3	0	FUT2 deficiency may influence the pathogenesis of inflammatory bowel diseases through gut  | FUT2-mediated α1,2-fucosylation in inflammatory bowel disease: mechanisms and translationa | Association of Fucosyltransferase 2 Gene Polymorphisms with Inflammatory Bowel Disease in 
+RNF186	8	8	217	40328563;27381925;24068945;33280498;40230421;31363759;34623328;32486221	0	1	0	3	6	0	0	0	RNF186 gene variant and zonulin levels in inflammatory bowel disease: A pilot study | Regulation of intestinal homeostasis by the ulcerative colitis-associated gene RNF186 | Deep resequencing of GWAS loci identifies rare variants in CARD9, IL23R and RNF186 that ar
+MST1	8	8	89	39202524;41006633;20024904;19079170;22237417;19657358;19647622;28129359	0	5	0	3	7	0	2	1	Macrophage-Stimulating 1 Polymorphism rs3197999 in Pediatric Patients with Inflammatory Bo | Epithelial MST1 deficiency promotes pyroptosis and aggravates inflammatory bowel disease v | Variants at the 3p21 locus influence susceptibility and phenotype both in adults and early
+HNF4A	8	8	197	24415854;22914433;None;37526424;None;24980432;32086718;33300557	0	0	0	5	5	0	5	1	Hepatocyte nuclear factor 4-alpha involvement in liver and intestinal inflammatory network | Association between genetic variants in the HNF4A gene and childhood-onset Crohn's disease | Poster Session II - A294 DEPLETION OF COLONIC HNF4A ACCENTUATES CITROBACTER RODENTIUM INFE
+PDLIM5	8	0			0	0	0	0	0	0	0	0	
+NR5A2	8	5	74	35058554;30686824;30305617;35741034;24570488	0	0	0	4	1	0	2	0	Cross-tissue transcriptome-wide association studies identify susceptibility genes shared b | Intestinal glucocorticoid synthesis enzymes in pediatric inflammatory bowel disease patien | LRH-1 mitigates intestinal inflammatory disease by maintaining epithelial homeostasis and 
+ETS2	8	7	161	40922284;None;18942749;38937615;38839969;40154882;38956300	0	4	1	0	4	0	0	3	Role of ETS2 gene in inflammatory bowel disease: A narrative review | Impact of ETS2 rs2836882 Polymorphism on TNF-α-Inhibitor Response in Inflammatory Bowel Di | Acute experimental colitis and human chronic inflammatory diseases share expression of inf
+SMAD3	8	7	421	21530736;41465184;30653987;23287011;23155305;24244446;None	0	0	0	4	3	0	2	3	Recent insights into the genetics of inflammatory bowel disease | From Polymorphisms to Phenotypes: SMAD3 rs17293632 and LTBP3 rs11545200 in Pediatric Infla | Genetic variants of SMAD2/3/4/7 are associated with susceptibility to ulcerative colitis i
+SHARPIN	8	4	72	22452937;None;32165044;33400084	0	2	0	2	1	0	1	0	SHARPIN is a key regulator of immune and inflammatory responses | Regulation of Inflammation, Innate Immunity and Intestinal Homeostasis by HOIL1 | A novel role for SHARPIN in amyloid-β phagocytosis and inflammation by peripheral blood-de
+ATG16L1	8	7	1887	18366306;18495612;20540703;28542425;17200669;20117335;19783656	1	0	0	1	6	0	1	0	Classification of genetic profiles of Crohn's disease: a focus on the ATG16L1 gene | Correlation of the autophagosome gene ATG16L1 polymorphism and inflammatory bowel disease | Autophagy and Crohn's disease: at the crossroads of infection, inflammation, immunity, and
+SDF2L1	8	1	0	None	1	0	0	1	0	0	0	0	P0094 The Role Of Sdf2l1 On Intestinal Physiology And Inflammatory Bowel Disease
+TMEM258	8	2	55	41054129;27974209	1	1	0	2	2	0	0	0	TMEM258 modulates immune infiltration networks underlying co-susceptibility to Crohn disea | TMEM258 Is a Component of the Oligosaccharyltransferase Complex Controlling ER Stress and 
+SLC39A8	8	6	153	27492617;38839750;30703110;33139556;42277207;31521203	0	1	0	4	4	0	1	1	A Pleiotropic Missense Variant in SLC39A8 Is Associated With Crohn's Disease and Human Gut | The manganese transporter SLC39A8 links alkaline ceramidase 1 to inflammatory bowel diseas | SLC39A8 missense variant is associated with Crohn's disease but does not have a major impa
+PPIF	8	2	752	33828297;38155235	0	1	0	0	1	0	0	0	Genome-wide enhancer maps link risk variants to disease genes | Identification of neutrophil extracellular traps and crosstalk genes linking inflammatory 
+PLCG2	8	4	1543	28067908;41507916;40666956;38965708	0	0	0	3	4	1	1	1	Genome-wide association study implicates immune activation of multiple integrin genes in i | PLCG2 across human disease: genetic variants, signaling mechanisms, and clinical implicati | A collection of patient-derived intestinal organoid lines reveals epithelial phenotypes as
+ATG4C	8	3	189	36038634;None;42913803	1	0	0	1	2	0	1	0	Large-scale sequencing identifies multiple genes and rare variants associated with Crohn's | OP20 Expanding the genetic spectrum of inflammatory bowel disease through large-scale exom | The ATG4 family: Molecular gatekeepers of autophagic flux and emerging targets for disease
+IFIH1	8	6	45	39140676;41695592;34185153;34189822;38757311;34758847	0	0	0	4	4	0	2	1	Clinicopathologic Features of Primary Immunodeficiency Monogenic Disease-related Very Earl | How loss-of-function mutations in IFIH1 contribute to infectious and/or inflammatory disea | IFIH1 loss-of-function variants contribute to very early-onset inflammatory bowel disease
+RELA	8	5	61	None;25956706;40876844;41591550;34155144	0	0	0	2	2	0	1	2	P34 Identification and automated phenotypic characterisation of putative autosomal dominan | Correlation of Biomarker Expression in Colonic Mucosa with Disease Phenotype in Crohn's Di | RELA Haploinsufficiency Manifesting as an Atypical Phenotype of Crohn's Disease
+STAT3	8	8	131	18777586;40627320;20200543;27852544;22197944;None;None;22269120	0	0	0	4	4	0	3	1	Role of STAT3 in inflammatory bowel disease | The Significance of STAT3 in Colonic Diseases: A Comprehensive Study of Pathological Roles | STAT3 locus in inflammatory bowel disease and multiple sclerosis susceptibility
+ITGAV	8	4	76	39526957;33201212;35692981;32776006	0	0	0	1	3	0	0	1	Human ITGAV variants are associated with immune dysregulation, brain abnormalities, and co | Serum proteomic profiling at diagnosis predicts clinical course, and need for intensificat | Exome Sequencing Identifies the Extremely Rare ITGAV and FN1 Variants in Early Onset Infla
+DOK2	8	4	163	22419656;27450811;25435967;34505522	0	0	0	1	0	0	1	0	Mucosal genome-wide methylation changes in inflammatory bowel disease | Loss of Dok-1 and Dok-2 in mice causes severe experimental colitis accompanied by reduced  | Expression and significance of DOK2 in colorectal cancer
+IL10RA	8	7	1405	19890111;32086718;42386341;22550014;36082572;24216686;24507158	0	0	0	4	3	0	0	0	Inflammatory bowel disease and mutations affecting the interleukin-10 receptor | Inflammatory bowel disease: between genetics and microbiota | Third salvage haematopoietic stem cell transplantation in a child with very early-onset IB
+ADCY7	8	5	175	28067910;None;31363759;42951970;39957491	0	0	1	2	5	0	0	0	Exploring the genetic architecture of inflammatory bowel disease by whole-genome sequencin | OP001 Whole genome sequencing and imputation in inflammatory bowel disease identifies 26 n | Rare and common variant discovery in complex disease: the IBD case study
+IL10	8	7	295	31304220;28597964;34399038;21519361;None;24507158;None	0	0	1	7	0	0	1	0	Current concepts in pediatric inflammatory bowel disease; IL10/IL10R colitis as a model di | Interleukin-10 receptor mutation presenting with severe nappy ulceration and infantile inf | IL-10 Receptor Neutralization-Induced Colitis in Mice: A Comprehensive Guide
+TAGAP	8	4	227	41058702;24582067;36704549;21298027	0	0	0	2	4	0	2	2	TAGAP restrains myeloid and T cell activation in inflammatory bowel disease | T-cell activation Rho GTPase-activating protein expression varies with inflammation locati | T-cell activation Rho GTPase-activating protein maintains intestinal homeostasis by regula
+TNFAIP3	8	7	40	25956706;None;None;25234043;29788367;36467491;36162004	0	1	1	4	2	0	1	1	Correlation of Biomarker Expression in Colonic Mucosa with Disease Phenotype in Crohn's Di | TNFAIP3 DRIVES COLITIS THROUGH DEATH CELL AND TNFα PRODUCTION | P006 A NEW MODEL OF SPONTANEOUS INNATE IMMUNE MEDIATED COLITIS
+IL23R	8	7	2995	17068223;17508420;17786191;19175939;17484863;20117335;27852544	0	0	0	0	6	0	3	1	A genome-wide association study identifies IL23R as an inflammatory bowel disease gene | Contribution of the novel inflammatory bowel disease gene IL23R to disease susceptibility  | rs1004819 is the main disease-associated IL23R variant in German Crohn's disease patients:
+IL18RAP	8	5	798	18439550;21298027;20176734;21983784;24842757	0	1	1	1	5	1	2	0	Genetic analysis of innate immunity in Crohn's disease and ulcerative colitis identifies t | A meta-analysis of genome-wide association scans identifies IL18RAP, PTPN2, TAGAP, and PUS | Comparative genetic analysis of inflammatory bowel disease and type 1 diabetes implicates 
+PTPN22	8	8	125	40684363;21287672;24971461;16185328;28243041;20101775;16185327;27403297	0	0	0	0	8	0	0	0	Association of PTPN22 single nucleotide polymorphisms (-1123G/C, +788G/A and +1858C/T) wit | Differential association of two PTPN22 coding variants with Crohn's disease and ulcerative | Polymorphisms in the inflammatory pathway genes TLR2, TLR4, TLR9, LY96, NFKBIA, NFKB1, TNF
+SP140	8	7	78	36130593;None;28783698;35952671;None;35986286;30102396	0	5	2	4	6	0	1	3	Immune chromatin reader SP140 regulates microbiota and risk for inflammatory bowel disease | P002 Specific genome editing to model hypermethylation of the SP140 gene that associates t | Maintenance of macrophage transcriptional programs and intestinal homeostasis by epigeneti
+CARMIL2	8	7	39	33723309;None;42115812;31115454;36515678;37855284;42877832	0	1	0	7	3	0	0	0	Novel CARMIL2 loss-of-function variants are associated with pediatric inflammatory bowel d | OP11 Expanded genome-wide association study of Inflammatory Bowel Disease identifies 174 n | Gastrointestinal stenosis: an underrecognized complication of CARMIL2 deficiency
+CCR7	8	6	59	41710888;21292999;31214045;20150960;16185674;25637591	1	0	0	2	0	0	0	2	The interaction between dendritic cells and T follicular helper cells drives inflammatory  | Impact of CCR7 on the gastrointestinal field effect | Analysis of Genes Involved in Ulcerative Colitis Activity and Tumorigenesis Through System
+BACH2	8	7	47	None;None;29991969;35313725;32082072;42047686;29452228	0	0	0	2	5	0	2	1	A82 A BACH2 GENE VARIANT IS ASSOCIATED WITH POST-OPERATIVE RECURRENCE OF CROHN’S DISEASE | P0186 The Significance of BACH2 Expression in Mesenteric Lymph Nodes of Crohn’s Disease | Promoter methylation of the MGAT3 and BACH2 genes correlates with the composition of the i
+LRRK2	8	8	365	28353282;None;40606593;22390486;33750819;39282291;21983832;37289222	0	0	0	6	5	0	1	3	LRRK2 and the Immune System | A75 ROLE OF LRRK2 IN INFLAMMATORY BOWEL DISEASE | Mild Chronic Colitis Exacerbates Intracerebral Inflammation in Mice with Parkinson's Disea
+NCF4	8	7	145	None;18580884;39273699;19262523;26289093;24879159;None	0	2	1	1	4	0	1	0	A89 FUNCTIONAL ANALYSIS OF NEUTROPHIL CYTOSOLIC FACTOR 4 (NCF4) IN THE PATHOGENESIS OF PED | Confirmation of association of IRGM and NCF4 with ileal Crohn's disease in a population-ba | Key Disease-Related Genes and Immune Cell Infiltration Landscape in Inflammatory Bowel Dis
+CARD9	8	8	1436	31696662;27158904;31594855;36167663;30906296;34690098;30850233;30008619	0	1	0	4	5	0	4	2	The multifaceted role of CARD9 in inflammatory bowel disease | CARD9 impacts colitis by altering gut microbiota metabolism of tryptophan into aryl hydroc | CARD9 mediates dendritic cell-induced development of Lyn deficiency-associated autoimmune 
+SLAMF8	8	3	1543	40513428;28067908;None	0	2	0	1	1	0	0	0	SLAMF8 (BLAME) as a novel immune checkpoint: Implications for inflammation, autoimmunity,  | Genome-wide association study implicates immune activation of multiple integrin genes in i | SLAMF8 as a potential therapeutic target for modulating tumor-associated macrophages in co
+HGFAC	8	6	173	39009667;39414629;36857861;37878672;16261428;27144006	1	2	0	2	4	0	0	0	Integrating plasma proteomics with genome-wide association data to identify novel drug tar | Identification of potential novel targets for treating inflammatory bowel disease using Me | Therapeutic targets for inflammatory bowel disease: proteome-wide Mendelian randomization 
+NOD2	8	8	690	16987083;31723489;19573617;23085276;11910337;31784737;24637801;17033314	0	0	1	3	4	0	1	0	Inflammatory bowel disease genetics: Nod2 | Identifying the Neurogenetic Framework of Crohn's Disease Through Investigative Analysis o | Role of Nod2 in the development of Crohn's disease
+CXCR1	8	6	76	15214047;11113872;16185674;None;12002274;None	0	2	0	0	0	0	1	0	CXCR1-binding chemokines in inflammatory bowel diseases: down-regulated IL-8/CXCL8 product | Distribution of the interleukin-8 receptors, CXCR1 and CXCR2, in inflamed gut tissue | Expression of chemokine receptors in normal and inflamed human intestine, tonsil, and live
+EREG	8	1	2	41167459	1	0	0	1	0	0	1	1	Mesenteric adipocytes promote intestinal fibrosis and inflammation in Crohn's disease thro
+FPR2	8	7	65	41184623;35840658;40069490;41550928;21659618;37994307;38991597	0	2	0	4	0	1	2	0	Formyl peptide receptor 2 is a potential biomarker and therapeutic target for inflammatory | Formyl peptide receptor 2 as a potential therapeutic target for inflammatory bowel disease | Oral FPR2/ALX modulators tune myeloid cell activity to ameliorate mucosal inflammation in 
+FOSL2	8	1	0	42755516	1	1	0	0	0	0	0	0	Multi-omics analysis identifies macrophage immunometabolic signatures in ulcerative coliti
+COL7A1	8	2	47	38163100;27537055	0	0	0	0	2	0	0	2	Heterozygous variants of NOD2, IL10RA, PLA2G6 and COL7A1 correlate with Crohn's disease | Identification of Variants in Genes Associated with Single-gene Inflammatory Bowel Disease
+CCL2	8	7	160	None;20222120;26085826;15306587;17206675;37437448;37893204	1	2	2	3	1	0	1	1	P0130 Assessment of macrophage types in the intestinal tissue of treatment naïve Inflammat | CCL2 (pM levels) as a therapeutic agent in Inflammatory Bowel Disease models in mice | Application of Comparative Transcriptional Genomics to Identify Molecular Targets for Pedi
+SOCS1	8	6	121	16472593;16120757;22467146;36938956;39414916;39840313	1	1	0	4	0	0	2	1	Suppressor of cytokine signaling-1 regulates inflammatory bowel disease in which both IFNg | Suppressor of cytokine signalling 1 in lymphocytes regulates the development of intestinal | Immune markers and differential signaling networks in ulcerative colitis and Crohn's disea
+CD274	8	5	170	35489437;41307839;36011133;14530338;41232892	1	2	0	1	1	0	0	1	Overexpression of programmed death ligand 1 in refractory inflammatory bowel disease | Genetic and immune regulatory links between inflammatory bowel disease and breast cancer i | Artificial Intelligence Analysis of Ulcerative Colitis Using an Autoimmune Discovery Trans
+IER3	8	5	196	24311782;21324547;21112119;41626627;21335489	0	0	0	2	1	0	2	1	Modulation of nuclear factor E2-related factor-2 (Nrf2) activation by the stress response  | Alterations of pre-mRNA splicing in human inflammatory bowel disease | Role of the immediate early response 3 (IER3) gene in cellular stress response, inflammati
+IL27	8	6	479	24797503;19915574;29019857;39792054;32649238;39766196	0	0	0	1	3	0	1	0	Interleukin-27 mediates inflammation during chronic disease | Common variants at five new loci associated with early-onset inflammatory bowel disease | Interleukin-27 Is a Potential Rescue Therapy for Acute Severe Colitis Through Interleukin-
+EGR2	8	1	14	32908909	0	0	0	0	0	0	0	0	Transcription Factors That Regulate the Pathogenesis of Ulcerative Colitis
+PRDM1	8	7	1312	21300624;21297633;None;23624108;38609547;25826676;31771884	0	1	0	3	4	0	2	0	New IBD genetics: common pathways with other diseases | Meta-analysis identifies 29 additional ulcerative colitis risk loci, increasing the number | Mo1098 Differential Expression of Epigenetic Modifier Genes in Inflammatory Bowel Disease 
+RIPK2	8	8	82	33935757;None;None;32631784;39443729;36959850;37023697;35709396	0	1	0	3	0	0	2	2	RIPK2 as a New Therapeutic Target in Inflammatory Bowel Diseases | A89 EMERGING THERAPEUTIC TARGETS FOR INFLAMMATORY BOWEL DISEASE-COLORECTAL CANCER: CASE ST | S1423 RIPK2 Scaffolding Inhibitors are a Novel Approach to Block RIPK2 Signaling, a Hallma
+CCRL2	8	1	1	None	0	1	1	1	0	0	0	0	DOP112 Inflammation-associated monocytes express ACOD1 to curtail inflammatory behaviour i
+LILRB3	8	3	3	None;42962737;39766817	0	2	0	2	1	0	0	0	O-034 Novel Isoforms of Leukocyte Immunoglobulin Like Receptor B3 in Pediatric UC | LILRB3 as an ulcerative colitis-associated molecular biomarker: integrated transcriptomic, | Exploring Immune Cell Infiltration and Small Molecule Compounds for Ulcerative Colitis Tre
+CSMD1	8	1	27	36553598	1	0	0	0	0	0	0	0	The Diverse Role of CUB and Sushi Multiple Domains 1 (CSMD1) in Human Diseases
+BIRC3	8	5	54	42335979;37047025;41136639;39986196;23388545	1	1	1	1	1	0	1	3	BIRC3 (Encoding cIAP2) Variants Result in Dysregulated RIPK1 Signaling Leading to Increase | Single-Cell Sequencing-Based Validation of T Cell-Associated Diagnostic Model Genes and Dr | Identification of hub necroptosis-related targets and discovery of potential natural inhib
+CDYL2	8	1	39	27569725	0	0	0	0	1	0	0	0	Identification of Loci at 1q21 and 16q23 That Affect Susceptibility to Inflammatory Bowel 
+ERRFI1	8	1	5	37699925	0	0	0	0	0	0	0	0	Exploring shared pathways and the shared biomarker ERRFI1 in Obstructive sleep apnoea and 
+PLAU	8	2	104	3146142;2495239	0	0	0	0	0	0	0	0	Plasminogen activators in the intestine of patients with inflammatory bowel disease | Disturbed fibrinolysis in patients with inflammatory bowel disease. A study in blood plasm
+FOS	8	6	119	None;42193998;22243836;26154776;37588593;25369019	0	0	0	2	1	0	2	0	Effects of Prebiotic Fructooligosaccharides on Susceptibility to Dextran Sodium Sulfate‐In | The Role of FOSL1 in Inflammatory Bowel Disease (IBD) Pathogenesis and IBD-Associated Tumo | Inulin and fructo-oligosaccharides have divergent effects on colitis and commensal microbi
+NFKBID	8	0			0	0	0	0	0	0	0	0	
+NFIL3	8	3	114	24442434;21383239;42171337	0	2	0	2	0	0	1	1	NFIL3-deficient mice develop microbiota-dependent, IL-12/23-driven spontaneous colitis | NFIL3 is a regulator of IL-12 p40 in macrophages and mucosal immunity | The emerging roles of NFIL3 in immunity
+CD40	8	8	124	17075342;20133813;26528290;26706980;15055038;32498446;10820284;15489574	1	3	1	3	0	1	1	1	The proportion of CD40+ mucosal macrophages is increased in inflammatory bowel disease whe | The CD40-CD40L pathway contributes to the proinflammatory function of intestinal epithelia | The Contribution of CD40/CD40L Axis in Inflammatory Bowel Disease: An Update
+FCGR2A	8	8	208	20848524;42871134;30876876;39414629;21831733;42059218;None;30260678	0	2	2	1	6	0	1	2	Association of FcgR2a, but not FcgR3a, with inflammatory bowel diseases across three Cauca | Identification of Crohn's disease-associated molecular signatures by integrative bioinform | Anti-commensal IgG Drives Intestinal Inflammation and Type 17 Immunity in Ulcerative Colit
+IRF1	8	7	86	25208103;None;31827213;26085826;16773684;17213842;33564383	0	0	0	4	5	1	1	2	Opposite effects of interferon regulatory factor 1 and osteopontin on the apoptosis of epi | P145 INACTIVATION OF IRF1 CAUSES SUSCEPTIBILITY TO COLITIS-ASSOCIATED COLORECTAL CANCER | Inactivation of Interferon Regulatory Factor 1 Causes Susceptibility to Colitis-Associated
+FCGR2B	8	0			0	0	0	0	0	0	0	0	
+PRKCB	8	1	3	38707907	0	0	0	0	0	0	1	0	Exploring inflammatory bowel disease therapy targets through druggability genes: a Mendeli
+CUL1	8	0			0	0	0	0	0	0	0	0	
+LITAF	8	7	263	16804395;None;21984950;23713142;15593122;22160695;16954198	0	5	0	5	0	0	3	1	A new transcription factor that regulates TNF-alpha gene expression, LITAF, is increased i | Macrophage‐specific LITAF (lipopolysaccharide induced TNF‐alpha factor) knockout mice (LIT | LITAF mediation of increased TNF-α secretion from inflamed colonic lamina propria macropha
+NFKB1	8	7	336	24971461;14613970;16313306;16804398;33602081;17600378;21155719	0	0	0	1	7	0	0	0	Polymorphisms in the inflammatory pathway genes TLR2, TLR4, TLR9, LY96, NFKBIA, NFKB1, TNF | Functional annotation of a novel NFKB1 promoter polymorphism that increases risk for ulcer | A NFKB1 promoter polymorphism is involved in susceptibility to ulcerative colitis
+SHC1	8	2	39	37523129;27569725	0	0	0	1	1	0	0	0	MicroRNA 452 regulates SHC1 expression in human colorectal cancer and colitis | Identification of Loci at 1q21 and 16q23 That Affect Susceptibility to Inflammatory Bowel 
+SNX20	8	2	167	27693347;32410873	0	0	0	0	1	0	0	0	Genome-Wide Association Study Identifies African-Specific Susceptibility Loci in African A | Gene Expression Profiling of Mediators Associated with the Inflammatory Pathways in the In
+HELZ2	8	0			0	0	0	0	0	0	0	0	
+CCR2	8	7	203	15306587;29743615;37437448;None;21498668;20483766;17206675	1	5	3	3	1	0	1	0	CCR2 expressing CD4+ T lymphocytes are preferentially recruited to the ileum in Crohn's di | Human intestinal pro-inflammatory CD11chighCCR2+CX3CR1+ macrophages, but not their tolerog | CCR2: A characteristic chemokine receptor in normal and pathological intestine
+NFKBIA	8	6	125	24971461;18716880;None;17333217;17593226;20495844	0	0	0	1	6	0	0	1	Polymorphisms in the inflammatory pathway genes TLR2, TLR4, TLR9, LY96, NFKBIA, NFKB1, TNF | The 3'UTR NFKBIA variant is associated with extensive colitis in Hungarian IBD patients | A DE NOVO NFKBIA VARIANT PRESENTING WITH VERY EARLY-ONSET INFLAMMATORY BOWEL DISEASE AND M
+KSR1	8	5	74	15520853;20875416;15520859;33281934;34758847	0	0	0	3	2	0	5	2	Inflammatory bowel disease reveals the kinase activity of KSR1 | KSR1 protects from interleukin-10 deficiency-induced colitis in mice by suppressing T-lymp | Kinase suppressor of Ras-1 protects intestinal epithelium from cytokine-mediated apoptosis
+DCBLD1	8	1	1	40947685	0	0	0	0	0	0	0	1	Pathogenic Mechanism of the Lactylation-Related Gene DCBLD1 in Ulcerative Colitis: A Multi
+RELB	8	1	0	9070378	0	0	0	1	1	0	0	0	RelB, a member of the Rel/NF-kappa B family of transcription factors
+NLRP12	8	8	411	None;37572944;37321320;40225939;28288099;26343520;22094258;24740681	0	1	0	5	0	0	3	2	P-206 Nod-Like Receptor NLRP12 Regulates T Cell Responses in the Gut | The role of NLRP12 in inflammatory diseases | Negative regulatory NLRs mitigate inflammation via NF-κB pathway signaling in inflammatory
+SBNO2	8	5	109	39792054;38806456;21351207;34888949;34758847	0	1	0	0	5	0	2	0	Joint analysis of genome-wide cross-trait and multi-omics reveals molecular mechanisms of  | An isoform quantitative trait locus in SBNO2 links genetic susceptibility to Crohn's disea | Meta-analysis of published studies identified eight additional common susceptibility loci 
+MYD88	8	6	442	38946731;18209086;19551144;23047678;20433840;None	0	1	0	6	0	0	3	3	Suppression of MyD88 disturbs gut microbiota and activates the NLR pathway and hence fails | The myeloid differentiation factor 88 (MyD88) is required for CD4+ T cell effector functio | Modulation of the intestinal microbiota alters colitis-associated colorectal cancer suscep
+PADI4	8	6	60	17980669;38720063;40459411;None;39070530;36617175	0	0	0	4	1	0	3	1	Haplotypes of PADI4 susceptible to rheumatoid arthritis are also associated with ulcerativ | Neutrophil-derived PAD4 induces citrullination of CKMT1 exacerbates mucosal inflammation i | The PAD4 inhibitor GSK484 diminishes neutrophil extracellular trap in the colon mucosa but
+HORMAD1	8	0			0	0	0	0	0	0	0	0	
+IL6R	8	5	125	29775600;None;None;24971461;32979687	0	0	0	0	4	2	1	0	Variation in Interleukin 6 Receptor Gene Associates With Risk of Crohn's Disease and Ulcer | OTU-006 The interleukin-6 receptor as a drug target in inflammatory bowel disease; a mende | P820 The interleukin-6 receptor as a target for prevention of Crohn’s disease and ulcerati
+PTPRC	8	4	233	42334869;34039664;35159124;41929165	0	0	0	3	0	0	0	0	The protein tyrosine phosphatase CD45 promotes PMN transepithelial migration, antimicrobia | Protein tyrosine phosphatase receptor type C (PTPRC or CD45) | Expression of Fibrosis-Related Genes in Liver and Kidney Fibrosis in Comparison to Inflamm
+TLR5	8	7	1241	35546982;11083826;16439468;19774646;40812553;36182776;42424228	2	1	1	3	1	0	3	2	Role of Toll-Like Receptor 5 in the Development of Ulcerative Colitis | Differential alteration in intestinal epithelial cell expression of toll-like receptor 3 ( | Dominant-negative TLR5 polymorphism reduces adaptive immune response to flagellin and nega
+IL1R2	8	4	1312	21300624;21297633;29366788;40035289	1	0	0	2	2	0	1	0	New IBD genetics: common pathways with other diseases | Meta-analysis identifies 29 additional ulcerative colitis risk loci, increasing the number | IL-1R2 deficiency suppresses dextran sodium sulfate-induced colitis in mice via regulation
+WIPF1	8	0			0	0	0	0	0	0	0	0	
+NFE2L2	8	2	6	41462607;40700826	0	0	0	1	0	0	1	1	Nrf2 as a Molecular Guardian of Redox Balance and Barrier Integrity in IBD | Hernandezine alleviates inflammatory bowel disease by enhancing gut barrier integrity via 
+SP110	8	0			0	0	0	0	0	0	0	0	
+CCR1	8	4	18	29556615;41066980;42707155;16804399	0	2	0	2	0	0	2	0	Mucosal CCR1 gene expression as a marker of molecular activity in Crohn's disease: prelimi | CCL9/CCR1 chemokine signaling plays a protective role in limiting intestinal inflammation  | Chemokine Ligand-3 (CCL3) as a Novel Mediator of Inflammatory Bowel Disease Activity
+TET2	8	6	35	38392301;None;42506101;36308435;38601955;42268520	1	1	1	0	1	0	0	0	Drug Repositioning of Inflammatory Bowel Disease Based on Co-Target Gene Expression Signat | A potential role of NRF-2, MDR-1, and TET-2 in inflammatory bowel disease and colorectal c | TET Enzymes as Epigenetic Integrators in Intestinal Immunity, Inflammation, and Disease
+SLC22A4	8	8	844	None;15503241;18081650;15107849;15527676;20477602;19581171;16835882	0	1	1	2	7	0	0	1	P005 The solute carrier LC22A4/Organic Cation Transporter (OCTN)-1 as a novel Inflammatory | Association analysis of SLC22A4, SLC22A5 and DLG5 in Japanese patients with Crohn disease | Review article: Inflammatory bowel disease and genetics
+TNIP1	8	5	145	30402506;29930103;36847414;22694930;42202935	1	0	0	2	1	0	1	0	TNIP1 in Autoimmune Diseases: Regulation of Toll-like Receptor Signaling | A20 and ABIN-1 synergistically preserve intestinal epithelial cell survival | The inflammation repressor TNIP1/ABIN-1 is degraded by autophagy following TBK1 phosphoryl
+CPEB4	8	1	12	35243213	0	0	0	0	0	0	0	1	Immune translational control by CPEB4 regulates intestinal inflammation resolution and col
+BTN2A1	8	0			0	0	0	0	0	0	0	0	
+SKAP2	8	3	26	35034964;37893161;42900686	0	1	0	2	1	0	1	0	SKAP2 suppresses inflammation-mediated tumorigenesis by regulating SHP-1 and SHP-2 | SKAP2-A Molecule at the Crossroads for Integrin Signalling and Immune Cell Migration and F | A genetically regulated SKAP2 switch modulates human T lymphocyte adhesion and migration
+TRIB1	8	2	20	32242402;34539875	0	1	0	1	0	0	1	0	MiR-98-5p expression inhibits polarization of macrophages to an M2 phenotype by targeting  | Current Progress in Delineating the Roles of Pseudokinase TRIB1 in Controlling Human Disea
+DDX58	8	3	212	33495304;25620203;36004488	1	0	0	1	2	0	0	1	DDX58(RIG-I)-related disease is associated with tissue-specific interferon pathway activat | Mutations in DDX58, which encodes RIG-I, cause atypical Singleton-Merten syndrome | Activation of DDX58/RIG‐I suppresses the growth of tumor cells by inhibiting STAT3/CSE sig
+TLR4	8	8	1241	35484567;11083826;None;15207785;26089865;36768553;15527676;None	0	1	0	1	4	0	0	0	Phytochemicals targeting Toll-like receptors 4 (TLR4) in inflammatory bowel disease | Differential alteration in intestinal epithelial cell expression of toll-like receptor 3 ( | P240 LYMPHOPROLIPHERATIVE DISORDERS DIAGNOSED IN AN INFLAMMATORY BOWEL DISEASE PATIENT SER
+TRIM22	8	5	110	35674157;32463623;None;26836588;None	0	0	0	2	4	0	1	1	Role of TRIM22 in ulcerative colitis and its underlying mechanisms | Genetic Sequencing of Pediatric Patients Identifies Mutations in Monogenic Inflammatory Bo | Sa1121 COMPOUND HETEROZYGOTE TRIM22 VARIANTS ARE A POTENTIAL MODIFIER OF INFLAMMATORY BOWE
+CREM	8	4	18	22019623;42173408;38496850;41659648	0	1	1	1	2	0	1	2	The CREM gene is involved in genetic predisposition to inflammatory bowel disease in the T | The cAMP response element modulator (CREM) in ulcerative colitis: Molecular mechanisms and | Integrated single-cell and bulk RNA sequencing reveals CREM is involved in the pathogenesi
+IPMK	8	2	23	35988719;41663400	0	0	0	1	1	0	1	2	Gut Epithelial Inositol Polyphosphate Multikinase Alleviates Experimental Colitis via Gove | Phytic acid (InsP6) activates HDAC3 epigenetic axis to maintain intestinal barrier functio
+TNFRSF1A	8	5	150	24971461;18338763;33086075;15274667;40149645	0	0	0	1	4	1	1	1	Polymorphisms in the inflammatory pathway genes TLR2, TLR4, TLR9, LY96, NFKBIA, NFKB1, TNF | Association of IL23R, TNFRSF1A, and HLA-DRB1*0103 allele variants with inflammatory bowel  | TNF Receptor 1 Promotes Early-Life Immunity and Protects against Colitis in Mice
+SLC15A4	8	6	114	21277849;36361959;33560415;None;29687900;34385317	0	2	0	5	0	0	3	1	The solute carrier family 15A4 regulates TLR9 and NOD1 functions in the innate immune syst | Identification of SLC15A4/PHT1 Gene Products Upregulation Marking the Intestinal Epithelia | Human SLC15A4 is crucial for TLR-mediated type I interferon production and mitochondrial i
+ZFP36L1	8	3	39	None;34758847;25299049	0	1	0	1	2	0	1	0	P069 New methylation biomarker panel of inflammatory Mucosa in Korean Crohn’s disease | Functional screen of inflammatory bowel disease genes reveals key epithelial functions | Myeloid ZFP36L1 does not regulate inflammation or host defense in mouse models of acute ba
+GPR65	8	8	58	34628032;None;35343079;None;37749885;35218908;37834303;38514581	0	3	0	6	4	0	2	2	GPR65 (TDAG8) inhibits intestinal inflammation and colitis-associated colorectal cancer de | P052 The role of TDAG8 in intestinal inflammation | GPR65 promotes intestinal mucosal Th1 and Th17 cell differentiation and gut inflammation t
+MLKL	8	7	291	31158430;30738250;40614706;36347275;32362323;34141714;34375515	0	1	0	7	0	0	4	0	MLKL attenuates colon inflammation and colitis-tumorigenesis via suppression of inflammato | MLKL deficiency inhibits DSS-induced colitis independent of intestinal microbiota | MLKL activates the cGAS-STING pathway by releasing mitochondrial DNA upon necroptosis indu
+SLC9A8	8	5	50	40621466;36583805;42112146;43020538;33541344	1	1	0	2	1	0	1	0	Biomarker discovery for non-invasive diagnosis of inflammatory bowel disease using blood t | Downregulation of SLC9A8 Promotes Epithelial-Mesenchymal Transition and Metastasis in Colo | Aimed at Subtype Discrimination but Yielding a Shared Marker: Integrative Analysis of Bloo
+RASGRP4	8	6	93	22511759;35218794;39843996;11880369;22262848;39656542	2	2	0	5	0	0	0	1	Ras guanine nucleotide-releasing protein-4 (RasGRP4) involvement in experimental arthritis | Ras guanine nucleotide-releasing protein-4 promotes renal inflammatory injury in type 2 di | Ras Guanine Nucleotide-Releasing Protein-4 Inhibits Erythropoietin Production in Diabetic 
+TMEM91	8	0			0	0	0	0	0	0	0	0	
+PGLYRP1	8	4	36	23840689;None;25114103;42420283	0	0	2	3	1	0	1	1	Genetic Association of Peptidoglycan Recognition Protein Variants with Inflammatory Bowel  | TREM-1 as a contributing driver of inflammatory pathways in Crohńs disease | Peptidoglycan recognition protein 3 and Nod2 synergistically protect mice from dextran sod
+MTMR3	8	3	78	20839313;26240347;24247223	0	1	0	1	3	0	0	0	Genetics of childhood-onset inflammatory bowel disease | MTMR3 risk allele enhances innate receptor-induced signaling and cytokines by decreasing a | Genetic association and functional role of Crohn disease risk alleles involved in microbia
+IL10RB	8	8	1405	19890111;32086718;23131344;22550014;25373860;41122180;28785144;24216686	0	0	0	3	5	0	0	0	Inflammatory bowel disease and mutations affecting the interleukin-10 receptor | Inflammatory bowel disease: between genetics and microbiota | Promises, delivery, and challenges of inflammatory bowel disease risk gene discovery
+ABHD12	8	0			0	0	0	0	0	0	0	0	
+ABHD3	8	1	7	22430437	0	0	0	0	0	0	0	0	In silico analysis of T-bet activity in peripheral blood mononuclear cells in patients wit
+ABI1	8	1	21	22808230	0	0	0	0	0	0	0	0	Expression of Abelson interactor 1 (Abi1) correlates with inflammation, KRAS mutation and 
+AC016831.7	8	0			0	0	0	0	0	0	0	0	
+AC116366.3	8	0			0	0	0	0	0	0	0	0	
+ACSL4	8	5	33	39247444;40571769;40428318;41754114;41326462	1	1	0	3	0	0	3	0	ACSL4 mediates inflammatory bowel disease and contributes to LPS-induced intestinal epithe | Fibroblast lipid metabolism through ACSL4 regulates epithelial sensitivity to ferroptosis  | Development and Experimental Validation of Machine Learning-Based Disulfidptosis-Related F
+ACTR3	8	0			0	0	0	0	0	0	0	0	
+ADGRE2	8	2	42	28421075;39400547	0	1	1	0	0	0	0	0	Activation of Adhesion GPCR EMR2/ADGRE2 Induces Macrophage Differentiation and Inflammator | Therapeutic targets for gastrointestinal diseases: proteome-wide Mendelian randomization a
+ADGRE5	8	1	0	None	0	0	0	0	0	0	0	0	Use of BRET‐based biosensors to characterize the adhesion GPCR ADGRE5/CD97 signalling prof
+AFF1	8	0			0	0	0	0	0	0	0	0	
+AKAP13	8	1	59	17878165	0	1	0	1	0	0	0	0	AKAP13, a RhoA GTPase-specific guanine exchange factor, is a novel regulator of TLR2 signa
+AKR1A1	8	0			0	0	0	0	0	0	0	0	
+ALCAM	8	3	49	30395204;20952758;31031759	0	0	0	1	0	0	0	1	Critical Role of CD6highCD4+ T Cells in Driving Th1/Th17 Cell Immune Responses and Mucosal | ALCAM/CD166: cancer-related issues | ALCAM Mediates DC Migration Through Afferent Lymphatics and Promotes Allospecific Immune R
+ALPK1	8	3	63	30228258;32076438;34339468	0	1	0	1	1	0	0	2	Alpha kinase 1 controls intestinal inflammation by suppressing the IL-12/Th1 axis | CD14 and ALPK1 Affect Expression of Tight Junction Components and Proinflammatory Mediator | The ALPK1 pathway drives the inflammatory response to Campylobacter jejuni in human intest
+ANXA2	8	4	3	41550928;23174572;41676267;None	1	0	0	1	1	1	0	1	Annexin A1 and A2 in inflammatory bowel disease pathogenesis: exploring new avenues for di | Annexin A2 expression in intestinal mucosa of patients with inflammatory bowel disease and | Integrated single-cell analysis with experimental validation reveals ANXA2 as a therapeuti
+ANXA5	8	5	34	42494129;34131110;41411728;42697461;42521008	0	1	0	2	0	0	3	2	Geniposide Alleviates Inflammatory Bowel Disease by Regulating Intestinal Flora and Argini | Phosphatidylserine externalized on the colonic capillaries as a novel pharmacological targ | Remdesivir alleviates inflammation and tissue damage in experimental colitis via AnxA5 Sig
+APOE	8	6	74	25624723;33911469;21756796;21115487;28129359;38498570	0	2	0	2	5	0	3	1	Genetic association of apolipoprotein E polymorphisms with inflammatory bowel disease | Apolipoprotein E variants correlate with the clinical presentation of paediatric inflammat | Association of combined polymorphisms in MIP-1α and ApoE genes with the susceptibility of 
+APOL6	8	0			0	0	0	0	0	0	0	0	
+ARAP2	8	0			0	0	0	0	0	0	0	0	
+ARFGEF2	8	0			0	0	0	0	0	0	0	0	
+ARHGAP18	8	1	8	33973626	0	0	0	0	1	0	1	0	Thiopurines correct the effects of autophagy impairment on intestinal healing - a potentia
+ARHGAP26	8	0			0	0	0	0	0	0	0	0	
+ARL4C	8	1	8	37237373	1	0	0	0	0	0	0	0	ARL4C is associated with epithelial-to-mesenchymal transition in colorectal cancer
+ARL8B	8	0			0	0	0	0	0	0	0	0	
+ARPC5	8	1	19	37382373	0	0	0	1	1	0	0	1	ARPC5 deficiency leads to severe early-onset systemic inflammation and mortality
+ASAH1	8	2	0	42886684;41542590	0	1	0	2	0	0	2	0	Loss of Acid Ceramidase in Myeloid Cells Protects From Chronic Colitis in IL10-Deficient M | Loss of Acid Ceramidase in Myeloid Cells Protects from Chronic Colitis in IL10-Deficent Mi
+ASAP1	8	1	62	32535071	0	0	0	0	0	0	0	0	Detection of molecular signatures and pathways shared in inflammatory bowel disease and co
+ASCC3	8	1	0	42458727	0	0	0	0	1	0	0	0	Causal Insights Into Crohn's Disease: The Role of Oxidative Stress and Genetic Variants
+ATG3	8	1	0	40174340	0	0	0	1	0	0	1	0	Human antigen R -mediated autophagy-related gene 3 methylation enhances autophagy-driven f
+ATOX1	8	2	26	38796413;30545441	0	1	0	1	0	0	2	0	Atox1 regulates macrophage polarization in intestinal inflammation via ROS-NLRP3 inflammas | Tat-ATOX1 inhibits inflammatory responses via regulation of MAPK and NF-κB pathways
+ATP13A3	8	0			0	0	0	0	0	0	0	0	
+ATP1B3	8	0			0	0	0	0	0	0	0	0	
+ATP2A2	8	1	18	17131044	0	0	0	0	0	0	0	0	Mechanism of reduced colonic contractility in experimental colitis: role of sarcoplasmic r
+ATP5MC3	8	0			0	0	0	0	0	0	0	0	
+ATP5PB	8	0			0	0	0	0	0	0	0	0	
+ATP6V0B	8	0			0	0	0	0	0	0	0	0	
+ATP6V1A	8	0			0	0	0	0	0	0	0	0	
+ATP6V1B2	8	0			0	0	0	0	0	0	0	0	
+ATP6V1F	8	0			0	0	0	0	0	0	0	0	
+ATP6V1G1	8	0			0	0	0	0	0	0	0	0	
+B2M	8	3	45	32424999;6765402;24859296	0	0	0	0	0	0	0	0	Whole blood ACTB, B2M and GAPDH expression reflects activity of inflammatory bowel disease | Increased serum beta-2-microglobulin level in patients with inflammatory bowel disease | Expression stability of common housekeeping genes is differently affected by bowel inflamm
+B4GALT1	8	1	30	22333949	0	1	0	1	0	0	1	0	Altered oligosaccharide structures reduce colitis induction in mice defective in β-1,4-gal
+BACH1	8	5	178	33301881;39887888;23446334;20388958;30370001	1	1	0	3	0	0	3	0	Nrf2-induced miR-23a-27a-24-2 cluster modulates damage repair of intestinal mucosa by targ | The Multifaceted Roles of BACH1 in Disease: Implications for Biological Functions and Ther | BTB and CNC homolog 1 (Bach1) deficiency ameliorates TNBS colitis in mice: role of M2 macr
+BAZ1A	8	3	19	25259511;None;39112459	0	0	0	1	2	0	0	0	Association of NOD2 and IL23R with inflammatory bowel disease in Puerto Rico | Su1761 A Baz1a Haplotype With Ancient American Ancestry Contributes to IBD in Puerto Rican | Alternative splicing of BAZ1A in colorectal cancer disrupts the DNA damage response and in
+BICC1	8	0			0	0	0	0	0	0	0	0	
+BLVRB	8	0			0	0	0	0	0	0	0	0	
+BRI3	8	0			0	0	0	0	0	0	0	0	
+BST2	8	0			0	0	0	0	0	0	0	0	
+C11orf58	8	0			0	0	0	0	0	0	0	0	
+C1R	8	0			0	0	0	0	0	0	0	0	
+C1S	8	1	0	None	0	0	0	1	0	0	0	0	P142 Inflammatory bowel diseases associated with primary immunodeficiency: a multicenter s
+C1orf162	8	0			0	0	0	0	0	0	0	0	
+C2	8	0			0	0	0	0	0	0	0	0	
+C3	8	7	53	891024;6731047;346325;12822883;512040;33851052;33337564	0	0	0	1	1	0	0	0	C3 metabolism in ulcerative colitis and Crohn's disease | Polymorphism of complement C3 in chronic inflammatory bowel disease. Predominance of the C | Immunological studies in inflammatory bowel disease
+C4orf3	8	0			0	0	0	0	0	0	0	0	
+C9orf72	8	4	50	39873292;32800706;33541344;37250330	0	0	0	3	1	0	1	0	C9orf72 Alleviates DSS‐Induced Ulcerative Colitis via the cGAS-STING Pathway | A Gut Feeling about C9ORF72 | Genome-wide genetic links between amyotrophic lateral sclerosis and autoimmune diseases
+CALHM6	8	1	0	42986561	0	0	0	0	0	0	0	0	Differential proteome of in vitro overexpression and knockdown models of CALHM6 using high
+CALR	8	2	5	42650131;39996742	0	0	1	0	0	0	0	0	Integrated Transcriptomic and Machine-Learning Analyses Identify Shared Na+ Overload-Relat | In Vitro Inhibition of Endoplasmic Reticulum Stress: A Promising Therapeutic Strategy for 
+CAPZB	8	0			0	0	0	0	0	0	0	0	
+CARD16	8	1	17	36930645	0	0	0	0	0	0	1	0	CARD-only proteins regulate in vivo inflammasome responses and ameliorate gout
+CASP1	8	5	510	20226691;42685547;28523573;40018047;41595424	0	0	1	3	0	0	0	1	Control of intestinal homeostasis, colitis, and colitis-associated colorectal cancer by th | Bisphenol A aggravates colitis-associated intestinal epithelial injury: Mitochondrial dysf | Activation of NLRP3 Inflammasome in Inflammatory Bowel Disease: Differences Between Crohn'
+CASP4	8	1	2	41422315	0	0	0	1	0	0	0	0	Autophagy related biomarkers in ulcerative colitis revealed by bioinformatics analysis and
+CD163	8	5	85	23922818;25346048;30670762;37761270;15166002	0	5	3	0	0	0	0	1	Lesional accumulation of CD163-expressing cells in the gut of patients with inflammatory b | Soluble CD163, a specific macrophage activation marker, is decreased by anti-TNF-α antibod | Two distinct colonic CD14+ subsets characterized by single-cell RNA profiling in Crohn's d
+CD48	8	3	79	38734909;16472597;20833258	0	1	0	2	1	0	1	1	Phenotyping and genotyping in patients with inflammatory bowel disease in a reference cent | CD48 controls T-cell and antigen-presenting cell functions in experimental colitis | CD48: A co-stimulatory receptor of immunity
+CD59	8	4	71	10667419;9616315;38441324;7538183	0	0	0	0	0	0	2	1	Decreased expression of protectin (CD59) in gut epithelium in ulcerative colitis and Crohn | Expression of cell membrane complement regulatory glycoproteins along the normal and disea | Revisiting the relationship between complement and ulcerative colitis
+CD63	8	5	60	39859242;None;42650131;34608184;42269260	0	1	3	0	0	0	1	0	Proteomic Profiling of Extracellular Vesicles in Inflammatory Bowel Diseases | P151 Characterization of platelet activation profile in Inflammatory Bowel Disease | Integrated Transcriptomic and Machine-Learning Analyses Identify Shared Na+ Overload-Relat
+CD68	8	8	68	19229980;None;23573303;12063968;23448791;29023984;37761270;17075342	0	7	2	1	0	0	0	0	CD68 expression is markedly different in Crohn's disease and the colitis associated with c | Sa1777 Ex Vivo Activation of Triggering Receptor Expressed on Myeloid Cells 1 Enhances the | Identification of CD68(+) neutrophil granulocytes in in vitro model of acute inflammation 
+CD81	8	5	18	32332834;None;None;41236836;24263952	1	1	0	2	0	0	2	1	Anti-CD81 antibodies reduce migration of activated T lymphocytes and attenuate mouse exper | The effect of milk-derived extracellular vesicles (MDEs) on intestinal epithelial cells pr | Mo1686 DSP-8250, a Full Human Anti-CD81 Antibody, Inhibits Activated T-Cells Migration Ass
+CDH11	8	2	230	16107186;38034129	0	0	0	0	0	0	0	0	Dissection of the inflammatory bowel disease transcriptome using genome-wide cDNA microarr | Cdh11: Roles in different diseases and potential value in disease diagnosis and treatment
+CEBPB	8	4	50	40487290;34792688;35212366;35910380	0	0	0	3	0	0	2	1	CEBPB promotes ulcerative colitis-associated colorectal cancer by stimulating tumor growth | Short-Chain Fatty Acid Decreases the Expression of CEBPB to Inhibit miR-145-Mediated DUSP6 | Characterisation of the Circulating Transcriptomic Landscape in Inflammatory Bowel Disease
+CEBPD	8	2	11	38451044;40990024	0	1	0	0	0	0	1	0	Identification of key biomarkers for predicting CAD progression in inflammatory bowel dise | The feasibility of targeting macrophage for disease treatment: roles of CEBPD
+CGAS	8	6	42	40507791;39050748;42511852;42979187;39448330;34158863	0	0	0	1	1	0	3	2	Inflammatory Bowel Disease (IBD)-Associated Colorectal Cancer (CRC): Is cGAS-STING Pathway | The role of cGAS in epithelial dysregulation in inflammatory bowel disease and gastrointes | cGAS/STING Signaling in Ulcerative Colitis: Mechanism and Therapeutic Opportunities
+CHCHD2	8	0			0	0	0	0	0	0	0	0	
+CHD1	8	0			0	0	0	0	0	0	0	0	
+CHL1	8	4	87	29926650;33240104;32640308;35629984	0	2	0	3	0	0	1	2	Effects of CHL1 deficiency,a cell adhesion molecule,on the inflammatory bowel disease | Close Homolog of L1 Deficiency Exacerbated Intestinal Epithelial Barrier Function in Mouse | Close homolog of L1-deficient ameliorates inflammatory bowel disease by regulating the bal
+CHST11	8	1	26	29514872	0	0	0	1	1	0	0	0	Homozygous CHST11 mutation in chondrodysplasia, brachydactyly, overriding digits, clino-sy
+CLIP1	8	0			0	0	0	0	0	0	0	0	
+CLTA	8	1	2	None	0	0	0	0	0	1	0	0	PWE-024 Effectiveness of anti-inflammatory therapy in immune checkpoint inhibitor-induced 
+CMKLR1	8	6	31	26265756;35858331;None;30165089;41301712;36883565	0	2	1	3	0	0	3	3	Local chemerin levels are positively associated with DSS-induced colitis but constitutive  | Epithelial chemerin-CMKLR1 signaling restricts microbiota-driven colonic neutrophilia and  | Investigating chemerin/CMKLR1 signalling as a novel link between obesity and inflammatory 
+CMTM6	8	1	0	42535376	1	0	0	0	0	0	0	0	Role of CMTM6 in disease pathogenesis and clinical translation potential (Review)
+COL18A1	8	0			0	0	0	0	0	0	0	0	
+COL4A2	8	0			0	0	0	0	0	0	0	0	
+COL4A3BP	8	0			0	0	0	0	0	0	0	0	
+COL6A3	8	2	58	36647141;29620224	0	0	0	1	0	0	0	0	Transcriptomic analyses of treatment-naïve pediatric ulcerative colitis patients and expl | Role of COL6A3 in colorectal cancer
+COPE	8	6	83	26834182;20478501;21855713;None;18955845;16980794	0	0	0	0	0	0	0	1	The IBD-Cope: A New Instrument for Measuring Coping in Inflammatory Bowel Disease Patients | Inflammatory bowel disease | Inflammatory bowel disease
+COTL1	8	3	11	39040043;42012183;31582545	0	0	0	2	0	0	2	0	Coactosin-like protein 1 regulates integrity and repair of model intestinal epithelial bar | Myoferlin contributes to invasiveness of human T-cell leukemia virus type 1-infected T cel | Coactosin-like 1 integrates signaling critical for shear-dependent thrombus formation in m
+COX7A2	8	0			0	0	0	0	0	0	0	0	
+CPNE8	8	2	38	34663825;35982908	1	0	0	0	0	0	0	0	Effects and prognostic values of miR-30c-5p target genes in gastric cancer via a comprehen | CPNE8 Promotes Gastric Cancer Metastasis by Modulating Focal Adhesion Pathway and Tumor Mi
+CREB5	8	1	100	32843066	0	0	0	1	0	0	0	0	CREB5 promotes invasiveness and metastasis in colorectal cancer by directly activating MET
+CSTA	8	0			0	0	0	0	0	0	0	0	
+CTSB	8	2	130	16968411;41235676	0	1	0	1	0	0	2	0	Cathepsins B, L and D in inflammatory bowel disease macrophages and potential therapeutic  | CTSB mediates oxidative stress and intestinal epithelial barrier disruption in intestinal 
+CTSC	8	1	7	39383651	0	0	0	0	0	0	0	0	Identification of novel indolinone derivatives as CTSC inhibitors to treat inflammatory bo
+CTSD	8	3	130	16968411;40886983;31564717	0	3	0	3	0	0	3	2	Cathepsins B, L and D in inflammatory bowel disease macrophages and potential therapeutic  | SAMHD1 deficiency disrupts macrophage autophagy-lysosomal homeostasis and promotes inflamm | Intestinal autophagy links psychosocial stress with gut microbiota to promote inflammatory
+CTSH	8	1	0	42520800	0	0	0	1	0	0	0	1	Citrullination of cathepsin H promotes NETs formation and exacerbates IBD via PI3K-Akt pat
+CTSK	8	2	3	40929958;41065357	0	1	0	1	0	0	1	0	Integrative multi-omics identifies S100A8/IGFBP5/CTSK/S100P as dual diagnostic biomarkers  | Cathepsin K (CTSK) in Inflammatory and Immune-Mediated Diseases
+CTSL	8	1	130	16968411	0	1	0	1	0	0	1	0	Cathepsins B, L and D in inflammatory bowel disease macrophages and potential therapeutic 
+CTSZ	8	0			0	0	0	0	0	0	0	0	
+CXCL1	8	7	160	25795566;35806156;42582141;42244559;17206675;38199515;20848487	0	0	0	3	0	2	1	0	High-resolution gene expression profiling using RNA sequencing in patients with inflammato | The Importance of CXCL1 in the Physiological State and in Noncancer Diseases of the Oral C | Epithelial CXCL1 tracks clinical remission in inflammatory bowel disease in a disease-spec
+CXCL9	8	8	110	40587702;39747981;40920365;40118817;17892861;17584151;39827860;41810436	1	0	0	1	4	0	1	0	Causal relationship between inflammatory factors and inflammatory bowel disease: A bidirec | Assessing inflammatory protein factors in inflammatory bowel Disease using multivariable m | Blood proteomic signatures associated with disease activity in inflammatory bowel diseases
+CYBB	8	7	145	37434114;39273699;31269551;42379848;33746097;37779769;29454792	0	1	0	2	1	0	0	1	Hematopoietic stem cell transplantation for CYBB heterozygous mutation resulting in very e | Key Disease-Related Genes and Immune Cell Infiltration Landscape in Inflammatory Bowel Dis | Clinical and genotypic characteristics of infantile inflammatory bowel disease
+CYSTM1	8	0			0	0	0	0	0	0	0	0	
+CYTH1	8	0			0	0	0	0	0	0	0	0	
+CYTOR	8	4	178	31144988;29606502;30064438;37223495	1	0	0	0	0	0	1	1	lncRNA-CYTOR Works as an Oncogene Through the CYTOR/miR-3679-5p/MACC1 Axis in Colorectal C | A Positive Feed-Forward Loop between LncRNA-CYTOR and Wnt/β-Catenin Signaling Promotes Met | The long non-coding RNA CYTOR drives colorectal cancer progression by interacting with NCL
+DECR1	8	0			0	0	0	0	0	0	0	0	
+DENND1A	8	0			0	0	0	0	0	0	0	0	
+DIP2B	8	0			0	0	0	0	0	0	0	0	
+DMXL2	8	0			0	0	0	0	0	0	0	0	
+DNAJA1	8	0			0	0	0	0	0	0	0	0	
+DNAJC13	8	0			0	0	0	0	0	0	0	0	
+DNAJC3	8	1	16	31557250	0	0	0	0	0	0	0	1	ER stress activation in the intestinal mucosa but not in mesenteric adipose tissue is asso
+DNAJC5	8	0			0	0	0	0	0	0	0	0	
+DPYD	8	0			0	0	0	0	0	0	0	0	
+DTNB	8	0			0	0	0	0	0	0	0	0	
+DTNBP1	8	1	4	37172778	0	0	0	1	0	0	0	0	Hermansky-Pudlak syndrome with early onset inflammatory bowel disease due to loss of dysbi
+DUSP1	8	4	52	42087139;None;20561086;40876127	0	0	0	3	0	0	1	0	DUSP family phosphatases in cell signaling, inflammation, and chronic diseases | A209 EVALUATION OF THE ROLE OF DUSP1 AND DUSP16 GENES IN THE REGULATION OF INTESTINAL EPIT | Increased inflammation and lethality of Dusp1-/- mice in polymicrobial peritonitis models
+DYNLT1	8	0			0	0	0	0	0	0	0	0	
+EIF3A	8	0			0	0	0	0	0	0	0	0	
+ELOB	8	0			0	0	0	0	0	0	0	0	
+EMILIN2	8	0			0	0	0	0	0	0	0	0	
+EML4	8	3	189	None;27063727;None	0	0	0	1	0	0	0	0	Genomic analysis of colitis-associated cancers. | Genomic Alterations Observed in Colitis-Associated Cancers Are Distinct From Those Found i | Colorectal cancer in inflammatory bowel disease
+ENPP2	8	4	47	37356325;26391552;36746254;23478591	0	0	0	4	0	0	3	3	Autotaxin promotes the degradation of the mucus layer by inhibiting autophagy in mouse col | Understanding the Multifaceted Role of Ectonucleotide Pyrophosphatase/Phosphodiesterase 2  | Autotaxin (ATX) inhibits autophagy leading to exaggerated disruption of intestinal epithel
+EPAS1	8	3	175	23860500;31241981;None	0	0	0	3	0	0	3	2	Endothelial PAS domain protein 1 activates the inflammatory response in the intestinal epi | Temporal induction of intestinal epithelial hypoxia-inducible factor-2α is sufficient to d | PROTEOLYSIS TARGETING CHIMERAS (PROTACS) AS ATTRACTIVE THERAPEUTICS IN IBD THROUGH THE REG
+EPB41L3	8	2	8	36445533;31828581	0	0	0	0	0	0	0	0	Single-cell and microarray chip analysis revealed the underlying pathogenesis of ulcerativ | Mutation and Expression of a Candidate Tumor Suppressor Gene EPB41L3 in Gastric and Colore
+EPSTI1	8	1	5	36330510	0	1	0	0	0	0	1	0	EPSTI1 as an immune biomarker predicts the prognosis of patients with stage III colon canc
+ERI1	8	1	4	36208065	0	0	0	0	1	0	0	0	ERI1: A case report of an autosomal recessive syndrome associated with developmental delay
+FAM114A1	8	1	43	29263810	0	0	0	0	1	0	0	0	Exome-wide study of ankylosing spondylitis demonstrates additional shared genetic backgrou
+FAM49A	8	0			0	0	0	0	0	0	0	0	
+FAM49B	8	1	3	39780509	0	0	0	0	0	0	0	1	FAM49B drives colorectal cancer progression by stabilizing c-Myc through NEK9 phosphorylat
+FAR1	8	0			0	0	0	0	0	0	0	0	
+FCER1G	8	1	1	41994604	0	0	0	0	0	0	0	0	FCER1G: A multifunctional regulator in the immune microenvironment (Review)
+FCGR3A	8	6	114	41243474;20848524;None;41030199;29333082;27417569	0	1	0	1	4	1	1	1	<italic>FCGR3A</italic> Drives Innate Immune Activation via M1 Macrophage Polarization in  | Association of FcgR2a, but not FcgR3a, with inflammatory bowel diseases across three Cauca | S1172 The Differential Association of the FcgR2a and FcgR3a Genes in Inflammatory Bowel Di
+FCN1	8	4	78	36932401;32793902;30670762;22673311	0	3	2	1	1	0	1	1	Identification of FCN1 as a novel macrophage infiltration-associated biomarker for diagnos | IFN- γ and TNF- α drive a CXCL10 + CCL2 + macrophage phenotype expanded in severe COVID-19 | Two distinct colonic CD14+ subsets characterized by single-cell RNA profiling in Crohn's d
+FHL2	8	2	24	26300344;26222912	0	1	0	2	0	0	1	1	LIM-only protein FHL2 regulates experimental pulmonary Schistosoma mansoni egg granuloma f | Deficiency of FHL2 attenuates airway inflammation in mice and genetic variation associates
+FMN1	8	1	6	15202026	0	0	0	1	0	0	0	0	Identification and characterization of the human FMN1 gene in silico
+FMNL2	8	2	15	34043722;18971169	1	1	0	0	0	0	0	0	Characterization of a L136P mutation in Formin-like 2 (FMNL2) from a patient with chronic  | Expression of FMNL2 and its relation to the metastatic potential of human colorectal cance
+FNDC3B	8	4	48	31093274;41665194;32431508;41704736	1	1	1	0	0	0	0	0	Expression Analysis of Fibronectin Type III Domain-Containing (FNDC) Genes in Inflammatory | Circular RNA circFNDC3B Modulates M2 Macrophage Activation and Intestinal Inflammation in  | FNDC3B, Targeted by miR-125a-5p and miR-217, Promotes the Proliferation and Invasion of Co
+FNIP2	8	0			0	0	0	0	0	0	0	0	
+FPR1	8	8	27	38352118;38911989;41802684;37449318;None;None;30711419;None	2	1	1	5	1	0	1	4	Formylated Peptide Receptor-1-Mediated Gut Inflammation as a Therapeutic Target in Inflamm | FPR1, as a Potential Biomarker of Diagnosis and Infliximab Therapy Responses for Crohn's D | The dual role of formyl peptide receptor 1 (FPR1) in gastrointestinal inflammation and car
+FTH1	8	3	15	36745026;None;42890558	0	0	0	2	0	0	2	1	Myeloid FTH1 Deficiency Protects Mice From Colitis and Colitis-associated Colorectal Cance | Su1737 FERRIC MALTOL BLOCKS INTESTINAL MUCOSAL INFLAMMATION THROUGH INDUCING ELMO1/FTH1-ME | Chronopharmacological effects of 5-aminosalicylic acid in the treatment of experimental co
+FYB1	8	0			0	0	0	0	0	0	0	0	
+G0S2	8	4	12	None;40679675;33872704;33073109	1	0	1	2	0	0	0	0	Poster Session I - A161 G0S2 PROTEIN REGULATES COLON INFLAMMATION AND COLORECTAL CANCER TH | Recent advances on the role of G0S2 | MIN score predicts primary response to infliximab/adalimumab and vedolizumab therapy in pa
+GALM	8	0			0	0	0	0	0	0	0	0	
+GBP1	8	4	114	27605879;43076274;19079332;23042300	0	0	0	1	0	0	2	1	Pathophysiological role of guanylate-binding proteins in gastrointestinal diseases | GBP1 Facilitates Th17 Differentiation via the NOD/NF-κB Signaling Pathway to Exacerbate th | Guanylate-binding protein-1 is expressed at tight junctions of intestinal epithelial cells
+GBP2	8	0			0	0	0	0	0	0	0	0	
+GBP4	8	2	7	40776645;37449318	0	1	0	0	0	0	0	0	Macrophage-related GBP4 as a Novel Biomarker for Crohn's Disease: Insights from WGCNA, Men | A diagnostic model based on gene biomarkers for Crohn's disease
+GBP5	8	8	32	None;None;35722277;None;39062588;40055493;35462887;37449318	0	3	0	5	0	0	1	1	Role of Guanylate‐binding Protein 5 in Colonic Inflammation | Role of GBP5 in NLRP3 inflammasome mediated intestinal inflammation in Crohn’s disease | The Proinflammatory Role of Guanylate-Binding Protein 5 in Inflammatory Bowel Diseases
+GCA	8	8	68	33095281;30217549;10844406;None;None;11820458;36569142;31009805	0	0	0	0	1	0	2	0	Giant cell arteritis associated with inflammatory bowel disease: a case-series and review  | Giant cell arteritis and inflammatory bowel disease - Is there a connection? Results from  | Differential behavior of coagulation factor XIII in patients with inflammatory bowel disea
+GCH1	8	0			0	0	0	0	0	0	0	0	
+GIMAP4	8	0			0	0	0	0	0	0	0	0	
+GIMAP7	8	0			0	0	0	0	0	0	0	0	
+GK	8	3	21	31941439;39003633;22416650	0	0	0	2	0	0	2	0	Deficiency of Gankyrin in the small intestine is associated with augmented colitis accompa | Ginkgetin improved experimental colitis by inhibiting intestinal epithelial cell apoptosis | Inhibition of acute experimental colitis by a crude extract and diets containing seeds of 
+GLIPR2	8	0			0	0	0	0	0	0	0	0	
+GLRX	8	2	0	41985411;43021243	0	1	0	2	0	0	1	2	Glutaredoxin 1 promotes intestinal epithelial cell copper toxicity in inflammatory bowel d | Glutaredoxin 1 facilitates colitis recovery by controlling glutathionylation and activity 
+GLUL	8	0			0	0	0	0	0	0	0	0	
+GNA13	8	0			0	0	0	0	0	0	0	0	
+GNB2	8	0			0	0	0	0	0	0	0	0	
+GNB4	8	1	42	31258663	0	0	0	0	0	0	0	0	Identification of differentially expressed genes, associated functional terms pathways, an
+GNG5	8	1	9	40433374	0	1	1	1	0	0	0	0	Investigating the molecular mechanisms associated with ulcerative colitis through the appl
+GNS	8	0			0	0	0	0	0	0	0	0	
+GOLGA4	8	0			0	0	0	0	0	0	0	0	
+GPC6	8	2	0	None;42622514	2	0	0	0	0	0	0	0	Integrated serum and intestinal proteomics reveal biomarker signatures of stricturing Croh | Novel proteomic signatures of stricturing Crohn disease using a treatment-naive cohort
+GPR137B	8	0			0	0	0	0	0	0	0	0	
+GRB2	8	3	36	None;30936879;33535181	0	2	0	2	0	0	0	1	Deletion of Gab adaptor proteins leads to impaired macrophage development and chronic coli | Gab2 and Gab3 Redundantly Suppress Colitis by Modulating Macrophage and CD8+ T-Cell Activa | Identification of microRNA-16-5p and microRNA-21-5p in feces as potential noninvasive biom
+GSTO1	8	3	64	29259211;33564842;26046795	0	1	0	2	0	0	2	0	GSTO1-1 plays a pro-inflammatory role in models of inflammation, colitis and obesity | Glutathione transferase Omega 1 confers protection against azoxymethane-induced colorectal | Genomic instability and cellular stress in organ biopsies and peripheral blood lymphocytes
+GUK1	8	0			0	0	0	0	0	0	0	0	
+H3F3B	8	0			0	0	0	0	0	0	0	0	
+HCST	8	0			0	0	0	0	0	0	0	0	
+HIF1A	8	8	666	18026919;None;25484075;None;None;35755436;15489957;39262455	0	0	0	4	0	0	3	0	Hypoxia and gastrointestinal disease | P044 HIF1A IS A SWITCH IN THE PRO- VS ANTI-INFLAMMATORY FOXP3 GENE CIRCUITRY NETWORKS IMPL | HIF1A regulates xenophagic degradation of adherent and invasive Escherichia coli (AIEC)
+HLA-B	8	4	44	14530653;32371109;30084967;22830221	0	0	0	0	2	0	2	0	Hla-B genotype in Japanese patients with Crohn's disease | Collagenous Colitis Is Associated With HLA Signature and Shares Genetic Risks With Other I | Amino acid position 37 of HLA-DRβ1 affects susceptibility to Crohn's disease in Asians
+HLA-E	8	2	99	34911745;17238179	0	0	0	1	0	0	1	0	Class Ib MHC-Mediated Immune Interactions Play a Critical Role in Maintaining Mucosal Home | Expression of nonclassical class I molecules by intestinal epithelial cells
+HLA-F	8	0			0	0	0	0	0	0	0	0	
+HNRNPA2B1	8	5	57	None;37049395;35127705;41651175;36595818	0	1	0	2	1	0	2	1	S758 Probing Predilection to Crohn's Disease and Crohn's Disease Flares: A Crowd-Sourced B | HnRNPA2B1 Aggravates Inflammation by Promoting M1 Macrophage Polarization | A Broad m6A Modification Landscape in Inflammatory Bowel Disease
+HNRNPA3	8	0			0	0	0	0	0	0	0	0	
+HNRNPF	8	0			0	0	0	0	0	0	0	0	
+HSBP1	8	0			0	0	0	0	0	0	0	0	
+HSD17B4	8	1	31	10419023	0	0	0	0	0	0	0	0	Characterization of the HSD17B4 gene: D-specific multifunctional protein 2/17beta-hydroxys
+HSP90AA1	8	5	56	31717769;23321985;41415069;38579536;33747278	0	0	0	3	1	1	4	1	The Functions and Therapeutic Potential of Heat Shock Proteins in Inflammatory Bowel Disea | Inhibition of N-terminal ATPase on HSP90 attenuates colitis through enhanced Treg function | Regulation of ulcerative colitis progression by ferroptosis pathway genes: HSP90AA1, SNCA,
+HSPA5	8	5	80	22028783;24953208;31557250;35872700;39996742	0	0	0	1	0	0	0	1	Involvement of endoplasmic reticulum stress in inflammatory bowel disease: a different imp | Endoplasmic reticulum stress and unfolded protein response are involved in paediatric infl | ER stress activation in the intestinal mucosa but not in mesenteric adipose tissue is asso
+IDO1	8	5	119	23283180;36798536;25541686;26610689;39803424	0	0	0	3	1	1	3	1	Indoleamine 2,3 dioxygenase in intestinal disease | Modulation of Indoleamine 2,3-Dioxygenase 1 During Inflammatory Bowel Disease Activity in  | IDO1 and IDO2 non-synonymous gene variants: correlation with crohn's disease risk and clin
+IER2	8	1	23	26260137	0	0	0	0	0	0	0	0	Identification of immediate early response protein 2 as a regulator of angiogenesis throug
+IFI16	8	6	33	None;None;None;27636380;None;None	0	0	0	0	0	0	1	0	P178 Validation of the clinical utility of IFI16-based markers in IBD | DOP006 IFI16 is dysregulated in inflammatory bowel diseases and its epithelial expression  | P600 Clinical utility of anti-IFI16 seroreactivity in the response to anti-TNF therapy in 
+IFI27	8	4	114	15058520;41981777;40044530;15086558	0	0	0	0	0	0	0	0	Regulation of gene expression in inflammatory bowel disease and correlation with IBD drugs | Identification and Validation of Transcriptomic Signatures in Inflammatory Bowel Disease w | Interferon-stimulated gene IFI27 as a multifaceted candidate target in precision medicine
+IFITM2	8	2	118	42411190;18776587	0	1	0	0	0	0	0	0	Multi-Omics Framework Integrating Genetics, Microbiome, Metabolism, and Immunity for Decip | Inflammation, adenoma and cancer: objective classification of colon biopsy specimens with 
+IFITM3	8	5	278	42269260;17262812;29356071;19946179;41957995	0	0	1	2	2	0	2	2	Comprehensive analysis of monocyte palmitoylation-related genes IFITM3 and CCL3-CCR5 axis  | Genome-wide gene expression differences in Crohn's disease and ulcerative colitis from end | The anti-inflammatory IFITM genes ameliorate colitis and partially protect from tumorigene
+IGF2R	8	1	15	37863414	0	0	0	1	0	0	1	0	IGF2/IGF2R/Sting signaling as a therapeutic target in DSS-induced ulcerative colitis
+IGFBP4	8	1	24	31159802	0	0	0	0	0	0	1	0	The IGF system in patients with inflammatory bowel disease treated with prednisolone or in
+IGFBP5	8	2	9	40929958;36389828	0	0	0	2	0	0	1	0	Integrative multi-omics identifies S100A8/IGFBP5/CTSK/S100P as dual diagnostic biomarkers  | Insulin-binding protein-5 down-regulates the balance of Th17/Treg
+IGKC	8	0			0	0	0	0	0	0	0	0	
+IGLC3	8	1	0	41993204	0	1	0	1	0	0	0	0	IGLC3- tumor cells drive chemoresistance in colorectal cancer by polarizing SPP1+ macropha
+IL6ST	8	3	82	16367943;33624092;39344518	0	1	0	1	0	0	0	1	A form of circulating interleukin-6 receptor component soluble gp130 as a potential interl | Oncostatin M Is a Biomarker of Diagnosis, Worse Disease Prognosis, and Therapeutic Nonresp | IL6ST: A Novel Therapeutic Target for Managing and Treating Colorectal Cancer Via Ferropto
+IRF2	8	2	50	26085826;35212366	0	0	0	1	1	0	0	0	Application of Comparative Transcriptional Genomics to Identify Molecular Targets for Pedi | Characterisation of the Circulating Transcriptomic Landscape in Inflammatory Bowel Disease
+JCHAIN	8	0			0	0	0	0	0	0	0	0	
+JUNB	8	5	44	18340362;35275975;8674385;42510881;31285535	0	1	0	1	0	0	1	0	From model cell line to in vivo gene expression: disease-related intestinal gene expressio | Profound gene expression changes in the epithelial monolayer of active ulcerative colitis  | Expression of protooncogene-encoded mRNA by colonic epithelial cells in inflammatory bowel
+KDM7A	8	1	12	37696455	0	0	0	0	0	0	0	0	Lysine-specific demethylase 7A (KDM7A): A potential target for disease therapy
+KLHL5	8	5	16	40504175;40590665;31652307;11590829;None	1	0	0	0	0	0	2	0	Implication of KLHL Gene Family Member KLHL5 in Colorectal Cancer Progression and Prognosi | KLHL5 Contributes to Colorectal Cancer Cell Survival by Promoting Cell Cycle Progression a | Kelch-like protein 5-mediated ubiquitination of lysine 183 promotes proteasomal degradatio
+KPNB1	8	0			0	0	0	0	0	0	0	0	
+LAMP1	8	2	4	41380967;40112906	0	0	0	2	0	0	1	0	B3GNT8-mediated glycosylation maintains intestinal homeostasis and protects against coliti | FUT2-dependent fucosylation of LAMP1 promotes the apoptosis of colorectal cancer cells by 
+LAP3	8	0			0	0	0	0	0	0	0	0	
+LARP1	8	0			0	0	0	0	0	0	0	0	
+LCP1	8	1	43	23320753	0	0	0	0	0	0	0	0	Label-free quantification for discovering novel biomarkers in the diagnosis and assessment
+LDHA	8	1	25	33310666	0	0	0	1	0	0	1	0	Thiomyristoyl ameliorates colitis by blocking the differentiation of Th17 cells and inhibi
+LDLRAD3	8	0			0	0	0	0	0	0	0	0	
+LILRB1	8	2	7	None;37215724	0	1	0	1	2	0	0	0	O-034 Novel Isoforms of Leukocyte Immunoglobulin Like Receptor B3 in Pediatric UC | Rare variant burden analysis from exomes of three consanguineous families reveals LILRB1 a
+LILRB2	8	2	0	None;41300749	0	1	0	1	1	0	0	0	O-034 Novel Isoforms of Leukocyte Immunoglobulin Like Receptor B3 in Pediatric UC | Integrative Bioinformatics Analysis Reveals Key Regulatory Genes and Therapeutic Targets i
+LIMK2	8	2	31	41981777;23585469	0	0	0	1	0	0	0	0	Identification and Validation of Transcriptomic Signatures in Inflammatory Bowel Disease w | Reduced LIMK2 expression in colorectal cancer reflects its role in limiting stem cell prol
+LSAMP	8	1	167	27693347	0	0	0	0	1	0	0	0	Genome-Wide Association Study Identifies African-Specific Susceptibility Loci in African A
+LY96	8	3	144	24971461;None;24776844	0	1	0	1	3	0	1	0	Polymorphisms in the inflammatory pathway genes TLR2, TLR4, TLR9, LY96, NFKBIA, NFKB1, TNF | DOP34 Human MD2 deficiency - an inborn error of immunity predisposing to early onset Infla | Associations between functional polymorphisms in the NFκB signaling pathway and response t
+LYN	8	3	41	25339668;24045577;31594855	0	1	0	3	0	0	2	0	Lyn deficiency leads to increased microbiota-dependent intestinal inflammation and suscept | Lyn activity protects mice from DSS colitis and regulates the production of IL-22 from inn | CARD9 mediates dendritic cell-induced development of Lyn deficiency-associated autoimmune 
+LYZ	8	2	36	None;29983891	0	1	1	0	0	0	0	1	P018 Myeloid diversity in inflammatory bowel disease revealed by single-cell transcriptomi | Cancer-predicting transcriptomic and epigenetic signatures revealed for ulcerative colitis
+MCL1	8	3	4	42194042;None;39510153	1	0	0	2	0	0	1	1	Mcl1 as a Molecular Switch Linking Inflammatory Bowel Diseases to Colorectal Tumorigenesis | P0182 The systemic administration of the anti-MCL1, S63845, reduces inflammation and fibro | PHLDA1 protects intestinal barrier function via restricting intestinal epithelial cells ap
+MCTP2	8	0			0	0	0	0	0	0	0	0	
+MED13L	8	0			0	0	0	0	0	0	0	0	
+MEGF9	8	0			0	0	0	0	0	0	0	0	
+MFSD1	8	0			0	0	0	0	0	0	0	0	
+MGAT1	8	1	218	12077311	0	0	0	1	0	0	0	0	Identification of a gene encoding MGAT1, a monoacylglycerol acyltransferase
+MIR181A1HG	8	4	31	39972363;None;40047069;40208929	0	0	1	2	0	0	1	0	The lncRNA MIR181A1HG in extracellular vesicles derived from highly metastatic colorectal  | MIR181A1HG is a novel long noncoding RNA regulating vascular inflammation and atherosclero | LncRNA MIR181A1HG Deficiency Attenuates Vascular Inflammation and Atherosclerosis
+MIR4435-2HG	8	7	41	38510241;37597495;34327234;35862232;35715800;35447550;35674305	1	1	0	2	0	1	1	0	Exploring potential biomarkers and therapeutic targets in inflammatory bowel disease: insi | LncRNA MIR4435-2HG suppression regulates macrophage M1/M2 polarization and reduces intesti | The Construction and Comprehensive Analysis of Inflammation-Related ceRNA Networks and Tis
+MITF	8	2	1	40886983;41832955	0	2	0	1	0	0	2	1	SAMHD1 deficiency disrupts macrophage autophagy-lysosomal homeostasis and promotes inflamm | MITF programs macrophage iron homeostasis to drive gut-liver inflammatory axis in early li
+MMP12	8	6	183	38542140;38672136;33836047;26170138;33570153;37449318	0	3	0	2	0	0	1	3	RNA Expression of MMP12 Is Strongly Associated with Inflammatory Bowel Disease and Is Regu | Early Growth Response Protein 1 Exacerbates Murine Inflammatory Bowel Disease by Transcrip | Matrix Metalloproteinase MMP-12 Promotes Macrophage Transmigration Across Intestinal Epith
+MNDA	8	3	14	None;41497534;38680493	0	1	1	1	0	0	0	1	P039 Identifying Key Genes in CROHN'S DISEASE and Acute Pancreatitis: A Bioinformatics and | Exploring the Potential Value of Lactylation and Macrophage Polarization-Related Genes as  | MNDA, a PYHIN factor involved in transcriptional regulation and apoptosis control in leuko
+MOB1A	8	0			0	0	0	0	0	0	0	0	
+MRC1	8	2	37	None;30717366	0	2	1	1	0	0	1	0	P018 Myeloid diversity in inflammatory bowel disease revealed by single-cell transcriptomi | Neorogioltriol and Related Diterpenes from the Red Alga Laurencia Inhibit Inflammatory Bow
+MS4A4A	8	1	109	28303902	0	1	1	0	0	0	0	0	MS4A4A: a novel cell surface marker for M2 macrophages and plasma cells
+MT2A	8	0			0	0	0	0	0	0	0	0	
+MYO1E	8	0			0	0	0	0	0	0	0	0	
+MYOF	8	0			0	0	0	0	0	0	0	0	
+NABP1	8	1	30	16533169	0	0	0	1	0	0	0	0	NABP1, a novel RORgamma-regulated gene encoding a single-stranded nucleic-acid-binding pro
+NAIP	8	1	0	None	0	1	0	1	0	0	1	0	A22 USING INTESTINAL ORGANOIDS TO CHARACTERIZE THE NAIP-NLRC4 INFLAMMASOME RESPONSE IN THE
+NAMPT	8	8	192	None;30621173;None;None;35063804;36552583;28877980;37915565	1	4	2	6	0	0	3	1	P0085 eNAMPT Shapes Myeloid Differentiation Programs of Hematopoietic Stem Cells in Crohn’ | Oversecretion and Overexpression of Nicotinamide Phosphoribosyltransferase/Pre-B Colony-En | P072 The involvement of extracellular Nicotinamide Phosphoribosyltransferase (eNAMPT) and 
+NCF2	8	6	181	21900546;39273699;None;28551707;29454792;41368353	0	2	0	1	2	0	0	1	NADPH oxidase complex and IBD candidate gene studies: identification of a rare variant in  | Key Disease-Related Genes and Immune Cell Infiltration Landscape in Inflammatory Bowel Dis | P039 Identifying Key Genes in CROHN'S DISEASE and Acute Pancreatitis: A Bioinformatics and
+NDUFS6	8	0			0	0	0	0	0	0	0	0	
+NDUFV2	8	0			0	0	0	0	0	0	0	0	
+NEAT1	8	7	114	41465348;34268386;30132508;38218038;34970354;39425913;42688346	1	2	1	3	0	0	1	0	Expression Alterations and Correlative Analysis of TPH1/hsa-miR-194-5p/NEAT1 and MAOA/hsa- | LncRNA NEAT1 mediates intestinal inflammation by regulating TNFRSF1B | Inhibition of lncRNA NEAT1 suppresses the inflammatory response in IBD by modulating the i
+NGLY1	8	0			0	0	0	0	0	0	0	0	
+NLRC5	8	5	256	42995425;42559028;30867141;31824312;38878777	0	0	0	2	0	0	2	1	The role of NLRC5 in human inflammatory bowel diseases and murine experimental colitis | Integrative Analysis of Intestinal Transcriptomes Underscores C2 Upregulation in IBD, AIG, | NLRC5: A paradigm for NLRs in immunological and inflammatory reaction
+NMI	8	2	1	None;41862739	0	1	0	1	0	0	1	1	NMI and IFP35 are key DAMP molecules in inflammatory bowel diseases | NMI Promotes Pro-Inflammatory Macrophage Polarization and Exacerbates
+NNMT	8	6	52	42229816;41275826;39706833;34948292;42223575;None	0	0	0	2	0	0	3	0	Nicotinamide N-methyltransferase in inflammatory bowel disease: Multidimensional regulatio | Nicotinamide N-methyltransferase mediates redox regulation and colonic epithelial barrier  | PI(4,5)P2 alleviates colitis by inhibiting intestinal epithelial cell pyroptosis through N
+NPL	8	2	32	35295898;40453256	0	0	0	1	0	0	0	0	Starch nanoparticles improve curcumin-induced production of anti-inflammatory cytokines in | Demographic and Phenotypic Distribution of Inflammatory Bowel Disease in 1015 Patients Att
+NSRP1	8	0			0	0	0	0	0	0	0	0	
+NT5C2	8	0			0	0	0	0	0	0	0	0	
+OAZ1	8	0			0	0	0	0	0	0	0	0	
+P4HB	8	1	2	41614919	0	0	0	0	0	0	0	0	Exploring the Shared Diagnostic Biomarkers and Molecular Mechanisms Related to Mitochondri
+PAFAH1B1	8	0			0	0	0	0	0	0	0	0	
+PARP14	8	5	50	38967223;41300794;30112992;None;30890936	0	1	0	2	0	1	0	1	Body-wide genetic deficiency of poly(ADP-ribose) polymerase 14 sensitizes mice to colitis | Integrating Transcriptomics and Machine Learning to Uncover the FLI1-PARP14-Immune Axis in | Structure, Function and Inhibition of Poly(ADP-ribose)polymerase, Member 14 (PARP14)
+PARP9	8	2	52	40611294;34948292	0	0	0	0	1	0	0	0	Identification of key genes as diagnostic biomarkers for IBD using bioinformatics and mach | Alterations in Kynurenine and NAD+ Salvage Pathways during the Successful Treatment of Inf
+PCNX1	8	0			0	0	0	0	0	0	0	0	
+PDIA3	8	3	67	32565249;31966410;35109791	1	0	0	0	1	0	1	0	The vitamin D receptor Taq I polymorphism is associated with reduced VDR and increased PDI | Effect of PDIA3 gene silence on colonic mast cells and visceral sensitivity of rats with i | ERp57/PDIA3: new insight
+PFKFB3	8	8	36	36016583;41384306;36405760;41378888;41643990;None;42019096;None	4	1	0	7	0	0	2	1	PFKFB3 Increases IL-1β and TNF-α in Intestinal Epithelial Cells to Promote Tumorigenesis i | Selective autophagic degradation of glycolytic activator PFKFB3 contributes to maintaining | Increased stromal PFKFB3-mediated glycolysis in inflammatory bowel disease contributes to 
+PGK1	8	5	45	41077732;36131123;24859296;36386479;40471786	0	1	0	4	0	0	3	1	Discovery of Novel Purine Derivatives as Potent and Orally Bioavailable PGK1 Inhibitors fo | Blockade of PGK1 and ALDOA enhances bilirubin control of Th17 cells in Crohn's disease | Expression stability of common housekeeping genes is differently affected by bowel inflamm
+PHF21A	8	1	7	36555772	0	0	0	0	1	0	0	0	PHF21A Related Disorder: Description of a New Case
+PLA2G7	8	1	0	None	0	0	0	1	0	0	1	0	Platelet‐activating Factor (PAF) Regulates T Cell Activation and Trafficking in Dextran Su
+PLAC8	8	4	10	41103442;30671116;34954560;34653773	0	0	0	3	0	0	1	2	Targeting the CCL28-STAT3-PLAC8 axis to suppress metastasis and remodel tumor microenviron | CRISPR/Cas9-mediated generation of a Plac8 knockout mouse model | Placenta-specific 8 (PLAC8) mediates inflammation and mobility of the hPDLCs via MEK/ERK s
+PLEK	8	0			0	0	0	0	0	0	0	0	
+PLEKHO1	8	4	45	37843347;22878216;31082489;27840970	0	0	0	0	0	0	0	0	Construction of molecular subgroups of ulcerative colitis | CKIP-1: a scaffold protein and potential therapeutic target integrating multiple signaling | Physiological functions of CKIP-1: From molecular mechanisms to therapy implications
+PLPP1	8	1	16	37092131	0	0	0	0	0	0	0	0	Identification of Critical Modules and Biomarkers of Ulcerative Colitis by Using WGCNA
+PLSCR1	8	0			0	0	0	0	0	0	0	0	
+PLTP	8	0			0	0	0	0	0	0	0	0	
+POMP	8	0			0	0	0	0	0	0	0	0	
+PPA1	8	0			0	0	0	0	0	0	0	0	
+PRDX1	8	6	18	40715057;29434945;31613423;33158023;33682513;37237891	1	1	0	4	0	0	4	1	Peroxiredoxin 1 promotes intestinal inflammation by activating the NLRP3 inflammasome in m | Peroxiredoxin 1 expression in active ulcerative colitis mucosa identified by proteome anal | Peroxiredoxin 1 as an inflammatory marker in diarrhea-predominant and postinfectious irrit
+PRELID1	8	0			0	0	0	0	0	0	0	0	
+PRKCE	8	0			0	0	0	0	0	0	0	0	
+PRNP	8	2	75	23382912;42364787	0	1	0	2	0	0	0	1	Relevance of TNBS-colitis in rats: a methodological study with endoscopic, histologic and  | Cellular prion protein suppresses colitis and colorectal carcinogenesis via modulating inf
+PROCR	8	2	20	33239717;39956825	0	1	0	2	0	0	1	0	A critical role of endothelial cell protein C receptor in the intestinal homeostasis in ex | Tissue factor-dependent colitogenic CD4+ T cell thrombogenicity is regulated by activated 
+PSAP	8	0			0	0	0	0	0	0	0	0	
+PSMA3	8	0			0	0	0	0	0	0	0	0	
+PSMA4	8	1	9	9800328	0	0	0	0	1	0	0	0	The porcine proteasome subunit A4 (PSMA4) gene: isolation of a partial cDNA, linkage and p
+PSMA5	8	0			0	0	0	0	0	0	0	0	
+PSMA7	8	4	132	28523434;41303678;33050496;19442227	0	0	0	0	0	0	2	0	Salivary exosomal PSMA7: a promising biomarker of inflammatory bowel disease | Salivary Biomarkers in Crohn's Disease and Ulcerative Colitis: A Scoping Review and Eviden | Salivary Biomarkers for Diagnosis of Inflammatory Bowel Diseases: A Systematic Review
+PSMB1	8	0			0	0	0	0	0	0	0	0	
+PSMB3	8	0			0	0	0	0	0	0	0	0	
+PSMB8	8	2	278	17262812;39802026	0	0	0	0	0	0	0	1	Genome-wide gene expression differences in Crohn's disease and ulcerative colitis from end | Molecular dynamics simulation of wild and mutant proteasome subunit beta type 8 (PSMB8) pr
+PSMB9	8	4	16	42630485;36430249;39044591;41020834	0	0	0	1	0	0	0	0	PSMB9 Promotes the Malignant Progression of Colorectal Cancer by Regulating the PI3K/Akt P | A Novel Mechanism of Immunoproteasome Regulation via miR-369-3p in Intestinal Inflammatory | Establishment of a stable THP-1 cell line expressing PSMB9-eGFP-His protein and detection 
+PSME1	8	1	43	23320753	0	0	0	0	0	0	0	0	Label-free quantification for discovering novel biomarkers in the diagnosis and assessment
+PSME2	8	4	278	41211066;17262812;42401658;39986196	0	0	0	1	0	0	1	3	PSME2 exacerbates ulcerative colitis by disrupting intestinal barrier function and promoti | Genome-wide gene expression differences in Crohn's disease and ulcerative colitis from end | From polyamine metabolism genes to immunoproteasome subunits: a transcriptome-based screen
+PTGDS	8	3	38	26338799;None;36733384	0	0	0	1	1	0	0	0	Activation of the prostaglandin D2 metabolic pathway in Crohn's disease: involvement of th | Machine-Learning-Driven Multiomic Diagnostic and Prognostic Modeling for Inflammatory Bowe | The role of intestinal immune cells and matrix metalloproteinases in inflammatory bowel di
+PTGES3	8	0			0	0	0	0	0	0	0	0	
+PTP4A2	8	0			0	0	0	0	0	0	0	0	
+PTPN1	8	3	18	33281934;41212293;None	0	0	0	0	2	0	2	1	Genetic risk factors predict disease progression in Crohn's disease patients of the Swiss  | WTAP-mediated m6A modification of PTPN1 contributes to ulcerative colitis pathogenesis thr | PTPN1-related autoinflammation is a common cause of Aicardi Goutières syndrome with reduce
+PTPN2	8	8	100	26811645;22457781;22671596;None;29444435;22377701;20403149;None	0	2	0	4	6	0	4	2	Protein tyrosine phosphatase non-receptor type 2 and inflammatory bowel disease | PTPN2 gene variants are associated with susceptibility to both Crohn's disease and ulcerat | Regulation of epithelial barrier function by the inflammatory bowel disease candidate gene
+PTPRJ	8	0			0	0	0	0	0	0	0	0	
+PTS	8	6	80	34137449;30840762;None;33210852;None;None	0	1	0	1	0	0	0	1	Posttraumatic Stress in Patients With Inflammatory Bowel Disease: Prevalence and Relations | Initial Assessment of Post-traumatic Stress in a US Cohort of Inflammatory Bowel Disease P | A137 PANCREASTATIN (PTS) EXACERBATES COLONIC INFLAMMATION
+RAB10	8	2	184	20643919;32853409	0	2	0	1	0	0	0	0	Ras-related protein Rab10 facilitates TLR4 signaling by promoting replenishment of TLR4 on | LRRK2 and Rab10 coordinate macropinocytosis to mediate immunological responses in phagocyt
+RAB1A	8	1	13	30058685	0	0	0	0	0	0	0	0	Aberrant expression of Rab1A and its prognostic significance in human colorectal cancer
+RAB20	8	0			0	0	0	0	0	0	0	0	
+RAB31	8	0			0	0	0	0	0	0	0	0	
+RABEP1	8	1	15	38563283	0	0	0	0	1	0	0	0	Shared genetic basis and causality between schizophrenia and inflammatory bowel disease: e
+RARRES3	8	2	27	None;26269758	1	0	0	1	0	0	0	0	Retinoic acid receptor responder 3 expression suppresses colorectal cancer cell growth in  | RARRES3 suppressed metastasis through suppression of MTDH to regulate epithelial-mesenchym
+RASSF4	8	1	24	35611809	0	0	0	0	0	0	0	0	RASSF4 inhibits cell proliferation and increases drug sensitivity in colorectal cancer thr
+RB1	8	1	18	8674385	0	0	0	0	0	0	0	0	Expression of protooncogene-encoded mRNA by colonic epithelial cells in inflammatory bowel
+RBM3	8	1	23	27930406	0	0	0	1	0	0	0	0	Stress Response Protein RBM3 Promotes the Development of Colitis-associated Cancer
+RBM47	8	3	20	42495611;37014710;41681975	1	1	0	1	0	1	1	0	RNA-binding protein RBM47 in health and disease: molecular mechanisms, preclinical evidenc | RBM47 regulates intestinal injury and tumorigenesis by modifying proliferation, oxidative  | RBM47-Induced Gasdermin A/GSDMA Mediates Mesenchymal-Epithelial Transition and Pyroptosis 
+RBMS1	8	2	3	41811549;40539999	0	0	0	1	1	0	1	1	YTHDC2 Deficiency Exacerbates Ulcerative Colitis by Stabilizing RBMS1 mRNA to Drive Epithe | Identification of overlapping genetic loci between inflammatory bowel disease and major de
+RGL1	8	1	0	40415435	0	0	0	1	0	0	0	0	RGL1 overexpression promotes metastasis of colorectal cancer by upregulating motile focal 
+RHOA	8	5	189	12730857;None;42142140;35537530;None	1	1	0	3	0	0	1	1	Rho kinase blockade prevents inflammation via nuclear factor kappa B inhibition: evidence  | Evidence of Endothelial Dysfunction and Activation of RhoA/Rho Kinase Pathway in Inflammat | Asiaticoside alleviates inflammation and intestinal barrier dysfunction in Crohn's disease
+RIC1	8	0			0	0	0	0	0	0	0	0	
+RIPOR2	8	0			0	0	0	0	0	0	0	0	
+RNF149	8	0			0	0	0	0	0	0	0	0	
+RNF213	8	5	148	35754359;42652131;42519321;26278786;40467938	1	2	1	0	1	0	0	2	RNF213 loss of function reshapes vascular transcriptome and spliceosome leading to disrupt | RNF213 in Panvascular Disease: A Molecular Hub Linking Genetic Susceptibility to Systemic  | RNF213 marks a regulatory T-cell subset associated with ulcerative colitis
+RNF24	8	0			0	0	0	0	0	0	0	0	
+ROBO1	8	1	40	32398956	0	0	0	1	0	0	0	0	Slit2/Robo1 Mitigates DSS-induced Ulcerative Colitis by Activating Autophagy in Intestinal
+RPLP0	8	2	52	24859296;28186172	0	0	0	1	0	0	0	0	Expression stability of common housekeeping genes is differently affected by bowel inflamm | Appropriateness of reference genes for normalizing messenger RNA in mouse 2,4-dinitrobenze
+RPS6KA2	8	4	46	36029471;None;39365013;35998097	0	0	0	0	3	0	0	0	Analysis of Systemic Epigenetic Alterations in Inflammatory Bowel Disease: Defining Geogra | P061 Epigenetic alterations at diagnosis predict susceptibility, prognosis and treatment e | The Circulating Methylome in Childhood-Onset Inflammatory Bowel Disease
+RRBP1	8	4	59	26196185;41633771;41196512;None	0	0	0	1	0	0	1	0	Endoplasmic reticulum ribosome-binding protein 1, RRBP1, promotes progression of colorecta | Targeting RRBP1 reverses immune evasion and enhances immunotherapy efficacy via the CXCL10 | RRBP1 Inhibition Reduces Microglial M1 Polarization and Inflammation-Mediated Neuronal Los
+RUNX1	8	5	21	39325241;42397430;37575027;36177008;24041578	0	0	0	3	0	0	1	2	Identification and Validation of Biomarkers to Predict Early Diagnosis of Inflammatory Bow | A special multifiber dietary mixture ameliorates Crohn's-like colitis in an IL-10-/- mouse | TRAF5 regulates intestinal mucosal Th1/Th17 cell immune responses via Runx1 in colitis mic
+S100A11	8	4	93	41286494;34179021;39707393;40361222	1	1	0	1	0	0	0	0	Senescence-related gene signatures in Crohn's disease: integrating bulk and single-cell RN | The Calcium Binding Protein S100A11 and Its Roles in Diseases | Integrating single-cell RNA-Seq and machine learning to dissect tryptophan metabolism in u
+S100A4	8	5	106	29439756;30221056;28935867;30710284;40078995	0	2	0	2	0	0	0	1	S100A4 Protein in Inflammatory Bowel Disease: Results of a Single Centre Prospective Study | S100A4 promotes colon inflammation and colitis-associated colon tumorigenesis | S100A4 contributes to colitis development by increasing the adherence of Citrobacter roden
+S100A8	8	8	430	21203903;38040838;30232010;39073916;31563476;41295942;30994906;27492899	0	0	2	3	0	0	5	0	Calprotectin, calgranulin C, and other members of the s100 protein family in inflammatory  | Colon-targeted S100A8/A9-specific peptide systems ameliorate colitis and colitis-associate | Regulation of S100A8 Stability by RNF5 in Intestinal Epithelial Cells Determines Intestina
+S100A9	8	8	96	40565156;29326691;31563476;39073916;25795566;41295942;38448514;33185247	0	2	0	4	0	1	3	0	Exploring the Clinical Implication of S100A9 in Ulcerative Colitis and Its Progression to  | Suppression Colitis and Colitis-Associated Colon Cancer by Anti-S100a9 Antibody in Mice | The value of mRNA expression of S100A8 and S100A9 as blood-based biomarkers of inflammator
+SAMD4A	8	0			0	0	0	0	0	0	0	0	
+SAMD9L	8	3	12	29147967;37571861;38649131	0	0	0	1	1	0	0	0	Association of Inflammatory Bowel Disease with Arthritis: Evidence from In Silico Gene Exp | A diffuse, pustular eruption in a neonate: Recognizing SAMD9L-associated autoinflammatory  | Of gains and losses: SAMD9/SAMD9L and monosomy 7 in myelodysplastic syndrome
+SAMHD1	8	6	444	40886983;32244340;29610295;33111682;33111680;29670289	0	5	0	4	0	0	2	1	SAMHD1 deficiency disrupts macrophage autophagy-lysosomal homeostasis and promotes inflamm | SAMHD1 Functions and Human Diseases | SAMHD1 suppresses innate immune responses to viral infections and inflammatory stimuli by 
+SAMSN1	8	0			0	0	0	0	0	0	0	0	
+SAT1	8	0			0	0	0	0	0	0	0	0	
+SBF2	8	0			0	0	0	0	0	0	0	0	
+SCARB2	8	2	11	26419000;38635907	0	0	0	1	0	0	1	0	Advances in research of SCARB2 functions and related disorders | Gut dysbiosis impairs intestinal renewal and lipid absorption in Scarb2 deficiency-associa
+SCLT1	8	0			0	0	0	0	0	0	0	0	
+SCPEP1	8	1	0	42458727	0	0	0	0	1	0	0	0	Causal Insights Into Crohn's Disease: The Role of Oxidative Stress and Genetic Variants
+SDC3	8	1	49	31998313	0	0	0	1	0	0	0	0	Syndecan-3 in Inflammation and Angiogenesis
+SEC61B	8	1	2	None	0	0	0	0	1	0	0	0	16 GENETIC ANALYSIS IDENTIFIED NOVEL LOCI ASSOCIATED WITH IBD
+SECTM1	8	1	0	42233011	0	1	0	0	0	0	0	0	SECTM1 coordinates immune microenvironments and multi-systemic disease pathophysiology
+SELENOM	8	0			0	0	0	0	0	0	0	0	
+SERP1	8	1	143	8337817	0	0	0	0	0	0	1	0	SERP1, a serine proteinase inhibitor encoded by myxoma virus, is a secreted glycoprotein t
+SERPINA1	8	4	15	None;42805959;43087780;41273131	0	1	0	3	2	0	2	2	Alpha-1 Antitrypsin Deficiency as a Modifier of Intestinal Homeostasis and Susceptibility  | Polymeric alpha-1 antitrypsin perturbs Paneth cell proteostasis and exacerbates intestinal | Integrated Single-Cell and Bulk Transcriptomics Reveal Myeloid-Cell Heterogeneity in Ulcer
+SERPINB1	8	4	132	27422329;30692621;42786557;21683252	0	0	1	3	0	0	2	0	The hidden side of SERPINB1/Leukocyte Elastase Inhibitor | SERPINB1-mediated checkpoint of inflammatory caspase activation | SERPINB1 as a critical regulator of inflammation and protease activity in human monocytic 
+SERPINB9	8	3	20	42059218;26992230;42871134	0	1	3	0	2	0	0	0	Integrative eQTL and Mendelian Randomization Analyses with Experimental Validation Priorit | Reduced serpinB9-mediated caspase-1 inhibition can contribute to autoinflammatory disease | Identification of Crohn's disease-associated molecular signatures by integrative bioinform
+SERPINF1	8	0			0	0	0	0	0	0	0	0	
+SERPING1	8	2	21	42456992;12822883	1	0	0	0	0	0	1	0	SERPING1 facilitates colorectal liver metastasis by modulating epithelial-mesenchymal tran | High normal serum levels of C3 and C1 inhibitor, two acute-phase proteins belonging to the
+SGIP1	8	0			0	0	0	0	0	0	0	0	
+SH3BGRL3	8	0			0	0	0	0	0	0	0	0	
+SH3RF3	8	0			0	0	0	0	0	0	0	0	
+SIK3	8	4	3	42728025;None;41657312;None	0	2	1	3	0	2	1	1	Bridging preclinical and clinical efficacy of SIK2/SIK3 inhibition in inflammatory bowel d | Selective SIK2 inhibition suppresses intestinal inflammation and promotes mucosal healing  | Selective SIK2/SIK3 inhibition reprograms pro- and antiinflammatory pathways in myeloid ce
+SIPA1L1	8	0			0	0	0	0	0	0	0	0	
+SKIL	8	0			0	0	0	0	0	0	0	0	
+SLC20A1	8	0			0	0	0	0	0	0	0	0	
+SLC31A1	8	0			0	0	0	0	0	0	0	0	
+SLC38A2	8	0			0	0	0	0	0	0	0	0	
+SLC38A6	8	0			0	0	0	0	0	0	0	0	
+SLC40A1	8	2	2	42199341;43072978	0	1	0	0	0	0	1	0	SLC40A1 (iron transporter): mechanistic regulation, role in disease pathogenesis, and pros | A santonin derivative, QX-6, alleviates ulcerative colitis by suppressing macrophage oxida
+SLC44A1	8	2	97	23506897;22483272	0	0	0	0	0	0	0	0	The choline transporter-like family SLC44: properties and roles in human diseases | The ubiquitous choline transporter SLC44A1
+SLC7A7	8	2	113	39730571;17764084	0	1	0	0	1	0	0	0	N7-methyladenosine-induced SLC7A7 serves as a prognostic biomarker in pan-cancer and promo | Lysinuric protein intolerance: update and extended mutation analysis of the SLC7A7 gene
+SLC8A1	8	0			0	0	0	0	0	0	0	0	
+SMAP2	8	0			0	0	0	0	0	0	0	0	
+SMCHD1	8	0			0	0	0	0	0	0	0	0	
+SMCO4	8	0			0	0	0	0	0	0	0	0	
+SNAP23	8	0			0	0	0	0	0	0	0	0	
+SND1	8	1	22	30099509	0	0	0	0	0	0	0	0	New Methylation Biomarker Panel for Early Diagnosis of Dysplasia or Cancer in High-Risk In
+SNRPG	8	1	35	34422815	0	1	0	0	0	0	0	0	m6A Modification Mediates Mucosal Immune Microenvironment and Therapeutic Response in Infl
+SNX10	8	7	72	39412576;34010669;26856241;37647408;33488076;34747049;40873068	0	2	1	6	0	0	5	1	Differential analysis of sorting nexin 10 and sterol regulatory element-binding protein 2  | Targeting sorting nexin 10 improves mouse colitis via inhibiting PIKfyve-mediated TBK1/c-R | Sorting nexin 10 acting as a novel regulator of macrophage polarization mediates inflammat
+SNX24	8	2	15	24268062;42574983	0	0	0	1	1	0	0	0	Sorting nexin 24 genetic variation associates with coronary artery aneurysm severity in Ka | Perturbation-driven sensitive gene discovery in colorectal cancer
+SNX27	8	3	3	41260570;None;39975158	1	0	0	3	0	0	2	2	Loss of Intestinal Endosome-associated Protein Sorting Nexin 27 Disrupts Epithelial Barrie | Loss of Intestinal SNX27 Promotes Barrier Dysfunction and Inflammatory Responses | Loss of intestinal endosome associated protein sorting nexin 27 disrupts epithelial barrie
+SNX6	8	0			0	0	0	0	0	0	0	0	
+SOAT1	8	2	27	34460058;29567472	0	1	0	1	0	1	1	0	SOAT1 is a new prognostic factor of colorectal cancer | SOAT1 deficiency attenuates atherosclerosis by regulating inflammation and cholesterol tra
+SOD2	8	6	53	28052094;40079422;19715479;42231955;39510220;32410873	0	1	0	2	3	0	3	0	Association between Polymorphisms in Antioxidant Genes and Inflammatory Bowel Disease | SOD mimics delivered to the gut using lactic acid bacteria mitigate the colitis symptoms i | Involvement of NAD(P)H:quinone oxidoreductase 1 and superoxide dismutase polymorphisms in 
+SPCS3	8	0			0	0	0	0	0	0	0	0	
+SPI1	8	3	50	40979590;41493639;35212366	0	2	0	1	0	0	0	0	Integrative analysis of single-cell and microarray data reveals SPI1-centered macrophage r | Inhibition of SPI1 by ADAP Regulates S100A8/A9 Signaling in Macrophages to Control the Dev | Characterisation of the Circulating Transcriptomic Landscape in Inflammatory Bowel Disease
+SPRED1	8	1	0	37927732	0	0	0	0	0	0	0	0	Legius Syndrome and Inflammatory Bowel Disease: A Pediatric Case Report
+SQSTM1	8	5	149	37542833;35220902;33412153;33973626;33111608	1	1	0	3	2	0	2	0	SQSTM1 is a therapeutic target for infection and sterile inflammation | The Crohn Disease-associated ATG16L1T300A polymorphism regulates inflammatory responses by | Activation of autophagy and suppression of apoptosis by dapagliflozin attenuates experimen
+SRGN	8	0			0	0	0	0	0	0	0	0	
+SRSF9	8	1	39	35509101	0	0	0	0	0	0	0	0	SRSF9 promotes colorectal cancer progression via stabilizing DSN1 mRNA in an m6A-related m
+SSH2	8	0			0	0	0	0	0	0	0	0	
+ST6GALNAC3	8	0			0	0	0	0	0	0	0	0	
+STARD13	8	1	8	31807011	0	0	0	0	0	0	0	0	Long Non-Coding RNA STARD13-AS Suppresses Cell Proliferation And Metastasis In Colorectal 
+STAT1	8	7	211	12171960;34141714;None;35913585;42209766;40055493;19698701	0	2	1	6	1	0	4	3	Activation of signal transducer and activator of transcription (STAT) 1 in human chronic i | An IFN-STAT Axis Augments Tissue Damage and Inflammation in a Mouse Model of Crohn's Disea | P302 Precision medicine for a case with monogenic inflammatory bowel disease
+STAT2	8	6	74	None;35877097;34141714;42595111;41351988;20233899	0	1	1	5	0	0	5	2	STAT2 Deficiency Protects from Acute Colitis by Enhancing IL-22 Signals | Exposing the Two Contrasting Faces of STAT2 in Inflammation | An IFN-STAT Axis Augments Tissue Damage and Inflammation in a Mouse Model of Crohn's Disea
+STX11	8	0			0	0	0	0	0	0	0	0	
+STXBP5	8	0			0	0	0	0	0	0	0	0	
+SUB1	8	0			0	0	0	0	0	0	0	0	
+TALDO1	8	1	8	39009667	0	0	0	0	1	0	0	0	Integrating plasma proteomics with genome-wide association data to identify novel drug tar
+TANK	8	0			0	0	0	0	0	0	0	0	
+TAP1	8	4	278	9361175;39296237;17262812;30517639	0	0	0	0	1	0	0	1	TAP gene transporter polymorphism in inflammatory bowel diseases | Identification of endoplasmic reticulum stress-associated genes and subtypes for predictin | Genome-wide gene expression differences in Crohn's disease and ulcerative colitis from end
+TAPBP	8	0			0	0	0	0	0	0	0	0	
+TBC1D14	8	0			0	0	0	0	0	0	0	0	
+TCIM	8	0			0	0	0	0	0	0	0	0	
+TFEC	8	0			0	0	0	0	0	0	0	0	
+THEMIS2	8	1	46	20644716	0	1	0	1	0	0	0	0	Themis2/ICB1 is a signaling scaffold that selectively regulates macrophage Toll-like recep
+TIMP1	8	5	160	39233736;17075343;36742294;17206675;37550393	1	3	0	1	0	0	0	1	Identification of TIMP1-induced dysregulation of epithelial-mesenchymal transition as a ke | Enhanced expression of MMP-7 and MMP-13 in inflammatory bowel disease: a precancerous pote | Identification of gene signatures associated with ulcerative colitis and the association w
+TJP1	8	3	535	28545409;11733350;38268707	0	0	0	1	1	0	1	0	Genetic variation and expression levels of tight junction genes identifies association bet | Neutrophil transmigration in inflammatory bowel disease is associated with differential ex | ADS024, a single-strain live biotherapeutic product of Bacillus velezensis alleviates dext
+TMEM135	8	0			0	0	0	0	0	0	0	0	
+TMEM165	8	1	206	22683087	0	0	0	1	0	0	0	0	TMEM165 deficiency causes a congenital disorder of glycosylation
+TMEM176A	8	1	34	28678648	0	0	0	1	0	0	0	0	Methylation of TMEM176A is an independent prognostic marker and is involved in human color
+TMEM176B	8	2	1	None;42414303	0	0	0	0	0	0	0	0	P0161 The primary sclerosing cholangitis and ulcerative colitis colonic mucosa defined thr | Primary sclerosing cholangitis displays distinct colonic mucosa topography yet a shared ma
+TMTC1	8	1	8	29147967	0	0	0	0	0	0	0	0	Association of Inflammatory Bowel Disease with Arthritis: Evidence from In Silico Gene Exp
+TNFAIP2	8	3	137	30145807;34112215;38688431	0	0	0	1	1	0	0	0	The roles of TNFAIP2 in cancers and infectious diseases | STAT1 epigenetically regulates LCP2 and TNFAIP2 by recruiting EP300 to contribute to the p | TNFAIP2 as an emerging therapeutic target in cancer therapy and its underlying mechanisms

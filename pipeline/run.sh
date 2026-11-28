@@ -14,9 +14,10 @@ step() {
         get https://www.tau.ac.il/~elieis/HKG/HK_genes.txt raw/hk/HK_genes.txt
         $PY "$P/02_negatives.py" raw/hgnc/hgnc_complete_set.txt raw/hk/HK_genes.txt tables ;;
     03) $PY "$P/03_genetics.py" raw tables ;;
-    04) python3 "$P/04_ctgov_trials.py" literature/ctgov ;;
+    04) python3 "$P/04_ctgov_trials.py" literature/ctgov "Crohn Disease" crohn
+        python3 "$P/04_ctgov_trials.py" literature/ctgov "Colitis, Ulcerative" uc ;;
     05) python3 "$P/05_amass_trials.py" literature/amass ;;
-    06) $PY "$P/06_clinical_targets.py" . ;;
+    06) $PY "$P/06_clinical_targets.py" . crohns; $PY "$P/06_clinical_targets.py" . uc ;;
     07) $PY "$P/07_paper_evidence.py" papers tables ;;
     08) $PY "$P/08_pseudobulk.py" data/atlas.h5ad data/pseudobulk_donor_label.h5ad ;;
     09) $PY "$P/09_de_inputs.py" data/pseudobulk_donor_label.h5ad results/rigor/inputs 10 ;;
@@ -24,8 +25,8 @@ step() {
     11) "$P/11_run_de.sh" results/rigor/inputs results/rigor/runs; "$P/11_run_de.sh" results/stability/inputs results/stability/runs ;;
     12) $PY "$P/12_stability.py" results/stability/runs results/rigor/runs tables/de_stability.tsv ;;
     13) $PY "$P/13_compile.py" data/pseudobulk_donor_label.h5ad . ;;
-    14) $PY "$P/14_rank.py" tables/master_candidates.tsv results/final tables/de_stability.tsv
-        cp results/final/{top100.csv,top100_evidence.tsv,ranked_all.tsv} tables/{crohns_clinical_targets,de_stability}.tsv "$ROOT/results/"
+    14) $PY "$P/14_rank.py" tables/master_candidates.tsv results/final tables/de_stability.tsv literature/amass/gene_literature.tsv
+        cp results/final/{top100.csv,top100_evidence.tsv,ranked_all.tsv} tables/{crohns_clinical_targets,uc_clinical_targets,de_stability}.tsv literature/amass/gene_literature.tsv "$ROOT/results/"
         gzip -9 -n -c tables/master_candidates.tsv > "$ROOT/results/master_candidates.tsv.gz" ;;
     15) cut -d, -f2 results/final/top100.csv | tail -n +2 > literature/amass/verify_genes.txt
         python3 "$P/15_verify_targets.py" literature/amass literature/amass/verify_genes.txt literature/amass/ibd_trials.tsv literature/amass/verify_targets
