@@ -4,6 +4,24 @@ Rank Crohn's disease targets from the public record: clinical trials first, then
 
 Run: `pipeline/run.sh` (all steps) or `pipeline/run.sh 13 14`. Inputs and versions: `sources/sources.tsv`.
 
+## Pipeline in brief
+
+Filters, applied to every gene:
+- Start: all atlas genes (33,538).
+- Remove non-targets: pseudogenes, non-coding, antibody and T-cell receptor segments, ribosomal, histone, mitochondrial (−6,928).
+- Keep only genes expressed in fibroblasts, macrophages or monocytes.
+- Remove targets whose Crohn's disease trials failed on efficacy (−22).
+- Remove targets that failed in ulcerative colitis with no live Crohn's disease programme (−2: OSMR, DHODH).
+- Ignore trials of broad, supportive or probe drugs (833 trials → 333 counted).
+
+Sources, in rank order; a gene takes the first it qualifies for:
+1. Designed targets of drugs approved for Crohn's disease (6).
+2. Targets in Crohn's disease trials, any phase, not failed (24).
+3. Curated effector genes from the atlas paper (31).
+4. Open Targets Crohn's disease ranking, kept only if differentially expressed in the atlas in both the paper's analysis and ours (261 qualify; top 39 used).
+
+Total: 100.
+
 ## Steps
 
 | # | File | Does | Output |
