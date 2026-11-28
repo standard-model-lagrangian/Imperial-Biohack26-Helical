@@ -58,5 +58,5 @@ Implications for the work:
 
 ## Working notes
 
-- Git: work on the `harvey` branch. Large data files (`*.h5ad`) are gitignored and must not be committed. Do not push unless asked.
+- Git: work on the `fung` branch (the old `harvey` branch was merged into it and deleted). Large data files (`*.h5ad`) are gitignored and must not be committed. Do not push unless asked.
 - Donor is the unit of replication (343 donors); use donor-aware methods such as pseudobulk.
