@@ -1,0 +1,7 @@
+condition,cohort,n_cells,n_donors,median_umi,median_genes,median_pct_mt,p95_pct_mt,median_pct_ribo,median_pct_hb,median_complexity,pct_genes_lt_200,pct_counts_lt_500,pct_mt_gt_20,pct_mt_gt_50,pct_hb_gt_5,pct_predicted_doublet,pct_pass_lineage_aware,n_pass_lineage_aware,n_pass_focus_strict
+Healthy,Discovery,51969,114,6313.0,2493.0,7.83,35.75,9.54,0.0,0.8866,0.96,1.25,18.54,2.05,0.01,0.26,91.94,47779,10221
+Healthy,Replication,52725,118,6865.0,2609.0,8.46,36.23,8.84,0.0,0.883,1.29,1.2,19.58,2.2,0.008,0.29,91.52,48255,9886
+CD_uninflamed,Discovery,50866,28,7457.5,2742.0,8.44,38.07,8.41,0.0,0.8804,1.38,2.1,20.81,2.6,0.008,0.26,91.68,46634,6671
+CD_uninflamed,Replication,36597,19,6841.0,2634.0,7.16,36.28,8.67,0.0,0.8843,1.33,1.88,19.5,2.0,0.016,0.3,91.19,33372,5682
+CD_inflamed,Discovery,46843,29,5927.0,2354.0,6.01,34.23,7.83,0.0,0.8872,1.81,4.66,15.2,1.96,0.009,0.35,89.86,42093,12758
+CD_inflamed,Replication,61000,35,6098.5,2432.0,5.44,33.83,7.67,0.0,0.8877,2.0,4.48,14.51,1.9,0.003,0.38,90.34,55109,17876

@@ -1,0 +1,2 @@
+n_cells_total,n_genes_total,n_donors,median_umi,median_genes,median_pct_mt,median_pct_ribo,n_low_genes_lt_200,n_low_counts_lt_500,n_high_hb_gt_5pct,n_high_mt_gt_20,n_high_mt_lineage,n_predicted_doublets,pct_predicted_doublets,n_pass_lineage_aware,pct_pass_lineage_aware,n_focus_total,n_focus_pass_strict,pct_focus_pass_strict
+300000,33538,343,6541.0,2539.0,7.12,8.47,4438,7951,25,53644,18139,920,0.31,273242,91.08,69005,63094,91.43

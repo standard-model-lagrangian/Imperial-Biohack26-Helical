@@ -1,0 +1,12 @@
+scope,step,n_cells,pct_of_initial,n_donors
+full_300k_atlas,0_raw_input,300000,100.0,343
+full_300k_atlas,1_after_min_genes_200,295562,98.52,343
+full_300k_atlas,2_after_flag_high_mt_lineage,279185,93.06,343
+full_300k_atlas,3_after_hb_le_5pct,279170,93.06,343
+full_300k_atlas,4_after_per_donor_scrublet,278354,92.78,343
+full_300k_atlas,5_after_min_counts_500,273242,91.08,343
+focus_69k_subset,0_raw_input,69005,100.0,343
+focus_69k_subset,1_after_min_genes_200,67219,97.41,343
+focus_69k_subset,2_after_flag_high_mt_20,63262,91.68,343
+focus_69k_subset,3_after_hb_le_5pct,63259,91.67,343
+focus_69k_subset,4_after_per_donor_scrublet,63094,91.43,343

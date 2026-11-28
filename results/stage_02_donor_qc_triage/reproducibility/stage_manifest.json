@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0.0",
+  "stage_id": "stage_02_donor_qc_triage",
+  "stage_run_id": "dd4889c34fe25f6b6b1882d54fbbcbed8db4c4333fa7aa871e4c8e3ec8f04ad9",
+  "stage_run_id_short": "dd4889c34fe25f6b",
+  "parent_stage_ids": [
+    "stage_01_cell_qc_doublets"
+  ],
+  "parent_stage_hashes": {
+    "stage_01_cell_qc_doublets": "70a47512649b2059e525c2215b4e9bbe433705c3b3f2e80c1a2c6f0912f3ad58"
+  },
+  "started_at_utc": "2026-11-28T15:13:05.482340+00:00",
+  "completed_at_utc": "2026-11-28T15:13:17.536819+00:00",
+  "duration_seconds": 12.054,
+  "inputs": [
+    {
+      "name": "qc_summary_by_donor",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_01_cell_qc_doublets/tables/qc_summary_by_donor.csv",
+      "basename": "qc_summary_by_donor.csv",
+      "sha256": "5b3d735e27c083b682685ee8c018841987a23ee2da19a01a816114a119eb3808",
+      "bytes": 112926,
+      "verified_against_expected": true
+    },
+    {
+      "name": "clawbio_sample_qc_triage_script",
+      "path": "/rds/general/user/fas324/home/helical-hack-26/third_party/ClawBio/skills/sample-qc-triage/sample_qc_triage.py",
+      "basename": "sample_qc_triage.py",
+      "sha256": "176b72e456801974b7af9dce793ddf20739d861b1acbc7c4a4843061a8d7a194",
+      "bytes": 9621,
+      "verified_against_expected": false
+    }
+  ],
+  "code": {
+    "script_path": "stage_02_donor_qc_triage.py",
+    "script_sha256": "a12a864d12a3025d3795ec1aada6f17fe36c61930cfc62ba29b17a0359f89da1",
+    "workspace_git": {
+      "commit": "",
+      "branch": "",
+      "dirty": ""
+    },
+    "clawbio_git": {
+      "commit": "45498629f6ca93ef21785c22f875b734382ce0f3",
+      "branch": "main",
+      "dirty": "false"
+    }
+  },
+  "parameters": {
+    "sex_cpm_threshold": 10.0,
+    "chry_panel": [
+      "RPS4Y1",
+      "DDX3Y",
+      "UTY",
+      "EIF1AY",
+      "KDM5D"
+    ],
+    "clawbio_skill": "sample-qc-triage",
+    "mapped_pct_note": "100.0 placeholder (count matrix input; BAMs controlled on EGA EGAD00001015692)",
+    "duplicate_pct_note": "0.0 placeholder (UMI-deduplicated count matrix input)"
+  },
+  "environment": {
+    "hostname": "cx3-6-28",
+    "pbs_jobid": "50313.pbs-8",
+    "python_version": "3.12.3",
+    "platform": "Linux-4.18.0-553.76.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "packages": {
+      "anndata": "0.13.4",
+      "scanpy": "1.12.6",
+      "scipy": "1.18.1",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2",
+      "leidenalg": "0.12.0",
+      "igraph": "1.0.0",
+      "scikit-image": "0.26.0",
+      "h5py": "3.16.0",
+      "statsmodels": "0.15.0",
+      "pyyaml": "6.0.4"
+    }
+  },
+  "outputs": [
+    {
+      "name": "donor_sex_concordance",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_02_donor_qc_triage/tables/donor_sex_concordance.csv",
+      "relpath": "tables/donor_sex_concordance.csv",
+      "sha256": "d290c43b6247d93003cbd8dec6f5b1071552613b10f8ba52f8ffcf9aa2541e58",
+      "bytes": 42269,
+      "tracked_in_git": true
+    },
+    {
+      "name": "batch_confounding_audit",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_02_donor_qc_triage/tables/batch_confounding_audit.csv",
+      "relpath": "tables/batch_confounding_audit.csv",
+      "sha256": "e96615438d95bc078b67bec88ae5908658feef12fe714ad1557054f90d591e86",
+      "bytes": 948,
+      "tracked_in_git": true
+    },
+    {
+      "name": "donor_sex_check_fig",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_02_donor_qc_triage/figures/donor_sex_check.png",
+      "relpath": "figures/donor_sex_check.png",
+      "sha256": "88fd1cc076c305ba086fde7d7a4c89ebf8a2a185ff0f801e9580bc3f36612239",
+      "bytes": 88798,
+      "tracked_in_git": true
+    },
+    {
+      "name": "sample_qc_triage_input",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_02_donor_qc_triage/tables/sample_qc_triage_input.csv",
+      "relpath": "tables/sample_qc_triage_input.csv",
+      "sha256": "1c8e82c4ba1d59d390426264dd8a115cee2893eee855da162b8ec75ab6256c5b",
+      "bytes": 29549,
+      "tracked_in_git": true
+    },
+    {
+      "name": "clawbio_triage_report",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_02_donor_qc_triage/clawbio_sample_qc_triage/report.md",
+      "relpath": "clawbio_sample_qc_triage/report.md",
+      "sha256": "f88ab4e93bbba155ae22a1b56979606f120cc50038ab9b566216622919474a44",
+      "bytes": 34135,
+      "tracked_in_git": true
+    },
+    {
+      "name": "clawbio_triage_result_json",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_02_donor_qc_triage/clawbio_sample_qc_triage/result.json",
+      "relpath": "clawbio_sample_qc_triage/result.json",
+      "sha256": "a3c8b6c6bcf1f6b6340068485a91fe332117bf9f754f048552a9e61c06f703a9",
+      "bytes": 156234,
+      "tracked_in_git": true
+    },
+    {
+      "name": "clawbio_triage_sample_flags",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_02_donor_qc_triage/clawbio_sample_qc_triage/tables/sample_flags.csv",
+      "relpath": "clawbio_sample_qc_triage/tables/sample_flags.csv",
+      "sha256": "992d8c35aba888f5105d33fbe5bf83610325c7cd6ac51a7d1f6337cb74c95313",
+      "bytes": 36744,
+      "tracked_in_git": true
+    },
+    {
+      "name": "clawbio_triage_commands",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_02_donor_qc_triage/clawbio_sample_qc_triage/reproducibility/commands.sh",
+      "relpath": "clawbio_sample_qc_triage/reproducibility/commands.sh",
+      "sha256": "be4bc4c990aeeeb2c1dbe58fcbfbf766e653ab7755590fa335b05b6a865f5a12",
+      "bytes": 935,
+      "tracked_in_git": true
+    },
+    {
+      "name": "clawbio_triage_env",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_02_donor_qc_triage/clawbio_sample_qc_triage/reproducibility/environment.yml",
+      "relpath": "clawbio_sample_qc_triage/reproducibility/environment.yml",
+      "sha256": "1367bc217eed46f1278dba205b5b12a2506cb85b6b62348176c1a67c8c164e16",
+      "bytes": 95,
+      "tracked_in_git": true
+    },
+    {
+      "name": "clawbio_triage_checksums",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_02_donor_qc_triage/clawbio_sample_qc_triage/reproducibility/checksums.sha256",
+      "relpath": "clawbio_sample_qc_triage/reproducibility/checksums.sha256",
+      "sha256": "553490a888d99c515500903a0375d23f345ca6b3adb70371abd0aeeeeba15713",
+      "bytes": 244,
+      "tracked_in_git": true
+    }
+  ],
+  "metrics_summary": {
+    "n_donors": 343,
+    "sex_concordant": 343,
+    "sex_non_concordant": 0,
+    "sex_ambiguous": 0,
+    "significant_confounders_p05": 11
+  }
+}

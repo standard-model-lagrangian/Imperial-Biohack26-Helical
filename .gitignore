@@ -1,0 +1,33 @@
+# Large binary datasets and derived AnnData artifacts (stored on CX3 / local data/, tracked by SHA-256 manifests)
+*.h5ad
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.loom
+
+# Large full-gene contrast CSVs (>50 MB; checksummed in results/cx3_large_artifacts.sha256)
+results/**/tables/*_full.csv
+
+# Python / virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Cloned third-party repos & local scratch
+third_party/
+artifacts/
+
+# PBS job logs (summary captured in results/)
+pbs/*.o*
+pbs/*.e*
+
+# OS / editor noise
+.DS_Store
+.vscode/
+.idea/
+*.swp

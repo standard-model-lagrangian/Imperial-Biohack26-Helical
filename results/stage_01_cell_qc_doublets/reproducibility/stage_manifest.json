@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0.0",
+  "stage_id": "stage_01_cell_qc_doublets",
+  "stage_run_id": "70a47512649b2059e525c2215b4e9bbe433705c3b3f2e80c1a2c6f0912f3ad58",
+  "stage_run_id_short": "70a47512649b2059",
+  "parent_stage_ids": [
+    "stage_00_input_verify"
+  ],
+  "parent_stage_hashes": {
+    "stage_00_input_verify": "994162a1c7d90b6f2285f629390c4bdf409c7cfcb91df489f20ebdded3568697"
+  },
+  "started_at_utc": "2026-11-28T14:35:17.077356+00:00",
+  "completed_at_utc": "2026-11-28T15:11:03.373596+00:00",
+  "duration_seconds": 2146.296,
+  "inputs": [
+    {
+      "name": "raw_atlas_h5ad",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/data/IBDverse_TI_atlas_300k_cells.h5ad",
+      "basename": "IBDverse_TI_atlas_300k_cells.h5ad",
+      "sha256": "cf1fbbb1115745fc4e7515f873e0c7a93c0cd9fde1c2c52379ff5f265dba979a",
+      "bytes": 2159736193,
+      "verified_against_expected": true
+    }
+  ],
+  "code": {
+    "script_path": "stage_01_cell_qc_doublets.py",
+    "script_sha256": "9c31a3c8ff921c5e5a4f445795a3b54332e57a0b6cec63c0e67c5488d97e3754",
+    "workspace_git": {
+      "commit": "",
+      "branch": "",
+      "dirty": ""
+    },
+    "clawbio_git": {
+      "commit": "45498629f6ca93ef21785c22f875b734382ce0f3",
+      "branch": "main",
+      "dirty": "false"
+    }
+  },
+  "parameters": {
+    "random_state": 42,
+    "min_genes": 200,
+    "min_counts_full_atlas": 500,
+    "max_hb_pct": 5.0,
+    "max_mt_pct_focus": 20.0,
+    "max_mt_pct_epithelial": 50.0,
+    "scrublet_expected_doublet_rate": 0.06,
+    "scrublet_fallback_threshold": 0.25,
+    "hb_regex": "^HB[ABDEGMQZ][0-9]*$"
+  },
+  "environment": {
+    "hostname": "cx3-6-28",
+    "pbs_jobid": "50313.pbs-8",
+    "python_version": "3.12.3",
+    "platform": "Linux-4.18.0-553.76.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "packages": {
+      "anndata": "0.13.4",
+      "scanpy": "1.12.6",
+      "scipy": "1.18.1",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2",
+      "leidenalg": "0.12.0",
+      "igraph": "1.0.0",
+      "scikit-image": "0.26.0",
+      "h5py": "3.16.0",
+      "statsmodels": "0.15.0",
+      "pyyaml": "6.0.4"
+    }
+  },
+  "outputs": [
+    {
+      "name": "qc_summary_overall",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_01_cell_qc_doublets/tables/qc_summary_overall.csv",
+      "relpath": "tables/qc_summary_overall.csv",
+      "sha256": "811e64d79288afaf56b7b1d205e23822bf1a2cb110c550e6d508025e36ef5230",
+      "bytes": 432,
+      "tracked_in_git": true
+    },
+    {
+      "name": "qc_summary_by_category",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_01_cell_qc_doublets/tables/qc_summary_by_category.csv",
+      "relpath": "tables/qc_summary_by_category.csv",
+      "sha256": "585d98278c44c64c271eb5773ff2d550b6a1a68bcc7d403c8735fe369b72e574",
+      "bytes": 1136,
+      "tracked_in_git": true
+    },
+    {
+      "name": "qc_summary_by_label",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_01_cell_qc_doublets/tables/qc_summary_by_label.csv",
+      "relpath": "tables/qc_summary_by_label.csv",
+      "sha256": "8189ca58fb97ea3047bd2b148785a20a4304b042158853ee2a35226da49217be",
+      "bytes": 7414,
+      "tracked_in_git": true
+    },
+    {
+      "name": "qc_summary_by_condition_cohort",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_01_cell_qc_doublets/tables/qc_summary_by_condition_cohort.csv",
+      "relpath": "tables/qc_summary_by_condition_cohort.csv",
+      "sha256": "02a9695b454890036bf0b38380a8fa2ede129e6fe306983dd015aeea6a384115",
+      "bytes": 1011,
+      "tracked_in_git": true
+    },
+    {
+      "name": "qc_summary_by_donor",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_01_cell_qc_doublets/tables/qc_summary_by_donor.csv",
+      "relpath": "tables/qc_summary_by_donor.csv",
+      "sha256": "5b3d735e27c083b682685ee8c018841987a23ee2da19a01a816114a119eb3808",
+      "bytes": 112926,
+      "tracked_in_git": true
+    },
+    {
+      "name": "qc_attrition_table",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_01_cell_qc_doublets/tables/qc_attrition_table.csv",
+      "relpath": "tables/qc_attrition_table.csv",
+      "sha256": "dc337e4b3392adf21734ca2f7dbb54888a030e3bbd68bdb45f5819620416cbbe",
+      "bytes": 642,
+      "tracked_in_git": true
+    },
+    {
+      "name": "gene_qc_summary",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_01_cell_qc_doublets/tables/gene_qc_summary.csv",
+      "relpath": "tables/gene_qc_summary.csv",
+      "sha256": "8c913891770e8e9d8bdf72d401900b8467ed7b5e33560240cdee551bc0279a90",
+      "bytes": 2088862,
+      "tracked_in_git": true
+    },
+    {
+      "name": "qc_distributions_by_category",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_01_cell_qc_doublets/figures/qc_distributions_by_category.png",
+      "relpath": "figures/qc_distributions_by_category.png",
+      "sha256": "513c5abb1bbd2cb6b0ba2152f9269e9c5d1003c82dcdf841b347972887b71efd",
+      "bytes": 147386,
+      "tracked_in_git": true
+    },
+    {
+      "name": "qc_distributions_focus_celltypes",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_01_cell_qc_doublets/figures/qc_distributions_focus_celltypes.png",
+      "relpath": "figures/qc_distributions_focus_celltypes.png",
+      "sha256": "3995e8b4c735093ba159f51267328133451ae3cf358b9cec4ff0f00749bd58c9",
+      "bytes": 247208,
+      "tracked_in_git": true
+    },
+    {
+      "name": "qc_donor_metrics_and_batch",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_01_cell_qc_doublets/figures/qc_donor_metrics_and_batch.png",
+      "relpath": "figures/qc_donor_metrics_and_batch.png",
+      "sha256": "dde51741074a2f9ade3dba208ce1f8448fc8ccad4edec543d32fbf5e3c7a3f00",
+      "bytes": 137211,
+      "tracked_in_git": true
+    },
+    {
+      "name": "qc_counts_vs_genes_mt_scatter",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_01_cell_qc_doublets/figures/qc_counts_vs_genes_mt_scatter.png",
+      "relpath": "figures/qc_counts_vs_genes_mt_scatter.png",
+      "sha256": "dea3d2853487dc0b1953b8229023fd5511b04936cc8566b9317564ff0b53ea2b",
+      "bytes": 373473,
+      "tracked_in_git": true
+    },
+    {
+      "name": "h5ad_300k_qc_annotated",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/artifacts/IBDverse_TI_atlas_300k_qc_annotated.h5ad",
+      "relpath": "IBDverse_TI_atlas_300k_qc_annotated.h5ad",
+      "sha256": "cbcdd49e1c7c25feddc0e6d60f6a8dd7f9d52eebef849bfaea43c295a5bc22bf",
+      "bytes": 2127692318,
+      "tracked_in_git": false
+    },
+    {
+      "name": "h5ad_focus_doublet_filtered_raw",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/artifacts/IBDverse_focus_69k_doublet_filtered_raw.h5ad",
+      "relpath": "IBDverse_focus_69k_doublet_filtered_raw.h5ad",
+      "sha256": "37147767cb1ae1d7b8159ebb442ddbd5682a857d1017a2fdd2a77b1655991827",
+      "bytes": 342408656,
+      "tracked_in_git": false
+    },
+    {
+      "name": "h5ad_focus_qc_clean",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/artifacts/IBDverse_focus_69k_qc_clean.h5ad",
+      "relpath": "IBDverse_focus_69k_qc_clean.h5ad",
+      "sha256": "7a257745da6812e10426624cfea58e9542ab0e52e06e1792195aaf27e1c46370",
+      "bytes": 328059349,
+      "tracked_in_git": false
+    }
+  ],
+  "metrics_summary": {
+    "n_cells_total": 300000,
+    "n_pass_lineage_aware": 273242,
+    "n_focus_total": 69005,
+    "n_focus_doublet_filtered_raw": 68796,
+    "n_focus_pass_strict": 63094,
+    "n_focus_genes_clean": 28868,
+    "n_predicted_doublets": 920
+  }
+}

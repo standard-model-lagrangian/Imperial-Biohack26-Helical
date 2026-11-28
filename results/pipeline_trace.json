@@ -1,0 +1,108 @@
+{
+  "generated_at_utc": "2026-11-28T15:40:01.396077+00:00",
+  "verification_status": "PASS",
+  "dag_edges": [
+    {
+      "from": "stage_00_input_verify",
+      "to": "stage_01_cell_qc_doublets"
+    },
+    {
+      "from": "stage_01_cell_qc_doublets",
+      "to": "stage_02_donor_qc_triage"
+    },
+    {
+      "from": "stage_01_cell_qc_doublets",
+      "to": "stage_03_clawbio_scrna_focus"
+    }
+  ],
+  "stages": [
+    {
+      "stage_id": "stage_00_input_verify",
+      "stage_run_id": "994162a1c7d90b6f2285f629390c4bdf409c7cfcb91df489f20ebdded3568697",
+      "stage_run_id_short": "994162a1c7d90b6f",
+      "parent_stage_ids": [],
+      "parent_stage_hashes": {},
+      "script_sha256": "5dfe5f8448dbfc9b3fffdd91a6494d659a662c9438098fbbcfd0b8109b28e4bf",
+      "duration_seconds": 36.788,
+      "n_inputs": 2,
+      "n_outputs": 2,
+      "metrics_summary": {
+        "n_obs": 300000,
+        "n_vars": 33538,
+        "n_donors": 343,
+        "focus_total_cells": 69005
+      }
+    },
+    {
+      "stage_id": "stage_01_cell_qc_doublets",
+      "stage_run_id": "70a47512649b2059e525c2215b4e9bbe433705c3b3f2e80c1a2c6f0912f3ad58",
+      "stage_run_id_short": "70a47512649b2059",
+      "parent_stage_ids": [
+        "stage_00_input_verify"
+      ],
+      "parent_stage_hashes": {
+        "stage_00_input_verify": "994162a1c7d90b6f2285f629390c4bdf409c7cfcb91df489f20ebdded3568697"
+      },
+      "script_sha256": "9c31a3c8ff921c5e5a4f445795a3b54332e57a0b6cec63c0e67c5488d97e3754",
+      "duration_seconds": 2146.296,
+      "n_inputs": 1,
+      "n_outputs": 14,
+      "metrics_summary": {
+        "n_cells_total": 300000,
+        "n_pass_lineage_aware": 273242,
+        "n_focus_total": 69005,
+        "n_focus_doublet_filtered_raw": 68796,
+        "n_focus_pass_strict": 63094,
+        "n_focus_genes_clean": 28868,
+        "n_predicted_doublets": 920
+      }
+    },
+    {
+      "stage_id": "stage_02_donor_qc_triage",
+      "stage_run_id": "dd4889c34fe25f6b6b1882d54fbbcbed8db4c4333fa7aa871e4c8e3ec8f04ad9",
+      "stage_run_id_short": "dd4889c34fe25f6b",
+      "parent_stage_ids": [
+        "stage_01_cell_qc_doublets"
+      ],
+      "parent_stage_hashes": {
+        "stage_01_cell_qc_doublets": "70a47512649b2059e525c2215b4e9bbe433705c3b3f2e80c1a2c6f0912f3ad58"
+      },
+      "script_sha256": "a12a864d12a3025d3795ec1aada6f17fe36c61930cfc62ba29b17a0359f89da1",
+      "duration_seconds": 12.054,
+      "n_inputs": 2,
+      "n_outputs": 10,
+      "metrics_summary": {
+        "n_donors": 343,
+        "sex_concordant": 343,
+        "sex_non_concordant": 0,
+        "sex_ambiguous": 0,
+        "significant_confounders_p05": 11
+      }
+    },
+    {
+      "stage_id": "stage_03_clawbio_scrna_focus",
+      "stage_run_id": "1c8d25263383a00646a97a6b132d1917164550877cc93dd02ccdd4e19007cee1",
+      "stage_run_id_short": "1c8d25263383a006",
+      "parent_stage_ids": [
+        "stage_01_cell_qc_doublets"
+      ],
+      "parent_stage_hashes": {
+        "stage_01_cell_qc_doublets": "70a47512649b2059e525c2215b4e9bbe433705c3b3f2e80c1a2c6f0912f3ad58"
+      },
+      "script_sha256": "dfd7f2ede7f97b4e1022b2bee714545e5a74812372f0a325026419b98482a986",
+      "duration_seconds": 1571.52,
+      "n_inputs": 2,
+      "n_outputs": 15,
+      "metrics_summary": {
+        "n_cells_before": 68796,
+        "n_cells_after": 63094,
+        "n_genes_before": 33538,
+        "n_genes_after": 28868,
+        "n_hvg": 3000,
+        "n_clusters": 22,
+        "graph_basis": "pca",
+        "use_rep_resolved": ""
+      }
+    }
+  ]
+}

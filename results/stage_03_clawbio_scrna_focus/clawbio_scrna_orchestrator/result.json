@@ -1,0 +1,118 @@
+{
+  "skill": "scrna",
+  "version": "0.1.0",
+  "completed_at": "2026-11-28T15:39:37.710187+00:00",
+  "input_checksum": "sha256:d81c6da2af5bc177dedb08afbaed61e5bf3419c65c578d63aad725fc3a02bd05",
+  "datasets": {},
+  "summary": {
+    "n_cells_before": 68796,
+    "n_cells_after": 63094,
+    "n_genes_before": 33538,
+    "n_genes_after": 28868,
+    "n_hvg": 3000,
+    "n_clusters": 22,
+    "graph_basis": "pca",
+    "use_rep_resolved": ""
+  },
+  "data": {
+    "cluster_labels": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "input": {
+      "format": "h5ad",
+      "files": [
+        "IBDverse_focus_69k_doublet_filtered_raw.h5ad"
+      ]
+    },
+    "tables": [
+      "cluster_summary.csv",
+      "markers_top.csv",
+      "markers_top.tsv",
+      "contrastive_markers_full.csv",
+      "contrastive_markers_top.csv",
+      "within_cluster_contrastive_markers_full.csv",
+      "within_cluster_contrastive_markers_top.csv"
+    ],
+    "figures": [
+      "qc_violin.png",
+      "umap_leiden.png",
+      "marker_dotplot.png"
+    ],
+    "demo_source": "not_demo",
+    "graph_basis": "pca",
+    "use_rep_resolved": "",
+    "counts_layer": "",
+    "disclaimer": "ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.",
+    "contrasts": {
+      "dataset": {
+        "requested": true,
+        "enabled": true,
+        "groupby": "condition",
+        "clusterby": "",
+        "n_contrasts": 3,
+        "n_rows_full": 86604,
+        "full_table": "contrastive_markers_full.csv",
+        "top_table": "contrastive_markers_top.csv",
+        "top_gene_names": [
+          "NAMPT",
+          "SRGN",
+          "SOD2",
+          "PTPRC",
+          "GK",
+          "S100A9",
+          "LYN",
+          "LITAF",
+          "NEAT1",
+          "S100A8"
+        ],
+        "skipped_contrasts": 0,
+        "n_clusters_with_results": 0
+      },
+      "within_cluster": {
+        "requested": true,
+        "enabled": true,
+        "groupby": "condition",
+        "clusterby": "label",
+        "n_contrasts": 21,
+        "n_rows_full": 606228,
+        "full_table": "within_cluster_contrastive_markers_full.csv",
+        "top_table": "within_cluster_contrastive_markers_top.csv",
+        "top_gene_names": [
+          "MT-ND3",
+          "NNMT",
+          "SOD2",
+          "HLA-A",
+          "MT-CO2",
+          "HLA-B",
+          "SOCS3",
+          "STAT1",
+          "LSAMP",
+          "GBP1"
+        ],
+        "skipped_contrasts": 0,
+        "n_clusters_with_results": 7
+      }
+    }
+  }
+}

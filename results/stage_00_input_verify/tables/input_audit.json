@@ -1,0 +1,99 @@
+{
+  "input_file": "IBDverse_TI_atlas_300k_cells.h5ad",
+  "input_sha256": "cf1fbbb1115745fc4e7515f873e0c7a93c0cd9fde1c2c52379ff5f265dba979a",
+  "input_bytes": 2159736193,
+  "clawbio_raw_count_guardrail": "PASS (raw integer UMI counts verified)",
+  "shape": {
+    "n_obs": 300000,
+    "n_vars": 33538
+  },
+  "x_stats": {
+    "format": "csr_matrix",
+    "dtype": "float32",
+    "nnz": 908402738,
+    "nonzero_min": 1.0,
+    "nonzero_max": 236074.0,
+    "max_fractional_diff": 0.0
+  },
+  "slots": {
+    "layers": [
+      null
+    ],
+    "obsm": [],
+    "obsp": [],
+    "varm": [],
+    "varp": [],
+    "uns_keys": [
+      "source"
+    ]
+  },
+  "cohort_summary": {
+    "n_donors": 343,
+    "n_samples": 343,
+    "n_categories": 8,
+    "n_labels": 57,
+    "conditions": {
+      "CD_inflamed": 107843,
+      "Healthy": 104694,
+      "CD_uninflamed": 87463
+    },
+    "cohorts": {
+      "Replication": 150322,
+      "Discovery": 149678
+    },
+    "focus_cell_counts": {
+      "Fibroblasts": 7738,
+      "Macrophages CD163-lo": 20343,
+      "Macrophages CD163-hi": 11336,
+      "Macrophages ITGA4+": 12298,
+      "Macrophages CCL3/4+ CXCL9/10+": 2373,
+      "Monocytes S100A8/9+": 12496,
+      "Monocytes SOD2+": 2421
+    },
+    "focus_total_cells": 69005
+  },
+  "var_audit": {
+    "var_columns": [
+      "gene_ids",
+      "feature_types"
+    ],
+    "gene_ids_non_null": 33538,
+    "duplicate_suffix_1_genes": 143,
+    "n_mt_genes": 13,
+    "mt_genes": [
+      "MT-ND1",
+      "MT-ND2",
+      "MT-CO1",
+      "MT-CO2",
+      "MT-ATP8",
+      "MT-ATP6",
+      "MT-CO3",
+      "MT-ND3",
+      "MT-ND4L",
+      "MT-ND4",
+      "MT-ND5",
+      "MT-ND6",
+      "MT-CYB"
+    ],
+    "n_ribo_genes": 104,
+    "n_hb_genes": 10,
+    "hb_genes": [
+      "HBB",
+      "HBD",
+      "HBG1",
+      "HBG2",
+      "HBE1",
+      "HBZ",
+      "HBM",
+      "HBA2",
+      "HBA1",
+      "HBQ1"
+    ],
+    "hb_false_positives_avoided": [
+      "HBEGF",
+      "HBS1L",
+      "HBP1"
+    ]
+  },
+  "raw_reads_status": "Raw FASTQ/BAM reads are controlled-access (EGA EGAD00001015692) and not included in the pack; this file contains CellRanger 7.2.0 (GRCh38 / Ensembl 93) raw integer UMI counts with no prior filtering or QC columns."
+}

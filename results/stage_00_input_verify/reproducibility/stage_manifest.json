@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "stage_id": "stage_00_input_verify",
+  "stage_run_id": "994162a1c7d90b6f2285f629390c4bdf409c7cfcb91df489f20ebdded3568697",
+  "stage_run_id_short": "994162a1c7d90b6f",
+  "parent_stage_ids": [],
+  "parent_stage_hashes": {},
+  "started_at_utc": "2026-11-28T14:32:01.414366+00:00",
+  "completed_at_utc": "2026-11-28T14:32:38.202093+00:00",
+  "duration_seconds": 36.788,
+  "inputs": [
+    {
+      "name": "raw_atlas_h5ad",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/data/IBDverse_TI_atlas_300k_cells.h5ad",
+      "basename": "IBDverse_TI_atlas_300k_cells.h5ad",
+      "sha256": "cf1fbbb1115745fc4e7515f873e0c7a93c0cd9fde1c2c52379ff5f265dba979a",
+      "bytes": 2159736193,
+      "verified_against_expected": true
+    },
+    {
+      "name": "data_readme",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/data/README.md",
+      "basename": "README.md",
+      "sha256": "5d40dd73156ebd13defdab11d5120747aa780a6e2c2d6417ba6da3f4779a1c93",
+      "bytes": 5993,
+      "verified_against_expected": false
+    }
+  ],
+  "code": {
+    "script_path": "stage_00_input_verify.py",
+    "script_sha256": "5dfe5f8448dbfc9b3fffdd91a6494d659a662c9438098fbbcfd0b8109b28e4bf",
+    "workspace_git": {
+      "commit": "",
+      "branch": "",
+      "dirty": ""
+    },
+    "clawbio_git": {
+      "commit": "45498629f6ca93ef21785c22f875b734382ce0f3",
+      "branch": "main",
+      "dirty": "false"
+    }
+  },
+  "parameters": {
+    "expected_sha256": "cf1fbbb1115745fc4e7515f873e0c7a93c0cd9fde1c2c52379ff5f265dba979a"
+  },
+  "environment": {
+    "hostname": "cx3-6-28",
+    "pbs_jobid": "50313.pbs-8",
+    "python_version": "3.12.3",
+    "platform": "Linux-4.18.0-553.76.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "packages": {
+      "anndata": "0.13.4",
+      "scanpy": "1.12.6",
+      "scipy": "1.18.1",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2",
+      "leidenalg": "0.12.0",
+      "igraph": "1.0.0",
+      "scikit-image": "0.26.0",
+      "h5py": "3.16.0",
+      "statsmodels": "0.15.0",
+      "pyyaml": "6.0.4"
+    }
+  },
+  "outputs": [
+    {
+      "name": "input_audit",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_00_input_verify/tables/input_audit.json",
+      "relpath": "tables/input_audit.json",
+      "sha256": "ce1c5a91f1161b38a379679ea0978ad9517950251932e6b5b3cefc03cb8be393",
+      "bytes": 2199,
+      "tracked_in_git": true
+    },
+    {
+      "name": "obs_schema",
+      "path": "/var/tmp/pbs.50313.pbs-8/ibdverse_work/results/stage_00_input_verify/tables/obs_schema.csv",
+      "relpath": "tables/obs_schema.csv",
+      "sha256": "2524e9836664fd6f06d69e6721ecd40d860b884e061d03b0ac541c2b8e2bcd8e",
+      "bytes": 1445,
+      "tracked_in_git": true
+    }
+  ],
+  "metrics_summary": {
+    "n_obs": 300000,
+    "n_vars": 33538,
+    "n_donors": 343,
+    "focus_total_cells": 69005
+  }
+}

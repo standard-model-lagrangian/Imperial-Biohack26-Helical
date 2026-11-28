@@ -1,0 +1,94 @@
+#!/bin/bash
+#PBS -N ibdverse_qc_clawbio
+#PBS -l select=1:ncpus=8:mem=96gb
+#PBS -l walltime=03:00:00
+#PBS -j oe
+#PBS -koed
+#PBS -o pbs/ibdverse_qc_clawbio.out
+
+set -euo pipefail
+
+PROJECT_DIR="/rds/general/user/fas324/home/helical-hack-26"
+VENV_ACTIVATE="/rds/general/user/fas324/home/venvs/helical-qc/bin/activate"
+CLAWBIO_DIR="${PROJECT_DIR}/third_party/ClawBio"
+EXPECTED_SHA256="cf1fbbb1115745fc4e7515f873e0c7a93c0cd9fde1c2c52379ff5f265dba979a"
+
+module purge
+module load tools/prod
+module load Python/3.12.3-GCCcore-13.3.0
+source "${VENV_ACTIVATE}"
+
+export OMP_NUM_THREADS=8
+export OPENBLAS_NUM_THREADS=8
+export MKL_NUM_THREADS=8
+export NUMBA_NUM_THREADS=8
+export MPLBACKEND=Agg
+export PYTHONHASHSEED=42
+
+cd "${PROJECT_DIR}"
+mkdir -p "${PROJECT_DIR}/results" "${PROJECT_DIR}/artifacts"
+
+WORK_DIR="${TMPDIR}/ibdverse_work"
+mkdir -p "${WORK_DIR}/data" "${WORK_DIR}/results" "${WORK_DIR}/artifacts"
+
+sync_back() {
+  echo "[PBS] Syncing outputs back to RDS..."
+  rsync -rltoD "${WORK_DIR}/results/" "${PROJECT_DIR}/results/" || true
+  rsync -rltoD "${WORK_DIR}/artifacts/" "${PROJECT_DIR}/artifacts/" || true
+}
+trap sync_back EXIT
+
+echo "[PBS] Host=$(hostname) PBS_JOBID=${PBS_JOBID:-none} TMPDIR=${TMPDIR}"
+echo "[PBS] Staging raw H5AD to local NVMe ${WORK_DIR}/data/..."
+cp "${PROJECT_DIR}/data/IBDverse_TI_atlas_300k_cells.h5ad" "${WORK_DIR}/data/"
+cp "${PROJECT_DIR}/data/README.md" "${WORK_DIR}/data/"
+
+echo "=== STAGE 00: INPUT VERIFICATION ==="
+python3 "${PROJECT_DIR}/pipeline/stage_00_input_verify.py" \
+  --input "${WORK_DIR}/data/IBDverse_TI_atlas_300k_cells.h5ad" \
+  --expected-sha256 "${EXPECTED_SHA256}" \
+  --readme "${WORK_DIR}/data/README.md" \
+  --clawbio-dir "${CLAWBIO_DIR}" \
+  --output-dir "${WORK_DIR}/results/stage_00_input_verify" \
+  --repo-root "${PROJECT_DIR}"
+
+echo "=== STAGE 01: 300K QC + PER-DONOR SCRUBLET ==="
+python3 "${PROJECT_DIR}/pipeline/stage_01_cell_qc_doublets.py" \
+  --input "${WORK_DIR}/data/IBDverse_TI_atlas_300k_cells.h5ad" \
+  --parent-manifest "${WORK_DIR}/results/stage_00_input_verify/reproducibility/stage_manifest.json" \
+  --output-dir "${WORK_DIR}/results/stage_01_cell_qc_doublets" \
+  --artifacts-dir "${WORK_DIR}/artifacts" \
+  --clawbio-dir "${CLAWBIO_DIR}" \
+  --random-state 42 \
+  --repo-root "${PROJECT_DIR}"
+
+echo "=== STAGE 02: DONOR SEX CONCORDANCE, BATCH AUDIT & CLAWBIO SAMPLE-QC-TRIAGE ==="
+python3 "${PROJECT_DIR}/pipeline/stage_02_donor_qc_triage.py" \
+  --donor-table "${WORK_DIR}/results/stage_01_cell_qc_doublets/tables/qc_summary_by_donor.csv" \
+  --parent-manifest "${WORK_DIR}/results/stage_01_cell_qc_doublets/reproducibility/stage_manifest.json" \
+  --clawbio-dir "${CLAWBIO_DIR}" \
+  --output-dir "${WORK_DIR}/results/stage_02_donor_qc_triage" \
+  --repo-root "${PROJECT_DIR}"
+
+echo "=== STAGE 03: CLAWBIO SCRNA-ORCHESTRATOR ON FOCUS CELL TYPES ==="
+python3 "${PROJECT_DIR}/pipeline/stage_03_clawbio_scrna_focus.py" \
+  --input "${WORK_DIR}/artifacts/IBDverse_focus_69k_doublet_filtered_raw.h5ad" \
+  --parent-manifest "${WORK_DIR}/results/stage_01_cell_qc_doublets/reproducibility/stage_manifest.json" \
+  --clawbio-dir "${CLAWBIO_DIR}" \
+  --output-dir "${WORK_DIR}/results/stage_03_clawbio_scrna_focus" \
+  --random-state 42 \
+  --repo-root "${PROJECT_DIR}"
+
+echo "=== STAGE 04: MASTER TRACE & CHECKSUM LEDGER ==="
+python3 "${PROJECT_DIR}/pipeline/stage_04_trace_verify.py" \
+  --results-dir "${WORK_DIR}/results" \
+  --artifacts-dir "${WORK_DIR}/artifacts" \
+  --repo-root "${WORK_DIR}"
+
+echo "=== FINAL END-TO-END VERIFICATION ==="
+python3 "${PROJECT_DIR}/pipeline/verify_trace.py" \
+  --results-dir "${WORK_DIR}/results" \
+  --artifacts-dir "${WORK_DIR}/artifacts"
+
+(cd "${WORK_DIR}" && sha256sum -c results/checksums.sha256)
+echo "[PBS] ALL STAGES AND VERIFICATION PASSED."
