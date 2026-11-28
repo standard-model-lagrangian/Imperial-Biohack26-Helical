@@ -1,6 +1,6 @@
 # Public record first (branch `leif`)
 
-Rank Crohn's disease targets from published clinical and genetic evidence, then let the single-cell atlas confirm, scope and nominate.
+Rank Crohn's disease targets from the public record: clinical trials first, then curated and GWAS genetics, then the Open Targets ranking. The single-cell atlas scopes every gene and verifies the genetic and Open Targets ones.
 
 Run: `pipeline/run.sh` (all steps) or `pipeline/run.sh 13 14`. Inputs and versions: `sources/sources.tsv`.
 
@@ -21,7 +21,7 @@ Run: `pipeline/run.sh` (all steps) or `pipeline/run.sh 13 14`. Inputs and versio
 | 11 | `11_run_de.sh` | PyDESeq2 via ClawBio, `~ sex + age + cohort + condition` | 139 fits |
 | 12 | `12_stability.py` | Share of splits where a gene holds in both halves | per-gene score |
 | 13 | `13_compile.py` | One row per gene, one column per list, cell-type scope | 8,898 genes |
-| 14 | `14_rank.py` | Filter, tier, cut to 100 | `results/top100.csv` |
+| 14 | `14_rank.py` | Filter, assign source, cut to 100 | `results/top100.csv` |
 | 15 | `15_verify_targets.py` | Audit: drugs, IBD trials and published results per gene, Amass | 142 gene-drug pairs |
 
 ## Candidate lists (step 13)
@@ -29,7 +29,7 @@ Run: `pipeline/run.sh` (all steps) or `pipeline/run.sh 13 14`. Inputs and versio
 | List | What it is | Genes | In scope |
 |---|---|---|---|
 | Clinical trials, Crohn's disease | Targets of disease-directed drugs tested in Crohn's disease | 81 | 49 |
-| Clinical trials, ulcerative colitis | Same, for ulcerative colitis | 98 | 69 |
+| Clinical trials, ulcerative colitis | Same, for ulcerative colitis. Used only to exclude failures | 98 | 69 |
 | Open Targets top 500 | Top 500 genes by Open Targets' overall Crohn's disease score | 496 | 368 |
 | GWAS | Genes Open Targets links to a Crohn's disease GWAS signal | 889 | 617 |
 | Rare variant | Genes where rare, usually damaging variants cause or raise risk of IBD (ClinVar, gene-burden tests, Genomics England panels, Orphanet, ClinGen) | 48 | 32 |
@@ -62,7 +62,7 @@ Dropped before scoring: broad conventional drugs (aminosalicylates, steroids, th
 
 Failed = a registry stop reason citing efficacy or futility, or a drug in `sources/known_negative_trials.tsv` (each row checked against its published result, PMID given).
 
-Excluded from the list: failed in Crohn's disease; or failed in ulcerative colitis without an approved or active Crohn's disease programme. The second rule removes OSMR (vixarelimab, futility) and DHODH.
+Excluded from the list: failed in Crohn's disease; or failed in ulcerative colitis without an approved or active Crohn's disease programme. The second rule removes OSMR (vixarelimab, futility) and DHODH. Ulcerative colitis trials add no targets.
 
 Step 15 audits every top-100 gene against drugs, IBD trials and published results. Flags not acted on: IL2RA (blocking antibodies and an activating drug both failed in ulcerative colitis; kept for its active Crohn's disease trials), TYK2 (deucravacitinib failed; others in trials). See `results/verify_targets.tsv`.
 
@@ -82,152 +82,147 @@ Shuffled labels: median 0 significant genes (max 23) against 1,616 and 6,761 rea
 
 Atlas confirmed = same direction in the paper's per-cell model and our pseudobulk, both replicated across cohorts, and stable in at least 80% of random splits. Fold-change sizes are not compared; they differ in scale between methods. 509 genes in scope, 351 of them up.
 
-## Tiers and the cut to 100 (step 14)
+## Sources and the cut to 100 (step 14)
 
-Filter: not a hard negative; in scope; not failed (rule above). No gene enters on GWAS evidence alone.
+Filter: not a hard negative; in scope; not failed (rule above). A gene takes the first source it qualifies for.
 
-| Tier | Meaning | In pool | In top 100 |
-|---|---|---|---|
-| 1 Approved | Designed target of a drug approved for Crohn's disease | 6 | 6 |
-| 2 Clinical | Target of a disease-directed drug tested in Crohn's disease, any phase, not failed | 24 | 24 |
-| 3 Clinical in ulcerative colitis + atlas | Same for ulcerative colitis, and differentially expressed in our data in both cohorts | 6 | 6 |
-| 4 Effector gene | Curated causal gene at an IBD GWAS locus | 31 | 31 |
-| 5 Genetics + atlas | GWAS score of 0.5 or more, or a rare variant, and atlas confirmed | 19 | 19 |
-| 6 Atlas + literature | Atlas nomination, ordered by the number of IBD papers naming the gene | 241 | 14 |
+| # | Source | Rule | Order within | Available | In top 100 |
+|---|---|---|---|---|---|
+| 1 | Approved in Crohn's disease | Designed target of an approved drug | clinical + genetic score | 6 | 6 |
+| 2 | Clinical, Crohn's disease | Target of a disease-directed drug in any trial phase, not failed | clinical + genetic score | 24 | 24 |
+| 3 | Effector gene | Curated causal gene at an IBD GWAS locus (Krzak 2026) | Open Targets score, atlas-verified first | 31 | 31 |
+| 4 | GWAS + atlas | GWAS score of 0.5 or more, or a rare variant, and atlas verified | GWAS score | 19 | 19 |
+| 5 | Open Targets + atlas | Any Open Targets Crohn's disease score, and atlas verified | Open Targets score | 242 | 20 |
 
-Atlas nomination: up in inflamed tissue, atlas confirmed, no clinical or genetic evidence, and not a housekeeping or dissociation-stress gene.
+Atlas verified: differentially expressed between inflamed Crohn's disease and healthy tissue, same direction in the paper's per-cell model and our pseudobulk, each replicated across cohorts, and stable in at least 80% of random half-splits. Either direction counts.
 
-Literature: Amass BiomedCore, query "<gene> inflammatory bowel disease Crohn colitis", 8 papers per gene, counted only if the title or abstract names the gene (`results/gene_literature.tsv`).
+Sources 1 to 3 do not require atlas verification; TNF, IL12B, IL23A, JAK1 and NOD2 are not differentially expressed.
 
-Within tiers 1 to 5, order by score = C + G + 0.5 A, ties by Open Targets Crohn's disease score.
+Clinical score: approved 1.0; secondary target or active trials 0.7; mixed 0.5; outcome unknown 0.4; phase 1 0.2. Genetic score: max of GWAS score, effector gene 1.0, rare variant 0.7.
 
-| Term | Value |
+Top 100: atlas verified 45 (32 up, 13 down). Effector genes in scope 36, in top 100: 35 (OSMR excluded). Shared with Open Targets' Crohn's disease top 100: 32. Source 5 reaches Open Targets rank 800. Highest in: monocyte 45, macrophage 35, fibroblast 20.
+
+| Source removed | Top 100 kept |
 |---|---|
-| C clinical | approved 1.0; secondary target or active trials 0.7; mixed 0.5; outcome unknown 0.4; phase 1 0.2 |
-| G genetic | max of GWAS score, effector gene 1.0, rare variant 0.7 |
-| A atlas | atlas confirmed 1.0; any differential expression or focus-specific expression 0.5 |
-
-Top 100: clinical evidence 36, genetic 59, atlas confirmed 39, no atlas signal 13. Effector genes in scope 36, in top 100: 35 (OSMR excluded). Shared with Open Targets' Crohn's disease top 100: 34. Highest in: monocyte 44, macrophage 39, fibroblast 17.
-
-| Input removed | Top 100 kept |
-|---|---|
-| Clinical | 68 |
-| Genetic | 60 |
-| Atlas | 61 |
+| Clinical | 75 |
+| Effector genes | 71 |
+| GWAS + atlas | 99 |
+| Open Targets + atlas | 80 |
 | Cell-type scope | 65 |
 
 ## Limits
 
 - Hidden list unknown. The three-cell-type scope is our choice; it drops IL23R, S1PR1, MADCAM1, PTPN22, FUT2.
-- Trials that completed and missed their endpoint carry no stop reason: 23 Crohn's disease and 40 ulcerative colitis targets have unknown outcome. In tier 3 only MAP3K8 is in an active trial; the other five are unknown or phase 1.
-- Literature counts favour well-studied genes; 25 of 241 atlas nominations were not searched.
-- Monocytes cannot nominate: no testable contrast.
-- Weights and tier order are untuned. No pathway-diversity constraint. No foundation model.
+- Trials that completed and missed their endpoint carry no stop reason: 23 Crohn's disease targets have unknown outcome.
+- Open Targets' score counts trials of drugs we filter as broad or supportive, so source 5 re-admits ALOX5 (mesalazine), FKBP1A (tacrolimus) and GLP2R (teduglutide).
+- 18 genes in the list carry a housekeeping or dissociation-stress flag.
+- Monocytes have no testable contrast; atlas verification comes from fibroblasts and macrophages.
+- Order within sources is untuned. No pathway-diversity constraint. No foundation model.
 - `approved_crohns_drugs.tsv`, `approved_uc_drugs.tsv`, the supportive-drug list and 9 of 25 rows in `manual_drug_target_curation.tsv` are from memory, unverified.
 - Steps 01, 02, 05 and 07-11 ran in a working folder, not from this layout; steps 03, 04 (ulcerative colitis), 06 and 12-14 were re-run here.
 - Publisher files, the atlas and raw Amass responses are not committed.
 
 ## Top 100
 
-| # | Gene | Tier | Evidence | Highest in |
+| # | Gene | Source | Evidence | Highest in |
 |---|---|---|---|---|
-| 1 | ITGA4 | approved | Crohn's: approved; effector gene; atlas confirmed | macrophage |
-| 2 | IL12B | approved | Crohn's: approved; GWAS 0.93; no atlas signal | macrophage |
-| 3 | ITGB7 | approved | Crohn's: approved; atlas confirmed | macrophage |
-| 4 | TNF | approved | Crohn's: approved; atlas partial | macrophage |
-| 5 | IL23A | approved | Crohn's: approved; atlas partial | macrophage |
-| 6 | JAK1 | approved | Crohn's: approved; atlas partial | monocyte |
-| 7 | JAK2 | clinical | Crohn's: approved drug, secondary target; effector gene; atlas confirmed | macrophage |
-| 8 | IL2RA | clinical | Crohn's: active trials; effector gene; atlas partial | macrophage |
-| 9 | TNFSF15 | clinical | Crohn's: active trials; GWAS 0.91; atlas partial | fibroblast |
-| 10 | TYK2 | clinical | Crohn's: approved drug, secondary target; effector gene; no atlas signal | monocyte |
-| 11 | CSF2RB | clinical | Crohn's: phase 2-3, outcome unknown; GWAS 0.60; atlas partial | monocyte |
-| 12 | ITGB1 | clinical | Crohn's: approved drug, secondary target; atlas partial | fibroblast |
-| 13 | JAK3 | clinical | Crohn's: approved drug, secondary target; atlas partial | monocyte |
-| 14 | NCBP1 | clinical | Crohn's: active trials; atlas partial | macrophage |
-| 15 | IL2RG | clinical | Crohn's: active trials; atlas partial | monocyte |
-| 16 | IL1B | clinical | Crohn's: active trials; atlas partial | monocyte |
-| 17 | CD52 | clinical | Crohn's: active trials; atlas partial | macrophage |
-| 18 | IL1A | clinical | Crohn's: active trials; atlas partial | monocyte |
-| 19 | TGFBR1 | clinical | Crohn's: active trials; atlas partial | macrophage |
-| 20 | NCBP2 | clinical | Crohn's: active trials; no atlas signal | macrophage |
-| 21 | CSF2RA | clinical | Crohn's: phase 2-3, outcome unknown; atlas partial | macrophage |
-| 22 | IL6 | clinical | Crohn's: phase 2-3, outcome unknown; atlas partial | fibroblast |
-| 23 | CXCL10 | clinical | Crohn's: phase 2-3, outcome unknown; atlas partial | macrophage |
-| 24 | RARA | clinical | Crohn's: phase 2-3, outcome unknown; atlas partial | monocyte |
-| 25 | IL11RA | clinical | Crohn's: phase 2-3, outcome unknown; atlas partial | fibroblast |
-| 26 | IL18 | clinical | Crohn's: phase 2-3, outcome unknown; atlas partial | macrophage |
-| 27 | TNFSF14 | clinical | Crohn's: phase 1; atlas partial | monocyte |
-| 28 | CX3CL1 | clinical | Crohn's: phase 2-3, outcome unknown; no atlas signal | fibroblast |
-| 29 | LANCL2 | clinical | Crohn's: phase 2-3, outcome unknown; no atlas signal | fibroblast |
-| 30 | PPARG | clinical | Crohn's: phase 1; no atlas signal | fibroblast |
-| 31 | MAP3K8 | clinical in ulcerative colitis + atlas | ulcerative colitis: active trials; GWAS 0.72; atlas partial | monocyte |
-| 32 | PTGER4 | clinical in ulcerative colitis + atlas | ulcerative colitis: phase 2-3, outcome unknown; GWAS 0.70; atlas partial | fibroblast |
-| 33 | GPR84 | clinical in ulcerative colitis + atlas | ulcerative colitis: phase 2-3, outcome unknown; atlas partial | monocyte |
-| 34 | ADORA3 | clinical in ulcerative colitis + atlas | ulcerative colitis: phase 2-3, outcome unknown; atlas partial | macrophage |
-| 35 | ITGA2 | clinical in ulcerative colitis + atlas | ulcerative colitis: phase 2-3, outcome unknown; atlas partial | fibroblast |
-| 36 | SIRT1 | clinical in ulcerative colitis + atlas | ulcerative colitis: phase 1; atlas partial | macrophage |
-| 37 | STAT3 | effector gene | effector gene; atlas confirmed | monocyte |
-| 38 | LRRK2 | effector gene | effector gene; atlas confirmed | monocyte |
-| 39 | ITGAV | effector gene | effector gene; atlas confirmed | fibroblast |
-| 40 | NOD2 | effector gene | effector gene; atlas partial | monocyte |
-| 41 | IL10 | effector gene | effector gene; atlas partial | macrophage |
-| 42 | TAGAP | effector gene | effector gene; atlas partial | monocyte |
-| 43 | SP140 | effector gene | effector gene; atlas partial | monocyte |
-| 44 | SLC39A8 | effector gene | effector gene; atlas partial | macrophage |
-| 45 | CARD9 | effector gene | effector gene; atlas partial | macrophage |
-| 46 | IL18RAP | effector gene | effector gene; atlas partial | monocyte |
-| 47 | NCF4 | effector gene | effector gene; atlas partial | monocyte |
-| 48 | TNFAIP3 | effector gene | effector gene; atlas partial | monocyte |
-| 49 | ATG4C | effector gene | effector gene; atlas partial | macrophage |
-| 50 | IFIH1 | effector gene | effector gene; atlas partial | monocyte |
-| 51 | ETS2 | effector gene | effector gene; atlas partial | monocyte |
-| 52 | PPIF | effector gene | effector gene; atlas partial | monocyte |
-| 53 | SDF2L1 | effector gene | effector gene; atlas partial | macrophage |
-| 54 | IL10RA | effector gene | effector gene; atlas partial | macrophage |
-| 55 | PTAFR | effector gene | effector gene; atlas partial | monocyte |
-| 56 | CCR7 | effector gene | effector gene; atlas partial | macrophage |
-| 57 | RELA | effector gene | effector gene; atlas partial | monocyte |
-| 58 | SLAMF8 | effector gene | effector gene; atlas partial | macrophage |
-| 59 | DOK2 | effector gene | effector gene; atlas partial | macrophage |
-| 60 | PLCG2 | effector gene | effector gene; atlas partial | fibroblast |
-| 61 | SMAD3 | effector gene | effector gene; no atlas signal | fibroblast |
-| 62 | ATG16L1 | effector gene | effector gene; no atlas signal | macrophage |
-| 63 | ADCY7 | effector gene | effector gene; no atlas signal | macrophage |
-| 64 | MST1 | effector gene | effector gene; no atlas signal | fibroblast |
-| 65 | TMEM258 | effector gene | effector gene; no atlas signal | fibroblast |
-| 66 | SHARPIN | effector gene | effector gene; no atlas signal | fibroblast |
-| 67 | PDLIM5 | effector gene | effector gene; no atlas signal | macrophage |
-| 68 | NFKBIA | genetics + atlas | GWAS 0.84; atlas confirmed | monocyte |
-| 69 | PTPN2 | genetics + atlas | GWAS 0.81; atlas confirmed | macrophage |
-| 70 | TRIM22 | genetics + atlas | rare variant; atlas confirmed | monocyte |
-| 71 | FMNL2 | genetics + atlas | rare variant; atlas confirmed | macrophage |
-| 72 | SYK | genetics + atlas | rare variant; atlas confirmed | macrophage |
-| 73 | IRF1 | genetics + atlas | GWAS 0.64; atlas confirmed | monocyte |
-| 74 | PTPRC | genetics + atlas | GWAS 0.62; atlas confirmed | monocyte |
-| 75 | NFKB1 | genetics + atlas | GWAS 0.62; atlas confirmed | monocyte |
-| 76 | CIITA | genetics + atlas | GWAS 0.60; atlas confirmed | macrophage |
-| 77 | APOE | genetics + atlas | GWAS 0.59; atlas confirmed | fibroblast |
-| 78 | AKAP11 | genetics + atlas | GWAS 0.58; atlas confirmed | macrophage |
-| 79 | FCGR2A | genetics + atlas | GWAS 0.57; atlas confirmed | monocyte |
-| 80 | LITAF | genetics + atlas | GWAS 0.57; atlas confirmed | monocyte |
-| 81 | SP110 | genetics + atlas | GWAS 0.57; atlas confirmed | monocyte |
-| 82 | RNASET2 | genetics + atlas | GWAS 0.57; atlas confirmed | macrophage |
-| 83 | CPEB4 | genetics + atlas | GWAS 0.56; atlas confirmed | monocyte |
-| 84 | PRKCB | genetics + atlas | GWAS 0.54; atlas confirmed | monocyte |
-| 85 | FOXP1 | genetics + atlas | GWAS 0.54; atlas confirmed | monocyte |
-| 86 | CUL1 | genetics + atlas | GWAS 0.51; atlas confirmed | macrophage |
-| 87 | S100A8 | atlas + literature | atlas confirmed; 8 IBD papers | monocyte |
-| 88 | S100A9 | atlas + literature | atlas confirmed; 8 IBD papers | monocyte |
-| 89 | CXCL9 | atlas + literature | atlas confirmed; 8 IBD papers | macrophage |
-| 90 | GBP5 | atlas + literature | atlas confirmed; 8 IBD papers | monocyte |
-| 91 | HIF1A | atlas + literature | atlas confirmed; 8 IBD papers | monocyte |
-| 92 | PFKFB3 | atlas + literature | atlas confirmed; 8 IBD papers | monocyte |
-| 93 | FPR1 | atlas + literature | atlas confirmed; 8 IBD papers | monocyte |
-| 94 | GCA | atlas + literature | atlas confirmed; 8 IBD papers | monocyte |
-| 95 | CD68 | atlas + literature | atlas confirmed; 8 IBD papers | macrophage |
-| 96 | CXCL1 | atlas + literature | atlas confirmed; 7 IBD papers | fibroblast |
-| 97 | STAT1 | atlas + literature | atlas confirmed; 7 IBD papers | monocyte |
-| 98 | CYBB | atlas + literature | atlas confirmed; 7 IBD papers | macrophage |
-| 99 | FCGR3A | atlas + literature | atlas confirmed; 6 IBD papers | monocyte |
-| 100 | MMP12 | atlas + literature | atlas confirmed; 6 IBD papers | macrophage |
+| 1 | ITGA4 | approved in Crohn's disease | approved; effector gene; atlas verified (down) | macrophage |
+| 2 | IL12B | approved in Crohn's disease | approved; GWAS 0.93; not atlas verified | macrophage |
+| 3 | TNF | approved in Crohn's disease | approved; not atlas verified | macrophage |
+| 4 | IL23A | approved in Crohn's disease | approved; not atlas verified | macrophage |
+| 5 | ITGB7 | approved in Crohn's disease | approved; atlas verified (down) | macrophage |
+| 6 | JAK1 | approved in Crohn's disease | approved; not atlas verified | monocyte |
+| 7 | TYK2 | clinical, Crohn's disease | approved drug, secondary target; effector gene; not atlas verified | monocyte |
+| 8 | JAK2 | clinical, Crohn's disease | approved drug, secondary target; effector gene; atlas verified (up) | macrophage |
+| 9 | IL2RA | clinical, Crohn's disease | active trials; effector gene; not atlas verified | macrophage |
+| 10 | TNFSF15 | clinical, Crohn's disease | active trials; GWAS 0.91; not atlas verified | fibroblast |
+| 11 | CSF2RB | clinical, Crohn's disease | phase 2-3, outcome unknown; GWAS 0.60; not atlas verified | monocyte |
+| 12 | ITGB1 | clinical, Crohn's disease | approved drug, secondary target; not atlas verified | fibroblast |
+| 13 | JAK3 | clinical, Crohn's disease | approved drug, secondary target; not atlas verified | monocyte |
+| 14 | NCBP1 | clinical, Crohn's disease | active trials; not atlas verified | macrophage |
+| 15 | NCBP2 | clinical, Crohn's disease | active trials; not atlas verified | macrophage |
+| 16 | IL2RG | clinical, Crohn's disease | active trials; not atlas verified | monocyte |
+| 17 | IL1B | clinical, Crohn's disease | active trials; not atlas verified | monocyte |
+| 18 | CD52 | clinical, Crohn's disease | active trials; not atlas verified | macrophage |
+| 19 | IL1A | clinical, Crohn's disease | active trials; not atlas verified | monocyte |
+| 20 | TGFBR1 | clinical, Crohn's disease | active trials; not atlas verified | macrophage |
+| 21 | CSF2RA | clinical, Crohn's disease | phase 2-3, outcome unknown; not atlas verified | macrophage |
+| 22 | IL6 | clinical, Crohn's disease | phase 2-3, outcome unknown; not atlas verified | fibroblast |
+| 23 | CXCL10 | clinical, Crohn's disease | phase 2-3, outcome unknown; not atlas verified | macrophage |
+| 24 | CX3CL1 | clinical, Crohn's disease | phase 2-3, outcome unknown; not atlas verified | fibroblast |
+| 25 | RARA | clinical, Crohn's disease | phase 2-3, outcome unknown; not atlas verified | monocyte |
+| 26 | IL11RA | clinical, Crohn's disease | phase 2-3, outcome unknown; not atlas verified | fibroblast |
+| 27 | IL18 | clinical, Crohn's disease | phase 2-3, outcome unknown; not atlas verified | macrophage |
+| 28 | LANCL2 | clinical, Crohn's disease | phase 2-3, outcome unknown; not atlas verified | fibroblast |
+| 29 | PPARG | clinical, Crohn's disease | phase 1; not atlas verified | fibroblast |
+| 30 | TNFSF14 | clinical, Crohn's disease | phase 1; not atlas verified | monocyte |
+| 31 | STAT3 | effector gene | effector gene; atlas verified (up) | monocyte |
+| 32 | NOD2 | effector gene | effector gene; not atlas verified | monocyte |
+| 33 | LRRK2 | effector gene | effector gene; atlas verified (up) | monocyte |
+| 34 | IL10 | effector gene | effector gene; not atlas verified | macrophage |
+| 35 | SMAD3 | effector gene | effector gene; not atlas verified | fibroblast |
+| 36 | ITGAV | effector gene | effector gene; atlas verified (up) | fibroblast |
+| 37 | TAGAP | effector gene | effector gene; not atlas verified | monocyte |
+| 38 | SP140 | effector gene | effector gene; not atlas verified | monocyte |
+| 39 | ATG16L1 | effector gene | effector gene; not atlas verified | macrophage |
+| 40 | ADCY7 | effector gene | effector gene; not atlas verified | macrophage |
+| 41 | MST1 | effector gene | effector gene; not atlas verified | fibroblast |
+| 42 | SLC39A8 | effector gene | effector gene; not atlas verified | macrophage |
+| 43 | CARD9 | effector gene | effector gene; not atlas verified | macrophage |
+| 44 | IL18RAP | effector gene | effector gene; not atlas verified | monocyte |
+| 45 | NCF4 | effector gene | effector gene; not atlas verified | monocyte |
+| 46 | TNFAIP3 | effector gene | effector gene; not atlas verified | monocyte |
+| 47 | ATG4C | effector gene | effector gene; not atlas verified | macrophage |
+| 48 | IFIH1 | effector gene | effector gene; not atlas verified | monocyte |
+| 49 | ETS2 | effector gene | effector gene; not atlas verified | monocyte |
+| 50 | PPIF | effector gene | effector gene; not atlas verified | monocyte |
+| 51 | TMEM258 | effector gene | effector gene; not atlas verified | fibroblast |
+| 52 | SDF2L1 | effector gene | effector gene; not atlas verified | macrophage |
+| 53 | IL10RA | effector gene | effector gene; not atlas verified | macrophage |
+| 54 | SHARPIN | effector gene | effector gene; not atlas verified | fibroblast |
+| 55 | PTAFR | effector gene | effector gene; not atlas verified | monocyte |
+| 56 | CCR7 | effector gene | effector gene; not atlas verified | macrophage |
+| 57 | RELA | effector gene | effector gene; not atlas verified | monocyte |
+| 58 | SLAMF8 | effector gene | effector gene; not atlas verified | macrophage |
+| 59 | DOK2 | effector gene | effector gene; not atlas verified | macrophage |
+| 60 | PDLIM5 | effector gene | effector gene; not atlas verified | macrophage |
+| 61 | PLCG2 | effector gene | effector gene; not atlas verified | fibroblast |
+| 62 | NFKBIA | GWAS + atlas | GWAS 0.84; atlas verified (up) | monocyte |
+| 63 | PTPN2 | GWAS + atlas | GWAS 0.81; atlas verified (up) | macrophage |
+| 64 | TRIM22 | GWAS + atlas | rare variant; atlas verified (up) | monocyte |
+| 65 | FMNL2 | GWAS + atlas | rare variant; atlas verified (up) | macrophage |
+| 66 | SYK | GWAS + atlas | rare variant; atlas verified (down) | macrophage |
+| 67 | IRF1 | GWAS + atlas | GWAS 0.64; atlas verified (up) | monocyte |
+| 68 | PTPRC | GWAS + atlas | GWAS 0.62; atlas verified (up) | monocyte |
+| 69 | NFKB1 | GWAS + atlas | GWAS 0.62; atlas verified (up) | monocyte |
+| 70 | CIITA | GWAS + atlas | GWAS 0.60; atlas verified (down) | macrophage |
+| 71 | APOE | GWAS + atlas | GWAS 0.59; atlas verified (up) | fibroblast |
+| 72 | AKAP11 | GWAS + atlas | GWAS 0.58; atlas verified (down) | macrophage |
+| 73 | FCGR2A | GWAS + atlas | GWAS 0.57; atlas verified (up) | monocyte |
+| 74 | LITAF | GWAS + atlas | GWAS 0.57; atlas verified (up) | monocyte |
+| 75 | SP110 | GWAS + atlas | GWAS 0.57; atlas verified (up) | monocyte |
+| 76 | RNASET2 | GWAS + atlas | GWAS 0.57; atlas verified (down) | macrophage |
+| 77 | CPEB4 | GWAS + atlas | GWAS 0.56; atlas verified (up) | monocyte |
+| 78 | PRKCB | GWAS + atlas | GWAS 0.54; atlas verified (up) | monocyte |
+| 79 | FOXP1 | GWAS + atlas | GWAS 0.54; atlas verified (down) | monocyte |
+| 80 | CUL1 | GWAS + atlas | GWAS 0.51; atlas verified (up) | macrophage |
+| 81 | ALOX5 | Open Targets + atlas | Open Targets rank 108; atlas verified (down) | monocyte |
+| 82 | UBE2L3 | Open Targets + atlas | GWAS 0.48; Open Targets rank 220; atlas verified (up) | macrophage |
+| 83 | SKAP2 | Open Targets + atlas | GWAS 0.48; Open Targets rank 228; atlas verified (up) | monocyte |
+| 84 | FOXO1 | Open Targets + atlas | GWAS 0.45; Open Targets rank 261; atlas verified (down) | macrophage |
+| 85 | ACTN1 | Open Targets + atlas | GWAS 0.35; Open Targets rank 326; atlas verified (down) | monocyte |
+| 86 | CREM | Open Targets + atlas | GWAS 0.32; Open Targets rank 351; atlas verified (up) | monocyte |
+| 87 | VCAM1 | Open Targets + atlas | GWAS 0.31; Open Targets rank 359; atlas verified (up) | fibroblast |
+| 88 | HMGB1 | Open Targets + atlas | GWAS 0.28; Open Targets rank 387; atlas verified (down) | fibroblast |
+| 89 | MCL1 | Open Targets + atlas | GWAS 0.24; Open Targets rank 423; atlas verified (up) | monocyte |
+| 90 | FKBP1A | Open Targets + atlas | Open Targets rank 499; atlas verified (up) | monocyte |
+| 91 | GLP2R | Open Targets + atlas | Open Targets rank 519; atlas verified (down) | fibroblast |
+| 92 | EPSTI1 | Open Targets + atlas | GWAS 0.14; Open Targets rank 575; atlas verified (up) | monocyte |
+| 93 | IL6ST | Open Targets + atlas | GWAS 0.12; Open Targets rank 629; atlas verified (up) | fibroblast |
+| 94 | S100A8 | Open Targets + atlas | Open Targets rank 669; atlas verified (up) | monocyte |
+| 95 | S100A9 | Open Targets + atlas | Open Targets rank 672; atlas verified (up) | monocyte |
+| 96 | PGK1 | Open Targets + atlas | Open Targets rank 687; atlas verified (up) | monocyte |
+| 97 | FPR1 | Open Targets + atlas | Open Targets rank 753; atlas verified (up) | monocyte |
+| 98 | TRAF3 | Open Targets + atlas | Open Targets rank 761; atlas verified (up) | monocyte |
+| 99 | CXCL1 | Open Targets + atlas | Open Targets rank 795; atlas verified (up) | fibroblast |
+| 100 | POSTN | Open Targets + atlas | Open Targets rank 800; atlas verified (down) | fibroblast |

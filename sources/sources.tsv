@@ -11,4 +11,3 @@ manual_drug_target_curation.tsv	targets of 25 trial drugs absent from DrugCore	2
 approved_crohns_drugs.tsv	drugs approved for Crohn's and their designed target	2026-11-28, unverified	sources/	own work	06
 known_negative_trials.tsv	Crohn's drugs with completed negative trials	2026-11-28, unverified	sources/	own work	06
 approved_uc_drugs.tsv	drugs approved for ulcerative colitis and their designed target	2026-11-28, unverified	sources/	own work	06
-Amass BiomedCore	IBD literature per gene, 8 papers each, 700 genes	2026-11-28	https://api.amass.tech/api/v1 (key)	licensed	14
