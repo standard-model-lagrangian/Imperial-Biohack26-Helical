@@ -1,6 +1,20 @@
 # Pipeline: IBD target ranking with a two-model perturbation layer
 
-Implements [PIPELINE.md](../PIPELINE.md) (model layer) and steps 2–10 of [PLAN.md](../PLAN.md) (evidence, ranking, evaluation, submission). Visual overview: https://claude.ai/artifact/H8Dqe8DaEx2nGXT2No7z96
+Implements [PIPELINE.md](../PIPELINE.md) (model layer) and steps 2–10 of [PLAN.md](../PLAN.md) (evidence, ranking, evaluation, submission).
+
+**Start here:** the [interactive pipeline diagram](https://claude.ai/artifact/H8Dqe8DaEx2nGXT2No7z96) explains every stage, what it does and why it matters (open to anyone with the link). Papers behind each method: [REFERENCES.md](../REFERENCES.md).
+
+Run order on a Linux GPU machine, from the repo root, with the atlas `.h5ad` in the repo root:
+
+```bash
+PYTHON=python3.12 bash pipeline/setup_gpu.sh   # once: venv, packages, model downloads, checks
+bash pipeline/run_pipeline.sh cpu              # s00-s09: prepare, DE, Open Targets, biology layers, candidates, edits
+bash pipeline/run_pipeline.sh smoke            # tiny GPU test of both models
+bash pipeline/run_pipeline.sh gpu              # s10-s11: Geneformer and scGPT perturbation runs
+bash pipeline/run_pipeline.sh score            # s20-s43: score, combine, rank, evaluate, annotate
+```
+
+The `s00`–`s43` scripts are separate from the `stage_00`–`stage_04` ClawBio QC scripts in this folder.
 
 ## Stages
 
@@ -12,6 +26,11 @@ Implements [PIPELINE.md](../PIPELINE.md) (model layer) and steps 2–10 of [PLAN
 | `s03_candidates.py` | Candidate genes per label + programme genes | CPU | `candidates.csv`, `program_genes.json` |
 | `s04_design.py` | Edits: KO/KD/OE, matched nulls, PROGENy pathway edits + set-nulls | CPU (+ internet for PROGENy) | `design/edits.csv` |
 | `s05_build_inputs.py` | Donor-balanced reference + control metacells per label | CPU | `inputs/` |
+| `s06_activity.py` | PROGENy pathway and CollecTRI TF footprint activity per donor; replicated dysregulated programmes and their druggable upstream genes | CPU + internet | `activity/` |
+| `s07_signalling.py` | LIANA+ ligand-receptor axes between focus labels where the ligand rises with inflammation (replicated) | CPU + internet | `signalling/lr_axes.csv` |
+| `s08_network.py` | OmniPath PPI network propagation of IBD genetics, degree-corrected | CPU + internet | `network/propagation.csv` |
+| `s09_reference.py` | Data-derived IBD pathway reference (Reactome, GO BP, Hallmark), redundancy-filtered | CPU + internet | `reference/ibd_pathways.csv` |
+| `s13_amass.py` | Optional Amass GeneCore/TrialCore annotation (needs `AMASS_API_KEY`); runs before `s40` | Internet | `amass/genecore.csv` |
 | `s10_geneformer.py` | Geneformer embeddings with hooks A, B, E, F | **GPU** | `emb/geneformer/` |
 | `s11_scgpt.py` | scGPT embeddings with hooks A, C, D, E, F | **GPU** | `emb/scgpt/` |
 | `s12_mcp_fallback.py` | Build files for the Helical MCP / import its embeddings | CPU | `mcp/` |
@@ -20,6 +39,7 @@ Implements [PIPELINE.md](../PIPELINE.md) (model layer) and steps 2–10 of [PLAN
 | `s40_rank.py` | Evidence tiers, strict filters, programme cap, fibroblast/myeloid quotas, programme coverage, model-contribution report, submission | CPU | `ranking_full.csv`, `submission/top100.csv`, `submission/balance.json`, `submission/model_contribution.json` |
 | `s41_evaluate.py` | Offline evaluation vs held-out clinical targets and the DE baseline: hit recovery and balance per variant | CPU | `evaluation.csv` |
 | `s42_enrichment.py` | Reactome / GO / KEGG over-representation of the submission vs the DE baseline (functional score check) | Internet | `enrichment/` |
+| `s43_annotate.py` | One row per submitted gene: cell types, direction, mechanism, IBD pathways, evidence layers, druggability | CPU | `submission/top100_annotated.csv` |
 
 ### Balancing hit recovery against biology
 
