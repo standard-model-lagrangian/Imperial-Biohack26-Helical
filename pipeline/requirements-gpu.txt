@@ -1,0 +1,11 @@
+# GPU stages (s10 Geneformer, s11 scGPT). Installed by pipeline/setup_gpu.sh, which also
+# installs torch 2.3.1 (CUDA 12.1) and scgpt with --no-deps. Kept at torch 2.3.x because
+# scGPT needs torchtext 0.18, the last release.
+transformers>=4.40,<4.47
+accelerate
+torchtext==0.18.0
+gdown
+einops
+datasets<3.3       # newer datasets need pyarrow built for numpy 2
+pyarrow<20         # pyarrow 20+ requires numpy 2; torch 2.3.1 needs numpy 1.x
+ipython            # imported by scgpt.utils

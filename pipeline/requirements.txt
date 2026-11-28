@@ -1,0 +1,15 @@
+# CPU stages (s00-s05, s20-s41). Python 3.11.
+numpy<2            # torch 2.3.1 is built against numpy 1.x
+scipy
+pandas
+anndata
+scanpy
+h5py
+scikit-learn
+pydeseq2>=0.5
+pyyaml
+requests
+huggingface_hub
+decoupler          # PROGENy pathway weights + CollecTRI TFs (s04, s06)
+liana              # ligand-receptor resource (s07)
+omnipath           # protein-protein interaction network (s08)

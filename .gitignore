@@ -31,3 +31,8 @@ pbs/*.e*
 .vscode/
 .idea/
 *.swp
+
+# Local MCP config, model downloads and outputs of the foundation-model pipeline (pipeline/s*.py)
+.mcp.json
+.cache/
+outputs/

@@ -1,0 +1,244 @@
+# Pipeline configuration. Paths are relative to the repo root.
+# Every threshold here is a starting value (see PIPELINE.md); tune on Fibroblasts first.
+
+paths:
+  h5ad: IBDverse_TI_atlas_300k_cells.h5ad   # not in git; copy it to the machine that runs the pipeline
+  out: outputs                              # gitignored
+  cache: .cache                             # model downloads, gitignored
+
+focus_labels:
+  - Fibroblasts
+  - Macrophages CD163-lo
+  - Macrophages CD163-hi
+  - Macrophages ITGA4+
+  - Macrophages CCL3/4+ CXCL9/10+
+  - Monocytes S100A8/9+
+  - Monocytes SOD2+
+
+states:
+  reference: Healthy        # goal state
+  control: CD_inflamed      # cells we edit
+  secondary: CD_uninflamed  # kept for checks, not edited
+
+# Rare inflamed subsets have few healthy donors; they use a broader healthy reference.
+lineage_reference:
+  "Macrophages CCL3/4+ CXCL9/10+": [Macrophages CD163-lo, Macrophages CD163-hi, Macrophages ITGA4+, Macrophages CCL3/4+ CXCL9/10+]
+  "Monocytes SOD2+": [Monocytes S100A8/9+, Monocytes SOD2+]
+  "Monocytes S100A8/9+": [Monocytes S100A8/9+, Monocytes SOD2+]
+min_reference_donors: 20     # below this many healthy donors, the lineage reference is used
+min_reference_metacells: 50  # or below this many healthy metacells
+
+metacells:
+  target_size: 15           # cells per metacell
+  min_cells: 5              # donor x label groups smaller than this are dropped
+  n_hvg: 2000
+  n_pcs: 30
+  seed: 0
+
+de:
+  min_cells_per_donor: 10   # pseudobulk sample needs this many cells
+  min_donors_per_group: 3
+  padj: 0.05                # full-cohort threshold
+  rep_p: 0.10               # nominal p needed in both Discovery and Replication, same sign
+  n_cpus: 8
+
+opentargets:
+  url: https://api.platform.opentargets.org/api/v4/graphql
+  diseases:
+    IBD: MONDO_0005265
+    CD: MONDO_0005011
+  page_size: 500
+  max_targets: 3000          # per disease, highest scores first
+  min_prior_score: 0.10      # genetic_association or clinical datatype score to count as prior evidence
+
+candidates:
+  min_detection: 0.10        # fraction of control metacells with the gene detected
+  max_per_label: 150
+  max_de_per_label: 100      # replicated DE genes taken per label before prior-evidence genes
+  require_tractable: true    # lenient: genes with unknown tractability are kept
+  positive_controls: [TNF, JAK1, JAK2, TYK2, IL12B, IL23A, OSM, OSMR, ITGA4, TNFSF15]
+  n_program_genes: 20        # top replicated up-in-CD genes per label, for the targeted readout (hook F)
+
+design:
+  nulls_per_quintile: 5
+  kd_factor: 0.25
+  oe_quantile: 0.90          # overexpress to this quantile of the reference level
+  pathway:
+    enabled: true            # needs decoupler + internet (PROGENy weights); skipped with a warning otherwise
+    alpha: 0.5               # fraction of the way to the reference median
+    top_genes: 50
+    n_set_nulls: 5
+    map:                     # target gene -> PROGENy pathway
+      JAK1: JAK-STAT
+      JAK2: JAK-STAT
+      JAK3: JAK-STAT
+      TYK2: JAK-STAT
+      STAT1: JAK-STAT
+      STAT3: JAK-STAT
+      OSMR: JAK-STAT
+      IL6ST: JAK-STAT
+      IFNGR1: JAK-STAT
+      TNF: TNFa
+      TNFRSF1A: TNFa
+      TNFRSF1B: TNFa
+      TNFSF15: NFkB
+      TNFRSF25: NFkB
+      RIPK2: NFkB
+      MAP3K8: NFkB
+      IKBKB: NFkB
+      TGFB1: TGFb
+      TGFBR1: TGFb
+      TGFBR2: TGFb
+      SMAD3: TGFb
+      EGFR: EGFR
+  ligand_block:
+    enabled: false           # not implemented in v1 (needs the NicheNet ligand-target matrix)
+
+build:
+  max_control_per_label: 150
+  max_reference_per_label: 300
+  seed: 0
+
+geneformer:
+  repo: ctheodoris/Geneformer
+  model_subdir: Geneformer-V2-104M   # check the repo if this folder name has changed
+  dict_tag: 104M                     # substring used to find the matching gene median / token dictionaries
+  input_size: 4096
+  special_tokens: true               # V2 models use <cls> and <eos>; V1 (2048) models do not
+  layers: [-1, -2, -3, -4]           # indices into hidden_states (-1 = last layer)
+  batch_size: 8
+  fp16: true
+
+scgpt:
+  model_dir: .cache/scGPT_human      # args.json, vocab.json, best_model.pt (see pipeline/README.md)
+  max_length: 1200
+  n_bins: 51
+  layers: [-1, -2, -3, -4]           # indices into transformer layers
+  batch_size: 32
+  fp16: true
+
+score:
+  go_auroc: 0.70
+  identity_max_fail: 0.10
+  n_boot: 200
+  pos_pass_frac: 0.5
+  seed: 0
+
+combine:
+  kd_oe_scgpt_weight: 2.0
+
+# PLAN step 7-9: final ranking, coverage and submission
+rank:
+  n_final: 100
+  min_detection_focus: 0.10      # "expressed in focus cells" = detected in this share of some label's metacells
+  model_support: 2.0             # model_score above this counts as model support
+  # Composite score = weighted sum of percentile ranks of each evidence layer
+  weights: {prior: 0.30, de: 0.18, model: 0.17, specificity: 0.05, activity: 0.12, lr: 0.10, network: 0.08}
+  # Diversity-aware selection (s40): maximise composite + tier bonus + lambda * sum_p w_p * log(1 + n_p)
+  # over the data-derived IBD pathways (s09), so each extra gene in an already-covered pathway adds less.
+  diversity_lambda: 0.3
+  tier_bonus: {A: 1.0, B: 0.6, C: 0.45, D: 0.3, E: 0.0}
+  biology_gate_penalty: 0.5      # s30: model score multiplier for genes with no mechanistic support
+  # Tiers in order; caps keep room for novel candidates and limit genes our data cannot see.
+  #   A prior evidence + expressed in focus cells + (replicated DE or model support)
+  #   B prior evidence + expressed in focus cells
+  #   C novel: replicated DE + model support, tractable, no prior evidence
+  #   D prior evidence, not expressed in focus cells (e.g. T-cell or epithelial genes)
+  #   E data or model support only
+  tier_order: [A, B, C, D, E]
+  tier_caps: {A: 100, B: 100, C: 15, D: 15, E: 10}
+  ensure_coverage: true          # swap in the best eligible gene for any uncovered IBD programme
+  coverage_tiers: [A, B, C, D]   # only these tiers may be swapped in
+  programme_cap: 15              # at most this many genes from any one programme (stops cytokine/JAK crowding)
+  # Per-cell-type quotas, so both focus cell types are represented. A gene counts for a group if it
+  # has replicated DE or model support in one of the group's labels, or has prior evidence and is
+  # most specific to that group among the focus labels.
+  cell_groups:
+    fibroblast:
+      labels: [Fibroblasts]
+      min_genes: 15
+    myeloid:
+      labels: [Macrophages CD163-lo, Macrophages CD163-hi, Macrophages ITGA4+, Macrophages CCL3/4+ CXCL9/10+, Monocytes S100A8/9+, Monocytes SOD2+]
+      min_genes: 30
+
+# Pathway enrichment of the final list (functional score check), using Enrichr gene-set libraries.
+enrichment:
+  url: https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=
+  libraries: [Reactome_2022, GO_Biological_Process_2023, KEGG_2021_Human, MSigDB_Hallmark_2020]
+  fdr: 0.05
+  min_size: 5
+  max_size: 500
+  ibd_keywords: [interleukin, cytokine, tumor necrosis, tnf, jak, stat, interferon, integrin, chemokine,
+                 toll, nod, inflammasome, antigen, collagen, extracellular matrix, tgf, fibro, wound,
+                 leukocyte, lymphocyte, t cell, macrophage, myeloid, inflammatory, immune, nf-kappa]
+
+# IBD biology programmes for the coverage check (functional score). Curated, edit freely.
+programmes:
+  TNF signalling: [TNF, TNFRSF1A, TNFRSF1B, ADAM17, TNFAIP3]
+  IL-12/IL-23 and Th17: [IL12B, IL23A, IL23R, IL12RB1, IL12RB2, RORC, IL17A, IL17RA]
+  JAK-STAT: [JAK1, JAK2, JAK3, TYK2, STAT1, STAT3, STAT4, SOCS1, SOCS3]
+  IL-6 family and OSM: [IL6, IL6R, IL6ST, OSM, OSMR, LIFR]
+  IL-10 regulation: [IL10, IL10RA, IL10RB]
+  TL1A-DR3: [TNFSF15, TNFRSF25]
+  Leukocyte trafficking: [ITGA4, ITGB7, ITGB1, MADCAM1, ITGAE, CCR9, S1PR1, S1PR5]
+  Innate sensing and autophagy: [NOD2, ATG16L1, IRGM, LRRK2, RIPK2, CARD9, NLRP3, IL1B, IL1R1, IL1RN]
+  Fibroblast activation and fibrosis: [TGFB1, TGFBR1, TGFBR2, SMAD3, IL13RA2, IL13RA1, FAP, PDGFRB, CCN2, LOX, IL11]
+  Myeloid recruitment and chemokines: [CCL2, CCR2, CXCL9, CXCL10, CXCR3, CCL20, CCR6, CSF1R, CXCR2, TREM1]
+  Antigen presentation and co-stimulation: [CD40, CD40LG, CD80, CD86, CIITA, ICOSLG]
+  Lipid mediators: [PTGS2, PTGER4, ALOX5, PTGIR, PPARG]
+  Epithelial barrier and IL-22: [IL22, IL22RA1, HNF4A, FUT2, MUC2, EGFR]
+
+evaluate:
+  holdout_min_clinical: 0.5      # Open Targets clinical datatype score defining the held-out "drug target" set
+
+# ---------------------------------------------------------------- biology layers (s06-s09, s13)
+activity:                        # s06: footprint pathway (PROGENy) and TF (CollecTRI) activity
+  progeny_top: 500
+  min_cells_per_donor: 10
+  padj: 0.05
+  rep_p: 0.10
+  tf_min_targets: 10
+  # Core signalling members per PROGENy pathway: the druggable genes upstream of each footprint
+  pathway_members:
+    JAK-STAT: [JAK1, JAK2, JAK3, TYK2, STAT1, STAT3, STAT4, IL6ST, OSMR, IL6R, IFNGR1, IFNGR2, IL12RB1, IL23R, SOCS3]
+    TNFa: [TNF, TNFRSF1A, TNFRSF1B, ADAM17, RIPK1, TRADD, TNFAIP3]
+    NFkB: [NFKB1, RELA, IKBKB, CHUK, MAP3K7, IRAK4, IRAK1, MYD88, TLR2, TLR4, IL1R1, IL1B, RIPK2, NOD2, TNFSF15, TNFRSF25, MAP3K8]
+    TGFb: [TGFB1, TGFB2, TGFB3, TGFBR1, TGFBR2, SMAD2, SMAD3, SMAD4, ITGAV, ITGB6, ITGB8]
+    MAPK: [MAP2K1, MAP2K2, MAPK1, MAPK3, BRAF, RAF1, MAPK14, MAP3K8]
+    PI3K: [PIK3CA, PIK3CD, PIK3CG, AKT1, MTOR]
+    EGFR: [EGFR, ERBB2, EGF, AREG, EREG, HBEGF]
+    Hypoxia: [HIF1A, EPAS1]
+    VEGF: [VEGFA, KDR, FLT1]
+    WNT: [WNT5A, FZD4, LRP6, CTNNB1, RSPO3, LGR5]
+    p53: [TP53, MDM2]
+    Trail: [TNFSF10, TNFRSF10A, TNFRSF10B]
+    Androgen: [AR]
+    Estrogen: [ESR1]
+
+signalling:                      # s07: ligand-receptor axes between focus labels
+  resource: consensus            # LIANA+ resource name
+  min_detection: 0.10
+  include_autocrine: true
+  min_ligand_lfc: 0.5              # ligand must rise at least ~1.4x in the sender
+  require_ligand_replicated: true  # replicated = the ligand's increase replicates in both cohorts
+
+network:                         # s08: network propagation of IBD genetic evidence
+  restart: 0.5
+  n_perm: 200
+  degree_bins: 10
+  seed_min: 0.05                 # genetic score needed to be a seed
+  top_quantile: 0.90             # top decile counts as network support
+
+reference:                       # s09: data-derived IBD pathway reference for functional coverage
+  libraries: [Reactome_2022, GO_Biological_Process_2023, MSigDB_Hallmark_2020]
+  ot_min_score: 0.30             # Open Targets genetic or clinical score for the "IBD genes" set
+  fdr: 0.05
+  min_size: 10
+  max_size: 300
+  weight_cap: 10.0               # -log10 FDR cap
+
+amass:                           # s13: optional target intelligence (needs AMASS_API_KEY)
+  url: https://api.amass.tech/api/v1
+  top_n: 300
+  lookup_batch: 50
+  trial_query: inflammatory bowel disease
