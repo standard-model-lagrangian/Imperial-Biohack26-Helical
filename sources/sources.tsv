@@ -2,9 +2,8 @@ source	content	version_or_date	access	licence	step
 IBDverse atlas (Helical pack)	300,000 cells, Crohn's terminal ileum, raw counts	sha256 cf1fbbb1…dba979a	https://helicalpackage.s3.eu-west-2.amazonaws.com/cookbooks/hackathon/IBDverse_TI_atlas_300k_cells.h5ad	as released	08
 Krzak et al. 2026, Nat Genet	paper; 45 effector genes (Fig. 4); DE tables (Supp. file MOESM5)	doi:10.1038/s41588-026-02634-7	publisher	CC BY 4.0	07, sources/
 Open Targets Platform	associations, clinical candidates, tractability for IBD, CD, UC	release 26.09	https://api.platform.opentargets.org/api/v4/graphql	CC0	01, 03
-HGNC complete set	gene classes, symbol and mouse ortholog mapping	downloaded 2026-11-28	https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt	CC0	02, 03
+HGNC complete set	gene classes and symbols	downloaded 2026-11-28	https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt	CC0	02
 Eisenberg & Levanon 2013	housekeeping genes	2013	https://www.tau.ac.il/~elieis/HKG/HK_genes.txt	as published	02
-MGI	mouse mutant phenotypes (MGI_GenePheno, MP vocabulary)	downloaded 2026-11-28	https://www.informatics.jax.org/downloads/reports/	MGI terms	03
 ClinicalTrials.gov	all interventional Crohn's trials	API v2, 2026-11-28	https://clinicaltrials.gov/api/v2/studies	public domain	04
 Amass	TrialCore, DrugCore: IBD trials, drug mechanisms	2026-11-28; every query in results/amass_query_log.jsonl.gz	https://api.amass.tech/api/v1 (key)	licensed; raw responses not committed	05, 06
 ClawBio rnaseq-de	pseudobulk DE wrapper around PyDESeq2	commit 45498629	https://github.com/ClawBio/ClawBio	MIT	11
