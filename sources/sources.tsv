@@ -11,3 +11,5 @@ manual_drug_target_curation.tsv	targets of 25 trial drugs absent from DrugCore	2
 approved_crohns_drugs.tsv	drugs approved for Crohn's and their designed target	2026-11-28, unverified	sources/	own work	06
 known_negative_trials.tsv	Crohn's drugs with completed negative trials	2026-11-28, unverified	sources/	own work	06
 approved_uc_drugs.tsv	drugs approved for ulcerative colitis and their designed target	2026-11-28, unverified	sources/	own work	06
+open_targets_26.09_associations.tsv.gz	snapshot of step 01 output: all IBD, Crohn's disease and ulcerative colitis associations	Open Targets 26.09, pulled 2026-11-28	sources/	CC0	00, 13
+open_targets_26.09_by_source.tsv.gz	snapshot of step 03 output: scores per evidence source	Open Targets 26.09, pulled 2026-11-28	sources/	CC0	00, 13

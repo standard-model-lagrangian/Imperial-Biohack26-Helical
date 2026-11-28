@@ -2,7 +2,7 @@
 
 Rank Crohn's disease targets from the public record: clinical trials first, then curated and GWAS genetics, then the Open Targets ranking. The single-cell atlas scopes every gene and verifies the genetic and Open Targets ones.
 
-Run: `pipeline/run.sh` (all steps) or `pipeline/run.sh 13 14`. Inputs and versions: `sources/sources.tsv`.
+Run: `pipeline/run.sh` (all steps, needs the atlas and API access) or `pipeline/run.sh 00 14` (rebuilds the top 100 from the committed tables alone). Inputs and versions: `sources/sources.tsv`. Rationale: `RATIONALE.md`.
 
 ## Pipeline in brief
 

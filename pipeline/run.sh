@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: pipeline/run.sh [step ...]   (default: all). Work dir: $WORK (default ./work, untracked).
+# Usage: pipeline/run.sh [step ...]   (default: 01-15; 00 restores committed snapshots). Work dir: $WORK (default ./work, untracked).
 # Needs: work/data/atlas.h5ad, work/papers/41588_2026_2634_MOESM5_ESM.xlsx, AMASS_API_KEY (step 05), a ClawBio checkout (step 11).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; P="$ROOT/pipeline"; W="${WORK:-$ROOT/work}"
@@ -9,6 +9,11 @@ cd "$W"; cp "$ROOT"/sources/*.tsv tables/
 get() { [ -f "$2" ] || curl -sSL -o "$2" "$1"; }
 step() {
   case "$1" in
+    00) # restore committed snapshots, so later steps run without the APIs or the atlas (00 14 reproduces the list)
+        gzip -dc "$ROOT/sources/open_targets_26.09_associations.tsv.gz" > tables/candidates_open_targets.tsv
+        gzip -dc "$ROOT/sources/open_targets_26.09_by_source.tsv.gz" > tables/causal_evidence.tsv
+        gzip -dc "$ROOT/results/master_candidates.tsv.gz" > tables/master_candidates.tsv
+        cp "$ROOT"/results/{de_stability,crohns_clinical_targets,uc_clinical_targets}.tsv tables/ ;;
     01) python3 "$P/01_open_targets.py" raw tables ;;
     02) get https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt raw/hgnc/hgnc_complete_set.txt
         get https://www.tau.ac.il/~elieis/HKG/HK_genes.txt raw/hk/HK_genes.txt
