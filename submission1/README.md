@@ -2,6 +2,8 @@
 
 File to submit: [submission1_top100.csv](submission1_top100.csv) (`rank,gene`, 100 HGNC symbols). Per-gene evidence: [submission1_evidence.tsv](submission1_evidence.tsv).
 
+For the alternative ranking with Leif’s 61 fixed picks and Frederick’s DE for the last 39, start with the [last-39 runbook](FREDERICK_DE_LAST_39.md).
+
 Submission 1 ranks targets by public clinical, genetic and experimental evidence. Leif's literature-first list is the base. The consensus DE from Stage 05 and Szonja's analysis decides which atlas-supported Open Targets genes enter. No foundation-model (FM) or ligand–receptor (LR) score enters the ranking, so the leaderboard result measures the external-evidence approach on its own. Every gene is tagged with whether an atlas, FM or LR analysis could have surfaced it, and [probe.py](probe.py) records the expected hits under each hypothesis about the hidden list before the score arrives.
 
 ## Leif's 39 "Open Targets + atlas" genes against the consensus DE

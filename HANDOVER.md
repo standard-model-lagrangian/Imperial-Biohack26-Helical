@@ -21,6 +21,8 @@ Shared log for any agent (or person) picking up work in this folder. **Append an
   - See `results/QC_ANALYSIS_REPORT.md` for the original run summary and [the DE review](results/DE_REVIEW.md) for corrected source QC provenance, donor support and next-run priorities. Stage 03 is a cell-level marker screen. The completed [Stage 05 cohort-supported DE table](results/stage_05_donor_de/replicated.tsv) contains 333 macrophage gene–label pairs from separate donor-level fits in the two published cohorts.
 - **Submission 1 (built, not yet submitted):** [submission1/submission1_top100.csv](submission1/submission1_top100.csv). It is external-evidence-first: Leif's literature list, Szonja's evidence prior and Open Targets, filtered and ordered with the Stage 05 × PyDESeq2 consensus DE. It has no FM or LR score in the ranking. [submission1/README.md](submission1/README.md) holds the method, the pre-registered probe (expected hits under eight hidden-list hypotheses), the decision rules for submission 2 and a rationale draft.
 
+- **Frederick's DE for the last 39.** Start with the [last-39 runbook](submission1/FREDERICK_DE_LAST_39.md). The [candidate pool](submission1/leif39_candidate_pool.tsv) contains 383 eligible genes. The [39 picks](submission1/leif39_reselected.tsv) use Frederick’s cohort evidence and enrichment for ranking. The [alternative top 100](submission1/alt_leif_top100_reselected39.csv) preserves Leif's first 61 ranks.
+
 ## Files
 
 | Path | What |
@@ -149,3 +151,14 @@ Sources:
 - [submission1_top100.csv](submission1/submission1_top100.csv) is validated and ready to submit: 100 unique HGNC symbols, ranks 1–100, none of the dropped genes. The only change from before is that TRIM22 is out and CCL20 is in at rank 94. Probe expectations: OT100 65, OT300 82, curated 79.
 - The re-selection script now also writes [alt_leif_top100_reselected39.csv](submission1/alt_leif_top100_reselected39.csv), Leif's top 100 with tier 4 replaced. It is weaker on the external hypotheses (OT100 32, curated 67) and its Open Targets fill pulls in S100A8/S100A9 (calprotectin, a biomarker). Do not submit it as is.
 - Nothing committed.
+
+### 2026-11-28 — Either-cohort DE eligibility for the 39 open slots
+
+- Rebuilt the Open Targets + atlas tier using a same-sign effect within a cell type and family FDR below 0.05 in either cohort. Missing or zero effects cannot qualify a pair. Genes with opposite directions among qualifying labels are excluded. Exploratory fibroblast calls must qualify with the same direction and significant cohort in both released20 and strict10.
+- The 25 programme-coverage and 14 Open Targets picks use the existing shared enrichment terms. For programme picks the weight remains 60% scaled Open Targets and 40% DE. Each eligible label gets 0.6 DE support, plus 0.2 for both cohorts clearing FDR and 0.2 for same-label, same-direction Szonja support. The best label sets the gene's DE weight. The consensus columns retain their historical submission 1 definitions.
+- Verified all 464 supporting label records for 383 candidates against the original fits and checked all 100 ranks against Leif's fixed 61 plus the new tail. Twelve of the 39 qualify solely through Replication FDR, and 18 qualify in both cohorts in at least one label. Eleven are absent from Szonja's relaxed list in the matching direction. The programme table is the original enrichment comparison at 269edb5. The open task is to score proposed perturbations in their supported cell types.
+
+### 2026-11-28 — Frederick-only DE ranking for the 39
+
+- Removed PyDESeq2 and shared-term weighting from the selector. It uses the same either-cohort screen and ranks with Frederick’s cohort significance, Frederick’s archived enrichment, and the existing Open Targets evidence. The local enrichment snapshot includes significant Frederick-only terms from the archived run.
+- Added the [last-39 runbook](submission1/FREDERICK_DE_LAST_39.md) and linked it from the repo README. The 383 candidates produce 39 baseline picks, including 24 with both-cohort significance in at least one cell label and nine qualifying through Replication alone. Follow-on model scores are a separate step.
