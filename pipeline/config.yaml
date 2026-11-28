@@ -143,6 +143,28 @@ rank:
   tier_caps: {A: 100, B: 100, C: 15, D: 15, E: 10}
   ensure_coverage: true          # swap in the best eligible gene for any uncovered IBD programme
   coverage_tiers: [A, B, C, D]   # only these tiers may be swapped in
+  programme_cap: 15              # at most this many genes from any one programme (stops cytokine/JAK crowding)
+  # Per-cell-type quotas, so both focus cell types are represented. A gene counts for a group if it
+  # has replicated DE or model support in one of the group's labels, or has prior evidence and is
+  # most specific to that group among the focus labels.
+  cell_groups:
+    fibroblast:
+      labels: [Fibroblasts]
+      min_genes: 15
+    myeloid:
+      labels: [Macrophages CD163-lo, Macrophages CD163-hi, Macrophages ITGA4+, Macrophages CCL3/4+ CXCL9/10+, Monocytes S100A8/9+, Monocytes SOD2+]
+      min_genes: 30
+
+# Pathway enrichment of the final list (functional score check), using Enrichr gene-set libraries.
+enrichment:
+  url: https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=
+  libraries: [Reactome_2022, GO_Biological_Process_2023, KEGG_2021_Human]
+  fdr: 0.05
+  min_size: 5
+  max_size: 500
+  ibd_keywords: [interleukin, cytokine, tumor necrosis, tnf, jak, stat, interferon, integrin, chemokine,
+                 toll, nod, inflammasome, antigen, collagen, extracellular matrix, tgf, fibro, wound,
+                 leukocyte, lymphocyte, t cell, macrophage, myeloid, inflammatory, immune, nf-kappa]
 
 # IBD biology programmes for the coverage check (functional score). Curated, edit freely.
 programmes:

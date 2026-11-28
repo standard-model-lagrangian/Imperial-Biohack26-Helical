@@ -16,9 +16,20 @@ Implements [PIPELINE.md](../PIPELINE.md) (model layer) and steps 2–10 of [PLAN
 | `s11_scgpt.py` | scGPT embeddings with hooks A, C, D, E, F | **GPU** | `emb/scgpt/` |
 | `s12_mcp_fallback.py` | Build files for the Helical MCP / import its embeddings | CPU | `mcp/` |
 | `s20_score.py` | Disease axis, go/no-go, null margin, identity, positives, bootstrap, linear baseline | CPU | `scores/` |
-| `s30_combine.py` | Two-model ensemble, direction-aware druggability | CPU | `model_layer.csv` |
-| `s40_rank.py` | Evidence tiers, strict filters, programme coverage, submission | CPU | `ranking_full.csv`, `submission/top100.csv` |
-| `s41_evaluate.py` | Offline evaluation vs held-out clinical targets and the DE baseline | CPU | `evaluation.csv` |
+| `s30_combine.py` | Two-model ensemble, direction-aware druggability | CPU | `model_layer.csv`, `model_by_label.csv` |
+| `s40_rank.py` | Evidence tiers, strict filters, programme cap, fibroblast/myeloid quotas, programme coverage, model-contribution report, submission | CPU | `ranking_full.csv`, `submission/top100.csv`, `submission/balance.json`, `submission/model_contribution.json` |
+| `s41_evaluate.py` | Offline evaluation vs held-out clinical targets and the DE baseline: hit recovery and balance per variant | CPU | `evaluation.csv` |
+| `s42_enrichment.py` | Reactome / GO / KEGG over-representation of the submission vs the DE baseline (functional score check) | Internet | `enrichment/` |
+
+### Balancing hit recovery against biology
+
+`s40` stops the list from being only well-known immune targets:
+- **Programme cap** (`rank.programme_cap`, 15): no single IBD programme, such as JAK-STAT, can fill the list.
+- **Cell-type quotas** (`rank.cell_groups`): at least 15 fibroblast-supported and 30 myeloid-supported genes.
+- **Coverage swaps**: every curated programme with an eligible gene gets one.
+- **Model-contribution report**: what the model layer added, removed and moved, for the rationale.
+
+Check the trade-off in `evaluation.csv` (hits vs balance per variant) and `enrichment/enrichment_summary.json` (breadth of pathways) before choosing a submission.
 
 All parameters are in `config.yaml`.
 

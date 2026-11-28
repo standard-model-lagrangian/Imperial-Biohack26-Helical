@@ -27,6 +27,7 @@ score() {
   python s30_combine.py
   python s40_rank.py
   python s41_evaluate.py
+  python s42_enrichment.py || echo "enrichment failed (needs internet for Enrichr libraries)"
 }
 
 case "$MODE" in

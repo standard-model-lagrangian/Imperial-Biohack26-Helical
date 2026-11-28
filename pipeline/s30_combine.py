@@ -82,17 +82,20 @@ def main(argv=None):
     df["z_combined"] = comb
     df["flag"] = flag
 
-    best = df.sort_values("z_combined", ascending=False).drop_duplicates("target_gene").copy()
-    best["direction"] = np.where(best["edit_type"] == "OE", "activate", "inhibit")
-
+    # Direction-aware druggability, per edit
+    df["direction"] = np.where(df["edit_type"] == "OE", "activate", "inhibit")
     gt = pd.read_csv(out_dir(cfg) / "gene_table.csv").set_index("symbol")
     tg = pd.read_csv(out_dir(cfg, "opentargets") / "targets.csv").set_index("ensembl_id")
-    ens = best["target_gene"].map(gt["ensembl_id"])
-    ab = ens.map(tg["tract_ab"]).fillna(False).astype(bool)
-    mult = np.where(best["direction"] == "activate", 0.5, 1.0) * np.where((best["direction"] == "activate") & ~ab, 0.5, 1.0)
-    best["druggability_mult"] = mult
-    best["model_score"] = best["z_combined"].clip(lower=0) * mult
-    best = best.rename(columns={"target_gene": "gene"}).sort_values("model_score", ascending=False)
+    ab = df["target_gene"].map(gt["ensembl_id"]).map(tg["tract_ab"]).fillna(False).astype(bool)
+    act = df["direction"] == "activate"
+    df["druggability_mult"] = np.where(act, 0.5, 1.0) * np.where(act & ~ab, 0.5, 1.0)
+    df["model_score"] = df["z_combined"].clip(lower=0) * df["druggability_mult"]
+    df = df.rename(columns={"target_gene": "gene"}).sort_values("model_score", ascending=False)
+
+    # Best edit per gene and cell type (used for the per-cell-type quotas in s40) ...
+    df.drop_duplicates(["label", "gene"]).to_csv(out_dir(cfg) / "model_by_label.csv", index=False)
+    # ... and best edit per gene overall
+    best = df.drop_duplicates("gene")
     best.to_csv(out_dir(cfg) / "model_layer.csv", index=False)
     log.info("model layer: %d genes, %d with model_score > 2; flags %s", len(best),
              (best["model_score"] > 2).sum(), best["flag"].value_counts().to_dict())
