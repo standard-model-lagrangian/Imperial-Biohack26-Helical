@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Run the pipeline end to end. From the repo root:
+#   bash pipeline/run_pipeline.sh            # everything
+#   bash pipeline/run_pipeline.sh cpu        # stages that need no GPU (s00-s05)
+#   bash pipeline/run_pipeline.sh smoke      # tiny GPU test on one label
+#   bash pipeline/run_pipeline.sh gpu        # model runs only (s10, s11)
+#   bash pipeline/run_pipeline.sh score      # scoring, combining, ranking, evaluation (s20-s41)
+set -euo pipefail
+cd "$(dirname "$0")"
+[ -f ../.venv/bin/activate ] && source ../.venv/bin/activate
+MODE=${1:-all}
+
+cpu() {
+  [ -f ../outputs/metacells.h5ad ] || python s00_prepare.py
+  [ -f ../outputs/de/replicated.csv ] || python s01_de.py
+  [ -f ../outputs/opentargets/targets.csv ] || python s02_opentargets.py
+  python s03_candidates.py
+  python s04_design.py
+  python s05_build_inputs.py
+}
+gpu() {
+  python s10_geneformer.py
+  python s11_scgpt.py || echo "scGPT run failed; continuing with Geneformer only"
+}
+score() {
+  python s20_score.py
+  python s30_combine.py
+  python s40_rank.py
+  python s41_evaluate.py
+}
+
+case "$MODE" in
+  cpu) cpu ;;
+  smoke) python s10_geneformer.py --smoke; python s11_scgpt.py --smoke ;;
+  gpu) gpu ;;
+  score) score ;;
+  all) cpu; gpu; score ;;
+  *) echo "unknown mode $MODE"; exit 1 ;;
+esac

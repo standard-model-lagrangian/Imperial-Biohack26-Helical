@@ -1,0 +1,66 @@
+"""PLAN step 8: offline evaluation before spending a submission.
+
+Held-out set: Open Targets genes with a clinical datatype score >= evaluate.holdout_min_clinical
+(drug targets with clinical precedence in IBD or Crohn's). Variants that must not see that
+evidence use only the non-clinical Open Targets datatypes as prior.
+
+Variants:
+  de_baseline      plain DE ranking (our copy of the leaderboard baseline)
+  data_only        prior (no clinical) + DE + specificity, no model
+  data_plus_model  prior (no clinical) + DE + specificity + model
+  full             all evidence (sees the clinical datatype: circular, shown for reference)
+
+Metrics on the top 100: hits, recall, precision, AP@100, hits in top 20, programmes covered.
+Output: outputs/evaluation.csv
+"""
+from __future__ import annotations
+
+import argparse
+
+import numpy as np
+import pandas as pd
+
+from common import get_logger, load_config, out_dir
+from s40_rank import evidence_table, rank
+
+log = get_logger("s41")
+NON_CLINICAL = ["genetic_association", "genetic_literature", "animal_model", "literature",
+                "rna_expression", "somatic_mutation", "affected_pathway", "known_drug"]
+
+
+def metrics(genes: list[str], holdout: set[str], progs: dict) -> dict:
+    top = genes[:100]
+    hits = np.array([g in holdout for g in top])
+    prec_at = np.cumsum(hits) / np.arange(1, len(top) + 1)
+    ap = float((prec_at * hits).sum() / max(min(len(holdout), 100), 1))
+    return {"n": len(top), "hits": int(hits.sum()), "recall": hits.sum() / max(len(holdout), 1),
+            "precision": hits.mean() if len(top) else 0.0, "ap@100": ap, "hits_top20": int(hits[:20].sum()),
+            "programmes_covered": sum(any(g in top for g in m) for m in progs.values())}
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser()
+    p.add_argument("--config")
+    args = p.parse_args(argv)
+    cfg = load_config(args.config)
+    t_all = evidence_table(cfg)
+    holdout = set(t_all.index[t_all["clinical"] >= cfg["evaluate"]["holdout_min_clinical"]])
+    log.info("held-out clinical targets: %d", len(holdout))
+    progs = cfg["programmes"]
+    res = {}
+
+    base = pd.read_csv(out_dir(cfg, "de") / "baseline_ranking.csv")
+    res["de_baseline"] = metrics(list(base["gene"]), holdout, progs)
+    for name, kw in [("data_only", dict(prior_types=NON_CLINICAL, use_model=False)),
+                     ("data_plus_model", dict(prior_types=NON_CLINICAL, use_model=True)),
+                     ("full", dict())]:
+        t = evidence_table(cfg, **kw)
+        _, _, final = rank(cfg, t)
+        res[name] = metrics(list(final.index), holdout, progs)
+    df = pd.DataFrame(res).T
+    df.to_csv(out_dir(cfg) / "evaluation.csv")
+    log.info("\n%s", df.to_string())
+
+
+if __name__ == "__main__":
+    main()

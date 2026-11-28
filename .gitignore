@@ -1,2 +1,11 @@
 # Large data files (not committed)
 *.h5ad
+
+# Local MCP server config
+.mcp.json
+
+# Python environment, model downloads and pipeline outputs
+.venv/
+.cache/
+outputs/
+__pycache__/

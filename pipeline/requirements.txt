@@ -1,0 +1,13 @@
+# CPU stages (s00-s05, s20-s41). Python 3.11.
+numpy
+scipy
+pandas
+anndata
+scanpy
+h5py
+scikit-learn
+pydeseq2>=0.5
+pyyaml
+requests
+huggingface_hub
+decoupler          # PROGENy pathway weights for drug-like edits (optional; needs internet)
