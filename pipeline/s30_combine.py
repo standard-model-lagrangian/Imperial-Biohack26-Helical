@@ -76,7 +76,7 @@ def main(argv=None):
 
     parts = []
     for m in models:
-        df = pd.read_csv(sd / f"{m}.csv")
+        df = pd.read_csv(sd / f"{m}.csv", keep_default_na=False, na_values=[""])
         df = df[df["role"].isin(["candidate", "positive"])].copy()
         w = model_weights(cfg, m)
         df["w"] = df["label"].map(w).fillna(0.0)

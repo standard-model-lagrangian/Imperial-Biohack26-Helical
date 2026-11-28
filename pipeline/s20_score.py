@@ -75,7 +75,7 @@ def linear_baseline(cfg, inp, ed, gap, axis_fn_scores):
 def score_model(model: str, cfg: dict) -> tuple[pd.DataFrame, dict]:
     s = cfg["score"]
     rng = np.random.default_rng(s["seed"])
-    edits_all = pd.read_csv(out_dir(cfg, "design") / "edits.csv")
+    edits_all = pd.read_csv(out_dir(cfg, "design") / "edits.csv", keep_default_na=False, na_values=[""])  # role "null" must stay a string
     labels = [lb for lb in cfg["focus_labels"] if (out_dir(cfg, "emb", model) / f"pert_{slug(lb)}.npz").exists()]
     cents = label_centroids(model, cfg, labels)
     rows, qc = [], {}

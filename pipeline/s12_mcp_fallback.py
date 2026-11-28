@@ -29,7 +29,7 @@ def build(cfg, label, max_edits):
     X = np.asarray(sp.csr_matrix(a.X).todense(), dtype=np.float32)
     tot = a.obs["orig_total"].values.astype(np.float64)
     ci = np.where(a.obs["state"] == "control")[0]
-    ed = pd.read_csv(out_dir(cfg, "design") / "edits.csv")
+    ed = pd.read_csv(out_dir(cfg, "design") / "edits.csv", keep_default_na=False, na_values=[""])
     ed = ed[ed["label"] == label]
     ed = pd.concat([ed[ed["role"].isin(["null", "set_null"])],
                     ed[~ed["role"].isin(["null", "set_null"])]]).head(max_edits)

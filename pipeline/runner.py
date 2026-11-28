@@ -41,7 +41,7 @@ def _dense(a):
 
 def run(encoder: Encoder, cfg: dict, layers: list[int], labels=None, smoke: bool = False):
     labels = labels or cfg["focus_labels"]
-    edits_all = pd.read_csv(out_dir(cfg, "design") / "edits.csv")
+    edits_all = pd.read_csv(out_dir(cfg, "design") / "edits.csv", keep_default_na=False, na_values=[""])  # role "null" must stay a string
     programs = json.load(open(out_dir(cfg) / "program_genes.json"))
     od = out_dir(cfg, "emb", encoder.name)
 
