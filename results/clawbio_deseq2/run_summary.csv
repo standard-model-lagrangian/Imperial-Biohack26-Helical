@@ -1,0 +1,61 @@
+group,contrast,scope,n_test,n_ref,n_parameters,residual_df,sparse_comparison,sparse_reason,ranking_eligible,primary_group,status,design,dropped_covariates,n_genes,n_sig,n_up,n_down,lfc_shrunk
+Fibroblasts,CD_inflamed_vs_Healthy,Discovery,22,50,10.0,62.0,False,,True,True,cached,,,,,,,
+Fibroblasts,CD_inflamed_vs_Healthy,Replication,26,54,10.0,70.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,7498.0,110.0,88.0,22.0,True
+Fibroblasts,CD_inflamed_vs_Healthy,combined,48,104,11.0,141.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,7447.0,570.0,332.0,238.0,True
+Fibroblasts,CD_uninflamed_vs_Healthy,Discovery,21,50,10.0,61.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,7777.0,24.0,8.0,16.0,True
+Fibroblasts,CD_uninflamed_vs_Healthy,Replication,14,54,10.0,58.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,8981.0,0.0,0.0,0.0,True
+Fibroblasts,CD_uninflamed_vs_Healthy,combined,35,104,11.0,128.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,8122.0,15.0,11.0,4.0,True
+Macrophages CCL3/4+ CXCL9/10+,CD_inflamed_vs_Healthy,Discovery,12,2,,,,,,,skipped_min_donors,,,,,,,
+Macrophages CCL3/4+ CXCL9/10+,CD_inflamed_vs_Healthy,Replication,14,4,,,,,,,skipped_min_donors,,,,,,,
+Macrophages CCL3/4+ CXCL9/10+,CD_inflamed_vs_Healthy,combined,26,6,10.0,22.0,True,low_donor_count,False,False,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,9660.0,113.0,80.0,33.0,True
+Macrophages CCL3/4+ CXCL9/10+,CD_uninflamed_vs_Healthy,Discovery,3,2,,,,,,,skipped_min_donors,,,,,,,
+Macrophages CCL3/4+ CXCL9/10+,CD_uninflamed_vs_Healthy,Replication,2,4,,,,,,,skipped_min_donors,,,,,,,
+Macrophages CCL3/4+ CXCL9/10+,CD_uninflamed_vs_Healthy,combined,5,6,9.0,2.0,True,low_donor_count;low_residual_df,False,False,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,5485.0,5.0,4.0,1.0,True
+Macrophages CD163-hi,CD_inflamed_vs_Healthy,Discovery,25,72,10.0,87.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,9800.0,1144.0,582.0,562.0,True
+Macrophages CD163-hi,CD_inflamed_vs_Healthy,Replication,32,76,10.0,98.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,9916.0,1369.0,793.0,576.0,True
+Macrophages CD163-hi,CD_inflamed_vs_Healthy,combined,57,148,11.0,194.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,9825.0,2890.0,1606.0,1284.0,True
+Macrophages CD163-hi,CD_uninflamed_vs_Healthy,Discovery,26,72,10.0,88.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,10039.0,31.0,22.0,9.0,True
+Macrophages CD163-hi,CD_uninflamed_vs_Healthy,Replication,15,76,10.0,81.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,10525.0,39.0,29.0,10.0,True
+Macrophages CD163-hi,CD_uninflamed_vs_Healthy,combined,41,148,11.0,178.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,10185.0,162.0,101.0,61.0,True
+Macrophages CD163-lo,CD_inflamed_vs_Healthy,Discovery,25,90,10.0,105.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,3295.0,273.0,155.0,118.0,True
+Macrophages CD163-lo,CD_inflamed_vs_Healthy,Replication,35,87,10.0,112.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,3303.0,210.0,140.0,70.0,True
+Macrophages CD163-lo,CD_inflamed_vs_Healthy,combined,60,177,11.0,226.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,3329.0,581.0,417.0,164.0,True
+Macrophages CD163-lo,CD_uninflamed_vs_Healthy,Discovery,27,90,10.0,107.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,3133.0,44.0,9.0,35.0,True
+Macrophages CD163-lo,CD_uninflamed_vs_Healthy,Replication,18,87,10.0,95.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,3514.0,1.0,0.0,1.0,True
+Macrophages CD163-lo,CD_uninflamed_vs_Healthy,combined,45,177,11.0,211.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,3261.0,0.0,0.0,0.0,True
+Macrophages ITGA4+,CD_inflamed_vs_Healthy,Discovery,26,43,10.0,59.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,9850.0,356.0,158.0,198.0,True
+Macrophages ITGA4+,CD_inflamed_vs_Healthy,Replication,34,50,10.0,74.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,10019.0,501.0,269.0,232.0,True
+Macrophages ITGA4+,CD_inflamed_vs_Healthy,combined,60,93,11.0,142.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,9917.0,1675.0,768.0,907.0,True
+Macrophages ITGA4+,CD_uninflamed_vs_Healthy,Discovery,26,43,10.0,59.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,8898.0,24.0,13.0,11.0,True
+Macrophages ITGA4+,CD_uninflamed_vs_Healthy,Replication,16,50,10.0,56.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,9988.0,0.0,0.0,0.0,True
+Macrophages ITGA4+,CD_uninflamed_vs_Healthy,combined,42,93,11.0,124.0,False,,True,True,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,9353.0,9.0,6.0,3.0,True
+Monocytes S100A8/9+,CD_inflamed_vs_Healthy,Discovery,20,3,,,,,,,skipped_min_donors,,,,,,,
+Monocytes S100A8/9+,CD_inflamed_vs_Healthy,Replication,23,6,9.0,20.0,True,low_donor_count,False,False,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,4646.0,35.0,27.0,8.0,True
+Monocytes S100A8/9+,CD_inflamed_vs_Healthy,combined,43,9,10.0,42.0,True,low_donor_count,False,False,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,4347.0,36.0,19.0,17.0,True
+Monocytes S100A8/9+,CD_uninflamed_vs_Healthy,Discovery,9,3,,,,,,,skipped_min_donors,,,,,,,
+Monocytes S100A8/9+,CD_uninflamed_vs_Healthy,Replication,4,6,,,,,,,skipped_min_donors,,,,,,,
+Monocytes S100A8/9+,CD_uninflamed_vs_Healthy,combined,13,9,10.0,12.0,True,low_donor_count,False,False,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,1514.0,0.0,0.0,0.0,True
+Monocytes SOD2+,CD_inflamed_vs_Healthy,Discovery,6,2,,,,,,,skipped_min_donors,,,,,,,
+Monocytes SOD2+,CD_inflamed_vs_Healthy,Replication,13,2,,,,,,,skipped_min_donors,,,,,,,
+Monocytes SOD2+,CD_inflamed_vs_Healthy,combined,19,4,,,,,,,skipped_min_donors,,,,,,,
+Monocytes SOD2+,CD_uninflamed_vs_Healthy,Discovery,3,2,,,,,,,skipped_min_donors,,,,,,,
+Monocytes SOD2+,CD_uninflamed_vs_Healthy,Replication,2,2,,,,,,,skipped_min_donors,,,,,,,
+Monocytes SOD2+,CD_uninflamed_vs_Healthy,combined,5,4,,,,,,,skipped_min_donors,,,,,,,
+Macrophages_all,CD_inflamed_vs_Healthy,Discovery,29,109,10.0,128.0,False,,True,False,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,11741.0,2983.0,1025.0,1958.0,True
+Macrophages_all,CD_inflamed_vs_Healthy,Replication,35,113,10.0,138.0,False,,True,False,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,11887.0,2573.0,1188.0,1385.0,True
+Macrophages_all,CD_inflamed_vs_Healthy,combined,64,222,11.0,275.0,False,,True,False,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,11853.0,5073.0,1801.0,3272.0,True
+Macrophages_all,CD_uninflamed_vs_Healthy,Discovery,28,109,10.0,127.0,False,,True,False,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,11497.0,114.0,62.0,52.0,True
+Macrophages_all,CD_uninflamed_vs_Healthy,Replication,19,113,10.0,122.0,False,,True,False,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,11922.0,4.0,2.0,2.0,True
+Macrophages_all,CD_uninflamed_vs_Healthy,combined,47,222,11.0,258.0,False,,True,False,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,11639.0,138.0,65.0,73.0,True
+Monocytes_all,CD_inflamed_vs_Healthy,Discovery,20,3,,,,,,,skipped_min_donors,,,,,,,
+Monocytes_all,CD_inflamed_vs_Healthy,Replication,23,7,9.0,21.0,True,low_donor_count,False,False,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,4381.0,17.0,13.0,4.0,True
+Monocytes_all,CD_inflamed_vs_Healthy,combined,43,10,10.0,43.0,False,,True,False,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,4618.0,64.0,16.0,48.0,True
+Monocytes_all,CD_uninflamed_vs_Healthy,Discovery,9,3,,,,,,,skipped_min_donors,,,,,,,
+Monocytes_all,CD_uninflamed_vs_Healthy,Replication,4,7,,,,,,,skipped_min_donors,,,,,,,
+Monocytes_all,CD_uninflamed_vs_Healthy,combined,13,10,10.0,13.0,False,,True,False,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,1954.0,0.0,0.0,0.0,True
+Myeloid_all,CD_inflamed_vs_Healthy,Discovery,29,110,10.0,129.0,False,,True,False,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,11798.0,2649.0,971.0,1678.0,True
+Myeloid_all,CD_inflamed_vs_Healthy,Replication,35,113,10.0,138.0,False,,True,False,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,11996.0,1886.0,996.0,890.0,True
+Myeloid_all,CD_inflamed_vs_Healthy,combined,64,223,11.0,276.0,False,,True,False,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,11945.0,4370.0,1696.0,2674.0,True
+Myeloid_all,CD_uninflamed_vs_Healthy,Discovery,28,110,10.0,128.0,False,,True,False,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,11525.0,62.0,37.0,25.0,True
+Myeloid_all,CD_uninflamed_vs_Healthy,Replication,19,113,10.0,122.0,False,,True,False,ok,~ mean_pct_mito + mean_n_genes + sex + age_binned_10 + condition,,11953.0,11.0,8.0,3.0,True
+Myeloid_all,CD_uninflamed_vs_Healthy,combined,47,223,11.0,259.0,False,,True,False,ok,~ mean_pct_mito + mean_n_genes + cohort + sex + age_binned_10 + condition,,11670.0,127.0,76.0,51.0,True
