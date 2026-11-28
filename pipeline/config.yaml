@@ -99,6 +99,9 @@ build:
   max_reference_per_label: 300
   seed: 0
 
+runner:
+  flush_cells: 2048                  # edited cells pooled across edits per encode() call
+
 geneformer:
   repo: ctheodoris/Geneformer
   model_subdir: Geneformer-V2-104M   # check the repo if this folder name has changed
@@ -106,7 +109,7 @@ geneformer:
   input_size: 4096
   special_tokens: true               # V2 models use <cls> and <eos>; V1 (2048) models do not
   layers: [-1, -2, -3, -4]           # indices into hidden_states (-1 = last layer)
-  batch_size: 8
+  batch_size: 64                     # H100 80 GB; lower to 8 on small GPUs
   fp16: true
 
 scgpt:
@@ -114,7 +117,7 @@ scgpt:
   max_length: 1200
   n_bins: 51
   layers: [-1, -2, -3, -4]           # indices into transformer layers
-  batch_size: 32
+  batch_size: 128
   fp16: true
 
 score:

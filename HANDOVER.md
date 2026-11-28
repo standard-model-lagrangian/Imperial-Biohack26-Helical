@@ -99,3 +99,10 @@ Sources:
 - Diagram: https://claude.ai/artifact/H8Dqe8DaEx2nGXT2No7z96 · references: `REFERENCES.md` (verified against PubMed via Amass on 2026-11-28).
 - Note: this pipeline reads the raw atlas from the repo root (`config.yaml: h5ad`), not `data/`. It does its own pseudobulk DE (`s01`), independent of the Stage 05 donor DE here; comparing the two is an open task.
 - Conflicts resolved: `.gitignore` (union of both) and `CLAUDE.md` (handover rule kept first, challenge context appended).
+
+### 2026-11-28 — faster GPU stage for the next run (not yet used)
+
+- `runner.py` pools edited cells from many edits into one `encode()` call (`runner.flush_cells: 2048`) instead of one call per edit.
+- `s10_geneformer.py`: ranking/tokenising on the GPU (stable sort, same order as before), pooling on the GPU so one vector per cell is copied back, SDPA attention, batch size 8 → 64. Checked against the previous encoder on CPU: max difference 7e-6 (float rounding) for base, knockout and programme readout.
+- `s11_scgpt.py`: `<cls>` and programme-gene pooling on the GPU; batch size 32 → 128.
+- The run in progress on the H100 box uses the previous code; copy these files over only after it finishes. The scGPT change still needs a check on the GPU box (scgpt is not installed locally).

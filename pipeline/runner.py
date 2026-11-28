@@ -96,6 +96,27 @@ def run(encoder: Encoder, cfg: dict, layers: list[int], labels=None, smoke: bool
         PRG = np.repeat(P0[ci][None], n_e, axis=0).astype(np.float16)
         CHG = np.zeros((n_e, n_c), dtype=bool)
         n_pass = 0
+        # Edited cells from many edits are pooled into one encode() call (large GPU batches)
+        # instead of one call per edit; results are scattered back to (edit, control cell).
+        flush_at = int(cfg.get("runner", {}).get("flush_cells", 2048))
+        buf_X, buf_tot, buf_base, buf_where = [], [], [], []
+
+        def flush():
+            nonlocal n_pass
+            if not buf_where:
+                return
+            e, pg = encoder.encode(np.concatenate(buf_X), np.concatenate(buf_tot), [best],
+                                   prog_idx=prog_idx, base_X=np.concatenate(buf_base))
+            pos = 0
+            for k_, ch_idx in buf_where:
+                m = len(ch_idx)
+                EMB[k_, ch_idx] = e[pos: pos + m, 0].astype(np.float16)
+                PRG[k_, ch_idx] = pg[pos: pos + m, 0].astype(np.float16)
+                pos += m
+            n_pass += pos
+            buf_X.clear(); buf_tot.clear(); buf_base.clear(); buf_where.clear()
+
+        n_buf = 0
         for k, row in ed.iterrows():
             gi = np.array([var_index[g] for g in parse_genes(row["genes"]) if g in var_index], dtype=int)
             if len(gi) == 0:
@@ -104,12 +125,15 @@ def run(encoder: Encoder, cfg: dict, layers: list[int], labels=None, smoke: bool
             ch = changed_rows(Xc, Xe, gi)
             CHG[k] = ch
             if ch.any():
-                e, pg = encoder.encode(Xe[ch], totc[ch], [best], prog_idx=prog_idx, base_X=Xc[ch])
-                EMB[k, ch] = e[:, 0].astype(np.float16)
-                PRG[k, ch] = pg[:, 0].astype(np.float16)
-                n_pass += int(ch.sum())
-            if (k + 1) % 50 == 0:
+                buf_X.append(Xe[ch]); buf_tot.append(totc[ch]); buf_base.append(Xc[ch])
+                buf_where.append((k, np.where(ch)[0]))
+                n_buf += int(ch.sum())
+                if n_buf >= flush_at:
+                    flush()
+                    n_buf = 0
+            if (k + 1) % 100 == 0:
                 log.info("[%s] %s: %d / %d edits, %d forward passes", encoder.name, label, k + 1, n_e, n_pass)
+        flush()
         np.savez_compressed(od / f"pert_{slug(label)}.npz", layer=best, ids=a.obs_names.values,
                             state=a.obs["state"].values, donors=a.obs["individual_id"].astype(str).values,
                             labels=a.obs["label"].astype(str).values,

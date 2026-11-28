@@ -145,16 +145,26 @@ class ScGPTEncoder(Encoder):
             ctx = torch.autocast(device_type="cuda", enabled=True) if self.fp16 else contextlib.nullcontext()
             with torch.no_grad(), ctx:
                 self.model._encode(src, values, src_key_padding_mask=mask)
-            hs = [self._captured[li].float().cpu().numpy() for li in layer_idx]
+            # Pool on the GPU and copy back one vector per cell (not the full [B, T, d] outputs)
+            pm = torch.zeros((len(chunk), m), dtype=torch.float32, device=self.device)
+            for j, i in enumerate(chunk):
+                if progpos[i]:
+                    pm[j, progpos[i]] = 1.0
+            cnt = pm.sum(1, keepdim=True)
+            c_l, p_l = [], []
+            for li in layer_idx:
+                h = self._captured[li].float()
+                c_l.append(h[:, 0])                                       # <cls> token
+                pv = (h * pm[:, :, None]).sum(1) / cnt.clamp(min=1)       # hook F
+                p_l.append(torch.where(cnt > 0, pv, torch.full_like(pv, float("nan"))))
+            c_np = torch.stack(c_l, 1).cpu().numpy()
+            p_np = torch.stack(p_l, 1).cpu().numpy()
             if cell is None:
-                d = hs[0].shape[-1]
+                d = c_np.shape[-1]
                 cell = np.zeros((n, len(layers), d), dtype=np.float32)
                 prog = np.full((n, len(layers), d), np.nan, dtype=np.float32)
-            for j, i in enumerate(chunk):
-                for li, h in enumerate(hs):
-                    cell[i, li] = h[j, 0]                                 # <cls> token
-                    if progpos[i]:
-                        prog[i, li] = h[j, progpos[i]].mean(0)            # hook F
+            cell[chunk.start: chunk.stop] = c_np
+            prog[chunk.start: chunk.stop] = p_np
         return cell, (prog if prog_idx is not None else None)
 
 

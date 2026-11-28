@@ -55,7 +55,13 @@ class GeneformerEncoder(Encoder):
         self.cls = self.token.get("<cls>")
         self.eos = self.token.get("<eos>")
         self.special = bool(self.cfg["special_tokens"]) and self.cls is not None and self.eos is not None
-        self.model = BertModel.from_pretrained(str(model_dir), output_hidden_states=True).to(device).eval()
+        try:  # fused attention kernels (much faster at 4096 tokens); fall back if unsupported
+            self.model = BertModel.from_pretrained(str(model_dir), output_hidden_states=True,
+                                                   attn_implementation="sdpa")
+        except (TypeError, ValueError, ImportError):
+            self.model = BertModel.from_pretrained(str(model_dir), output_hidden_states=True)
+        self.model = self.model.to(device).eval()
+        log.info("attention: %s", getattr(self.model.config, "_attn_implementation", "eager"))
         self.fp16 = bool(self.cfg["fp16"]) and device.startswith("cuda")
         if self.fp16:
             self.model = self.model.half()
@@ -67,54 +73,85 @@ class GeneformerEncoder(Encoder):
         self.gene_tok = np.array([self.token[var_ensembl[i]] for i in keep], dtype=np.int64)
         self.gene_med = np.array([self.median[var_ensembl[i]] for i in keep], dtype=np.float64)
         self.col_pos = {c: j for j, c in enumerate(keep)}
+        t = self.torch
+        self.gene_tok_t = t.from_numpy(self.gene_tok).to(self.device)
+        self.gene_med_t = t.from_numpy(self.gene_med).to(self.device)
+        self.gene_cols_t = t.from_numpy(self.gene_cols).to(self.device)
         log.info("Geneformer vocabulary covers %d / %d genes", len(keep), len(var_ensembl))
 
-    def _tokenize(self, X, tot):
-        """Hook A: normalise with the unedited total; rank by median-scaled value."""
+    def _batch_tokens(self, Xb, totb, prog_mask_cols):
+        """Hooks A + B on the GPU for one batch. Normalise with the unedited total, divide by the
+        gene medians and rank with a stable descending sort (same order as numpy's stable
+        argsort of -value). Returns ids, attention mask, gene-token mask and programme mask."""
+        torch = self.torch
         L = self.cfg["input_size"] - (2 if self.special else 0)
-        norm = X[:, self.gene_cols] / tot[:, None] * 1e4 / self.gene_med[None, :]
-        seqs, orders = [], []
-        for row in norm:
-            nz = np.nonzero(row > 0)[0]
-            order = nz[np.argsort(-row[nz], kind="stable")][:L]
-            ids = self.gene_tok[order]
+        x = torch.from_numpy(Xb).to(self.device, dtype=torch.float64)[:, self.gene_cols_t]
+        tot = torch.from_numpy(totb).to(self.device, dtype=torch.float64)
+        norm = x / tot[:, None] * 1e4 / self.gene_med_t[None, :]
+        vals, order = torch.sort(norm, dim=1, descending=True, stable=True)
+        vals, order = vals[:, :L], order[:, :L]
+        valid = vals > 0
+        n_genes = valid.sum(1)
+        tok = torch.where(valid, self.gene_tok_t[order], torch.full_like(order, self.pad))
+        B = tok.shape[0]
+        if self.special:
+            ids = torch.full((B, L + 2), self.pad, dtype=torch.long, device=self.device)
+            ids[:, 0] = self.cls
+            ids[:, 1: L + 1] = tok
+            ids.scatter_(1, (n_genes + 1)[:, None], self.eos)
+            length = n_genes + 2
+            gene_pos = torch.zeros_like(ids, dtype=torch.bool)
+            gene_pos[:, 1: L + 1] = valid
+        else:
+            ids, length, gene_pos = tok, n_genes, valid
+        maxlen = int(length.max())
+        ids, gene_pos = ids[:, :maxlen], gene_pos[:, :maxlen]
+        attn = (torch.arange(maxlen, device=self.device)[None, :] < length[:, None]).long()
+        prog_pos = None
+        if prog_mask_cols is not None:
+            pm = prog_mask_cols[order] & valid                       # [B, L], same slots as `valid`
             if self.special:
-                ids = np.concatenate([[self.cls], ids, [self.eos]])
-            seqs.append(ids)
-            orders.append(order)
-        return seqs, orders
+                full = torch.zeros((B, L + 2), dtype=torch.bool, device=self.device)
+                full[:, 1: L + 1] = pm
+                prog_pos = full[:, :maxlen]
+            else:
+                prog_pos = pm[:, :maxlen]
+        return ids, attn, gene_pos, prog_pos
 
     def encode(self, X, tot, layers, prog_idx=None, base_X=None):
         torch = self.torch
-        seqs, orders = self._tokenize(X, tot)
-        off = 1 if self.special else 0
-        prog_cols = {self.col_pos[c] for c in (prog_idx if prog_idx is not None else []) if c in self.col_pos}
-        n, bs = len(seqs), self.cfg["batch_size"]
+        prog_mask_cols = None
+        if prog_idx is not None:
+            pc = [self.col_pos[c] for c in prog_idx if c in self.col_pos]
+            prog_mask_cols = torch.zeros(len(self.gene_cols), dtype=torch.bool, device=self.device)
+            if pc:
+                prog_mask_cols[torch.tensor(pc, device=self.device)] = True
+        n, bs = X.shape[0], self.cfg["batch_size"]
         cell = prog = None
         for s in range(0, n, bs):
-            chunk = range(s, min(s + bs, n))
-            maxlen = max(len(seqs[i]) for i in chunk)
-            ids = np.full((len(chunk), maxlen), self.pad, dtype=np.int64)
-            mask = np.zeros_like(ids)
-            for j, i in enumerate(chunk):
-                ids[j, : len(seqs[i])] = seqs[i]
-                mask[j, : len(seqs[i])] = 1
+            e = min(s + bs, n)
+            ids, attn, gene_pos, prog_pos = self._batch_tokens(X[s:e], tot[s:e], prog_mask_cols)
             with torch.no_grad():
-                out = self.model(input_ids=torch.from_numpy(ids).to(self.device),
-                                 attention_mask=torch.from_numpy(mask).to(self.device))
-            hs = [out.hidden_states[l].float().cpu().numpy() for l in layers]
+                out = self.model(input_ids=ids, attention_mask=attn)
+                gm = gene_pos.float()[:, :, None]
+                cells, progs = [], []
+                for l in layers:
+                    h = out.hidden_states[l].float()
+                    cells.append((h * gm).sum(1) / gm.sum(1).clamp(min=1))      # mean over gene tokens
+                    if prog_pos is not None:
+                        pmf = prog_pos.float()[:, :, None]
+                        cnt = pmf.sum(1)
+                        pv = (h * pmf).sum(1) / cnt.clamp(min=1)                 # hook F
+                        progs.append(torch.where(cnt > 0, pv, torch.full_like(pv, float("nan"))))
+                c_np = torch.stack(cells, 1).cpu().numpy()
+                p_np = torch.stack(progs, 1).cpu().numpy() if progs else None
             if cell is None:
-                d = hs[0].shape[-1]
+                d = c_np.shape[-1]
                 cell = np.zeros((n, len(layers), d), dtype=np.float32)
                 prog = np.full((n, len(layers), d), np.nan, dtype=np.float32)
-            for j, i in enumerate(chunk):
-                n_genes = len(orders[i])
-                for li, h in enumerate(hs):
-                    cell[i, li] = h[j, off: off + n_genes].mean(0)  # mean over gene tokens only
-                    if prog_cols:
-                        pos = [p + off for p, c in enumerate(orders[i]) if c in prog_cols]
-                        if pos:
-                            prog[i, li] = h[j, pos].mean(0)  # hook F
+            cell[s:e] = c_np
+            if p_np is not None:
+                prog[s:e] = p_np
         return cell, (prog if prog_idx is not None else None)
 
 
