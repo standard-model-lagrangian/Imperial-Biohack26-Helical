@@ -1,16 +1,12 @@
-# Drugs whose Crohn's trials completed without showing efficacy (no stop reason in the registry). Assistant's knowledge: verify before citing.
-drug	note	confidence
-BRODALUMAB	phase 2 stopped early, disease worsening	high
-ABATACEPT	phase 3 negative in CD and UC	high
-ANDECALIXIMAB	phase 2 negative	high
-ELDELUMAB	phase 2a missed primary endpoint	medium
-ALICAFORSEN	phase 3 negative	high
-SARGRAMOSTIM	phase 3 negative	medium
-SEMAPIMOD	phase 2 negative	high
-DORAMAPIMOD	phase 2 negative	high
-APILIMOD	phase 2 negative	high
-APILIMOD MESYLATE	phase 2 negative	high
-GSK-1070806	phase 2 negative	medium
-OPRELVEKIN	phase 2 negative	medium
-AMISELIMOD	phase 2a negative	medium
-AMISELIMOD HYDROCHLORIDE	phase 2a negative	medium
+# Drugs whose IBD trials completed without showing efficacy. Each row checked against the published result (Amass BiomedCore, 2026-11-28).
+drug	note	pmid
+BRODALUMAB	Crohn's phase 2: worsening disease, no efficacy	27481309
+ABATACEPT	not efficacious in Crohn's or UC	22504093
+ALICAFORSEN	Crohn's: failed all primary outcomes	17296530
+SEMAPIMOD	Crohn's: ineffective at tested doses	20551461
+APILIMOD	Crohn's: no efficacy over placebo	19918967
+APILIMOD MESYLATE	Crohn's: no efficacy over placebo	19918967
+AMISELIMOD	Crohn's phase 2: not superior to placebo	34758080
+AMISELIMOD HYDROCHLORIDE	Crohn's phase 2: not superior to placebo	34758080
+ANDECALIXIMAB	UC: no remission or response; Crohn's result not retrieved	29767728
+SPESOLIMAB	efficacy endpoints not met; sponsor ended Crohn's development	35861588

@@ -1,0 +1,217 @@
+gene	drug	action	max_stage_any_indication	ibd_phase2_3_trials	crohns_trials	uc_trials	completed	active	stopped	stop_reasons	result_pmids
+ITGA4	NATALIZUMAB	INHIBITOR	APPROVAL	5	5	0	5	0	0		12510039;17484865;11929387;16267322
+ITGA4	VEDOLIZUMAB	INHIBITOR	APPROVAL	45	22	33	18	17	7	Limited time for enrollment of required number of subjects | Study Withdrawn by Sponsor prior to Enrollment. | The study has been terminated based on Sponsor decision. This decision is not related to any safety concerns associated with the investigati | The trial was terminated secondary to a business decision, the original scientific question rendered moot by the external scientific communi | insufficient enrollment	25341118;23591599;32060515;28333288
+ITGA4	ABRILUMAB	INHIBITOR	PHASE2	3	1	2	3	0	0		30472236
+IL12B	USTEKINUMAB	INHIBITOR	APPROVAL	25	21	9	16	7	2	Company decision | Sponsor Decision.	38310565;32964215;31816446;33105016
+IL12B	BRIAKINUMAB	INHIBITOR	APPROVAL	1	1	0	0	0	1		25989338
+IL12B	GUSELKUMAB	INHIBITOR	APPROVAL	18	12	7	2	15	1	Janssen made an internal business decision to discontinue the PROGRESS study. This decision is not related to any efficacy or safety concern	41545605
+IL12B	BRAZIKUMAB	INHIBITOR	PHASE3	6	4	2	1	0	5	Strategic decision to discontinue the development of brazikumab in inflammatory bowel disease. | Study was terminated for business reasons; not due to safety or efficacy concerns.	
+IL12B	MIRIKIZUMAB	INHIBITOR	APPROVAL	21	9	15	8	12	1	The trial was terminated secondary to a business decision, the original scientific question rendered moot by the external scientific communi	39581202;38797892;40804779;41270771
+IL12B	RISANKIZUMAB	INHIBITOR	APPROVAL	18	13	7	6	12	0		39037800;35644154;28411872;33105016
+ITGB7	NATALIZUMAB	INHIBITOR	APPROVAL	5	5	0	5	0	0		12510039;17484865;11929387;16267322
+ITGB7	ETROLIZUMAB	ANTAGONIST	PHASE3	11	2	9	9	0	2	The study was terminated due to program discontinuation, based on mixed efficacy results in the parent studies. There were no safety concern	36240801;34849918;34798039;34798038
+ITGB7	VEDOLIZUMAB	INHIBITOR	APPROVAL	45	22	33	18	17	7	Limited time for enrollment of required number of subjects | Study Withdrawn by Sponsor prior to Enrollment. | The study has been terminated based on Sponsor decision. This decision is not related to any safety concerns associated with the investigati | The trial was terminated secondary to a business decision, the original scientific question rendered moot by the external scientific communi | insufficient enrollment	25341118;23591599;32060515;28333288
+ITGB7	ABRILUMAB	INHIBITOR	PHASE2	3	1	2	3	0	0		30472236
+IL23A	USTEKINUMAB	INHIBITOR	APPROVAL	25	21	9	16	7	2	Company decision | Sponsor Decision.	38310565;32964215;31816446;33105016
+IL23A	BRIAKINUMAB	INHIBITOR	APPROVAL	1	1	0	0	0	1		25989338
+IL23A	GUSELKUMAB	INHIBITOR	APPROVAL	18	12	7	2	15	1	Janssen made an internal business decision to discontinue the PROGRESS study. This decision is not related to any efficacy or safety concern	41545605
+IL23A	BRAZIKUMAB	INHIBITOR	PHASE3	6	4	2	1	0	5	Strategic decision to discontinue the development of brazikumab in inflammatory bowel disease. | Study was terminated for business reasons; not due to safety or efficacy concerns.	
+IL23A	MIRIKIZUMAB	INHIBITOR	APPROVAL	21	9	15	8	12	1	The trial was terminated secondary to a business decision, the original scientific question rendered moot by the external scientific communi	39581202;38797892;40804779;41270771
+IL23A	RISANKIZUMAB	INHIBITOR	APPROVAL	18	13	7	6	12	0		39037800;35644154;28411872;33105016
+TNF	ETANERCEPT	INHIBITOR	APPROVAL	1	0	1	0	0	0		11569676;11677200;11458980
+TNF	ADALIMUMAB	INHIBITOR	APPROVAL	58	36	20	38	6	7	Not enough patient population according to selection criteria to complete the study | Sponsor Decision. | Sponsor decision | Strategic decision to discontinue the development of brazikumab in inflammatory bowel disease. | Unable to achieve recruitment target. | slow recruitment	27883215;22062358;17373917;38985232
+TNF	INFLIXIMAB	INHIBITOR	APPROVAL	52	25	25	22	12	9	Difficulty in recruiting subjects who meet the inclusion/exclusion criteria | Due to poor patient recruitment, a decision was made to terminate this trial. | Due to slow recruitment the study was stopped prematurely. | Infusion reactions during re-induction cycles after a period of no treatment in another study \[P04563, NCT0358670\] | Study Withdrawn by Sponsor prior to Enrollment. | Study is terminated as per Sponsor's Decision. | This was the Pilot study. The larger, confirmatory study has started	16339095;20386321;15638236;25219835
+TNF	CERTOLIZUMAB PEGOL	INHIBITOR	APPROVAL	21	20	1	14	0	6	Recruitment was stopped early due to slow enrolment of this population. With no safety concerns, the study continued normally for subjects a | Sponsor decision | Study was terminated early because of slow recruitment | higher than projected discontinuation rate during Maintenance Phase	17634458;17634459;16143120;20451663
+TNF	GOLIMUMAB	INHIBITOR	APPROVAL	10	1	9	6	3	1	Protocol was cancelled by company based on overall efficacy, no safety concern	29917070;23735746;23770005;29982631
+JAK1	MOMELOTINIB	INHIBITOR	APPROVAL	1	0	1	0	1	0		
+JAK1	TOFACITINIB CITRATE	INHIBITOR	APPROVAL	7	1	6	0	2	0		
+JAK1	TOFACITINIB	INHIBITOR	APPROVAL	31	6	26	13	8	1	sponsor decision, due to low recruitment rate	28467869;22894574;35792493;38813808
+JAK1	PEFICITINIB	INHIBITOR	APPROVAL	1	0	1	1	0	0		29917064
+JAK1	FILGOTINIB	INHIBITOR	APPROVAL	24	13	12	6	4	4	Early Termination for Reasons other than Safety | development program for filgotinib for participants with Crohn's disease has been stopped | the planned number of participants needed to ensure adequate precision in the estimations and to draw meaningful conclusions was unlikely to	34090625;39637881;27988142;39452892
+JAK1	ITACITINIB	INHIBITOR	PHASE3	2	0	2	0	0	1	Study withdrawn due to lack of recruitment. No patients enrolled. No safety concerns.	
+JAK1	UPADACITINIB	INHIBITOR	APPROVAL	23	12	11	8	9	0		41264726;32044319;37224198;35644166
+JAK1	BREPOCITINIB	INHIBITOR	APPROVAL	2	1	1	2	0	0		36623678
+JAK1	FILGOTINIB MALEATE	INHIBITOR	APPROVAL	13	7	7	5	1	2	development program for filgotinib for participants with Crohn's disease has been stopped | the planned number of participants needed to ensure adequate precision in the estimations and to draw meaningful conclusions was unlikely to	
+JAK1	IZENCITINIB	INHIBITOR	PHASE2/PHASE3	5	2	3	0	0	4	Sponsor discontinued placebo. Unable to meet enrollment goals. | Stopped early due to company decision. Company decision based on interim analysis results in TD-1473-0157. | The study was terminated by the sponsor on 16 November 2021 after a planned review by the Independent Data Monitoring Committee.	
+JAK1	UPADACITINIB HEMIHYDRATE	INHIBITOR	APPROVAL	10	6	4	5	5	0		
+JAK2	MOMELOTINIB	INHIBITOR	APPROVAL	1	0	1	0	1	0		
+JAK2	TOFACITINIB CITRATE	INHIBITOR	APPROVAL	7	1	6	0	2	0		
+JAK2	TOFACITINIB	INHIBITOR	APPROVAL	31	6	26	13	8	1	sponsor decision, due to low recruitment rate	28467869;22894574;35792493;38813808
+JAK2	PEFICITINIB	INHIBITOR	APPROVAL	1	0	1	1	0	0		29917064
+JAK2	FILGOTINIB	INHIBITOR	APPROVAL	24	13	12	6	4	4	Early Termination for Reasons other than Safety | development program for filgotinib for participants with Crohn's disease has been stopped | the planned number of participants needed to ensure adequate precision in the estimations and to draw meaningful conclusions was unlikely to	34090625;39637881;27988142;39452892
+JAK2	UPADACITINIB	INHIBITOR	APPROVAL	23	12	11	8	9	0		41264726;32044319;37224198;35644166
+JAK2	FILGOTINIB MALEATE	INHIBITOR	APPROVAL	13	7	7	5	1	2	development program for filgotinib for participants with Crohn's disease has been stopped | the planned number of participants needed to ensure adequate precision in the estimations and to draw meaningful conclusions was unlikely to	
+JAK2	IZENCITINIB	INHIBITOR	PHASE2/PHASE3	5	2	3	0	0	4	Sponsor discontinued placebo. Unable to meet enrollment goals. | Stopped early due to company decision. Company decision based on interim analysis results in TD-1473-0157. | The study was terminated by the sponsor on 16 November 2021 after a planned review by the Independent Data Monitoring Committee.	
+JAK2	UPADACITINIB HEMIHYDRATE	INHIBITOR	APPROVAL	10	6	4	5	5	0		
+IL2RA	ALDESLEUKIN	AGONIST	APPROVAL	2	2	1	1	0	1	PI moved to a different institution.	
+IL2RA	BASILIXIMAB	INHIBITOR	APPROVAL	2	0	2	1	0	1	lack of efficacy	12848627;16669958;22549092
+IL2RA	DACLIZUMAB	INHIBITOR	APPROVAL	1	0	1	1	0	0		16603634
+TNFSF15				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+TYK2	TOFACITINIB CITRATE	INHIBITOR	APPROVAL	7	1	6	0	2	0		
+TYK2	TOFACITINIB	INHIBITOR	APPROVAL	31	6	26	13	8	1	sponsor decision, due to low recruitment rate	28467869;22894574;35792493;38813808
+TYK2	PEFICITINIB	INHIBITOR	APPROVAL	1	0	1	1	0	0		29917064
+TYK2	FILGOTINIB	INHIBITOR	APPROVAL	24	13	12	6	4	4	Early Termination for Reasons other than Safety | development program for filgotinib for participants with Crohn's disease has been stopped | the planned number of participants needed to ensure adequate precision in the estimations and to draw meaningful conclusions was unlikely to	34090625;39637881;27988142;39452892
+TYK2	UPADACITINIB	INHIBITOR	APPROVAL	23	12	11	8	9	0		41264726;32044319;37224198;35644166
+TYK2	BREPOCITINIB	INHIBITOR	APPROVAL	2	1	1	2	0	0		36623678
+TYK2	FILGOTINIB MALEATE	INHIBITOR	APPROVAL	13	7	7	5	1	2	development program for filgotinib for participants with Crohn's disease has been stopped | the planned number of participants needed to ensure adequate precision in the estimations and to draw meaningful conclusions was unlikely to	
+TYK2	DEUCRAVACITINIB	NEGATIVE ALLOSTERIC MODULATOR	APPROVAL	6	4	6	3	0	1	Trial terminated because of lack of efficacy in the short term acute phase	40355364;36325947
+TYK2	ROPSACITINIB	INHIBITOR	PHASE2	1	0	1	0	0	1	The study was withdrawn following a strategic portfolio re-prioritization.	
+TYK2	CRAVACITINIB	NEGATIVE ALLOSTERIC MODULATOR	APPROVAL	6	4	6	3	0	1	Trial terminated because of lack of efficacy in the short term acute phase	
+TYK2	IZENCITINIB	INHIBITOR	PHASE2/PHASE3	5	2	3	0	0	4	Sponsor discontinued placebo. Unable to meet enrollment goals. | Stopped early due to company decision. Company decision based on interim analysis results in TD-1473-0157. | The study was terminated by the sponsor on 16 November 2021 after a planned review by the Independent Data Monitoring Committee.	
+TYK2	UPADACITINIB HEMIHYDRATE	INHIBITOR	APPROVAL	10	6	4	5	5	0		
+JAK3	TOFACITINIB CITRATE	INHIBITOR	APPROVAL	7	1	6	0	2	0		
+JAK3	TOFACITINIB	INHIBITOR	APPROVAL	31	6	26	13	8	1	sponsor decision, due to low recruitment rate	28467869;22894574;35792493;38813808
+JAK3	PEFICITINIB	INHIBITOR	APPROVAL	1	0	1	1	0	0		29917064
+JAK3	FILGOTINIB	INHIBITOR	APPROVAL	24	13	12	6	4	4	Early Termination for Reasons other than Safety | development program for filgotinib for participants with Crohn's disease has been stopped | the planned number of participants needed to ensure adequate precision in the estimations and to draw meaningful conclusions was unlikely to	34090625;39637881;27988142;39452892
+JAK3	UPADACITINIB	INHIBITOR	APPROVAL	23	12	11	8	9	0		41264726;32044319;37224198;35644166
+JAK3	FILGOTINIB MALEATE	INHIBITOR	APPROVAL	13	7	7	5	1	2	development program for filgotinib for participants with Crohn's disease has been stopped | the planned number of participants needed to ensure adequate precision in the estimations and to draw meaningful conclusions was unlikely to	
+JAK3	IZENCITINIB	INHIBITOR	PHASE2/PHASE3	5	2	3	0	0	4	Sponsor discontinued placebo. Unable to meet enrollment goals. | Stopped early due to company decision. Company decision based on interim analysis results in TD-1473-0157. | The study was terminated by the sponsor on 16 November 2021 after a planned review by the Independent Data Monitoring Committee.	
+JAK3	UPADACITINIB HEMIHYDRATE	INHIBITOR	APPROVAL	10	6	4	5	5	0		
+IL2RG	ALDESLEUKIN	AGONIST	APPROVAL	2	2	1	1	0	1	PI moved to a different institution.	
+IL2RG	BASILIXIMAB	INHIBITOR	APPROVAL	2	0	2	1	0	1	lack of efficacy	12848627;16669958;22549092
+IL2RG	DACLIZUMAB	INHIBITOR	APPROVAL	1	0	1	1	0	0		16603634
+TGFBR1			PHASE2/PHASE3	0	0	0	0	0	0	2 drugs target this gene, none in IBD phase 2-3	
+ITGB1	NATALIZUMAB	INHIBITOR	APPROVAL	5	5	0	5	0	0		12510039;17484865;11929387;16267322
+NCBP1	OBEFAZIMOD	MODULATOR	PHASE3	22	2	20	7	6	1	Study design revised and to be found under new NCT06456593 ABX464-202	36075249;40417999
+IL1B	LUTIKIZUMAB	INHIBITOR	PHASE3	2	1	1	0	2	0		
+CD52	ALEMTUZUMAB	INHIBITOR	APPROVAL	1	1	0	0	0	1	Discontinued by Investigator	
+IL1A	LUTIKIZUMAB	INHIBITOR	PHASE3	2	1	1	0	2	0		
+NCBP2	OBEFAZIMOD	MODULATOR	PHASE3	22	2	20	7	6	1	Study design revised and to be found under new NCT06456593 ABX464-202	36075249;40417999
+IL6	OLOKIZUMAB	INHIBITOR	APPROVAL	1	1	0	0	0	1	Study was withdrawn due to delay in timelines. There were no safety concerns regarding the study or the compound in the decision to withdraw	
+IL6	CLAZAKIZUMAB	INHIBITOR	PHASE3	1	1	0	0	0	1	due to sponsor decision	
+IL6	PACIBEKITUG	INHIBITOR	PHASE2	1	1	0	1	0	0		
+NR3C1	HYDROCORTISONE ACETATE	AGONIST	APPROVAL	2	0	2	0	1	0		
+NR3C1	BECLOMETHASONE DIPROPIONATE	AGONIST	APPROVAL	3	0	3	0	0	0		17347061;11841196;21215714
+NR3C1	BETAMETHASONE SODIUM PHOSPHATE	AGONIST	APPROVAL	2	0	2	1	0	1		
+NR3C1	PREDNISOLONE SODIUM PHOSPHATE	AGONIST	APPROVAL	3	1	2	1	0	1	Due to poor patient recruitment, a decision was made to terminate this trial.	
+NR3C1	METHYLPREDNISOLONE SODIUM SUCCINATE	AGONIST	APPROVAL	1	0	1	0	1	0		
+NR3C1	PREDNISOLONE PHOSPHORIC ACID	AGONIST	APPROVAL	3	1	2	1	0	1	Due to poor patient recruitment, a decision was made to terminate this trial.	
+NR3C1	METHYLPREDNISOLONE HEMISUCCINATE	AGONIST	APPROVAL	1	0	1	0	1	0		
+NR3C1	PREDNISOLONE	AGONIST	APPROVAL	18	6	12	4	4	3	Due to poor patient recruitment, a decision was made to terminate this trial. | Due to slow recruitment the study was stopped prematurely.	2880425;3084344
+NR3C1	BUDESONIDE	AGONIST	APPROVAL	51	15	33	26	5	4	Study closed early, because of low enrollment. | Study terminated due to insufficient enrollment | Terminated for non-safety reasons when Sponsor felt that sufficient long-term safety data was obtained.	15510233;9663828;9691103;12135030
+NR3C1	TRIAMCINOLONE	AGONIST	APPROVAL	2	0	2	1	0	1		
+IL1RAP	SPESOLIMAB	ANTAGONIST	APPROVAL	7	3	4	5	0	2	BI's decision to terminate the development of spesolimab in fistulising and fibrostenotic Crohn's disease. | Sponsor decision	35861588
+RARA	TAMIBAROTENE	AGONIST	PHASE3	1	1	0	1	0	0		
+IL1RL2				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+CX3CL1	QUETMOLIMAB	INHIBITOR	PHASE2	1	1	0	1	0	0		
+DHODH	VIDOFLUDIMUS	INHIBITOR	PHASE3	3	1	1	1	0	1	Considering the efficacy results of the induction phase (allowed use of corticosteroids as concomitant medication) in the study population a	23078909;32361977;39791563
+LANCL2				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+IL10RA			PHASE3	0	0	0	0	0	0	1 drugs target this gene, none in IBD phase 2-3	
+ITGAV			PHASE3	0	0	0	0	0	0	9 drugs target this gene, none in IBD phase 2-3	
+STAT3			UNKNOWN	0	0	0	0	0	0	2 drugs target this gene, none in IBD phase 2-3	
+LRRK2				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+NFKBIA				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+PTPN2				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+NOD2			APPROVAL	0	0	0	0	0	0	2 drugs target this gene, none in IBD phase 2-3	
+IL10			PHASE1/PHASE2	0	0	0	0	0	0	1 drugs target this gene, none in IBD phase 2-3	
+TNFAIP3				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+CCR7				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+RELA			PHASE3	0	0	0	0	0	0	1 drugs target this gene, none in IBD phase 2-3	
+TAGAP				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+SP140				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+SLC39A8				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+CARD9				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+IL18RAP			APPROVAL	0	0	0	0	0	0	1 drugs target this gene, none in IBD phase 2-3	
+NCF4				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+OSMR	VIXARELIMAB	INHIBITOR	PHASE2	1	0	1	0	0	1	Based on a futility analysis, which suggested that the Moonglow study was unlikely to meet its primary endpoint.	
+ATG4C				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+IFIH1				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+ETS2				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+PPIF				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+SDF2L1				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+PTAFR	RUPATADINE	ANTAGONIST	APPROVAL	1	0	1	0	1	0		
+SLAMF8				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+DOK2				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+PLCG2				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+TRIM22				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+FMNL2				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+SYK			UNKNOWN	0	0	0	0	0	0	15 drugs target this gene, none in IBD phase 2-3	
+IRF1				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+PTPRC			PHASE2	0	0	0	0	0	0	2 drugs target this gene, none in IBD phase 2-3	
+NFKB1			PHASE3	0	0	0	0	0	0	1 drugs target this gene, none in IBD phase 2-3	
+DENND1B				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+CIITA				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+LACC1				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+APOE				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+AKAP11				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+FCGR2A				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+LITAF				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+SP110				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+RNASET2				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+CD40			UNKNOWN	0	0	0	0	0	0	11 drugs target this gene, none in IBD phase 2-3	
+SH2B3				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+CPEB4				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+SOX4				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+FOSL2				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+CDKAL1				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+PRKCB			UNKNOWN	0	0	0	0	0	0	8 drugs target this gene, none in IBD phase 2-3	
+FOXP1				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+IFNGR2	INTERFERON GAMMA-1B	AGONIST	APPROVAL	1	1	1	1	0	0		
+RUNX3				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+GALC				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+CUL1				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+FOS				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+SMAD3				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+ATG16L1				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+MST1				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+TMEM258				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+SHARPIN				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+ADCY7				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+PDLIM5				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+IRF5				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+ZBTB38				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+GPR65				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+NDFIP1				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+IL27				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+UBE2L3				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+SKAP2				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+MAP3K8	TILPISERTIB	INHIBITOR	PHASE2	1	0	1	0	0	1	Sponsor terminated the study since a new molecular entity was able to achieve greater target coverage	42634341
+TNFSF8				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+CCL2			PHASE2	0	0	0	0	0	0	1 drugs target this gene, none in IBD phase 2-3	
+KSR1				0	0	0	0	0	0	0 drugs target this gene, none in IBD phase 2-3	
+S1PR1	PONESIMOD	AGONIST	APPROVAL	1	0	1	0	1	0		
+S1PR1	MOCRAVIMOD	AGONIST	PHASE3	2	1	1	0	0	1		
+S1PR1	ETRASIMOD	AGONIST;MODULATOR	APPROVAL	25	4	19	9	4	3	Sponsor decision to terminate the study | The study was prematurely discontinued due to a lack of efficacy in sub-study 1 | The study was terminated early as no patients were enrolled.	36871574;40618942;41043449;31711921
+S1PR1	OZANIMOD HYDROCHLORIDE	MODULATOR	APPROVAL	1	0	1	1	0	0		34587385
+S1PR1	OZANIMOD	MODULATOR	APPROVAL	14	6	8	6	1	5	Business objectives have changed | Business objectives have changed. | Study was terminated due to business reasons. | The study has terminated due to non-safety reasons; Business Objectives have changed.	36208720;27144850;34587385;38723981
+S1PR1	AMISELIMOD HYDROCHLORIDE	MODULATOR	PHASE2	7	4	3	5	0	0		
+S1PR1	AMISELIMOD	MODULATOR	PHASE2	7	4	3	5	0	0		34758080
+S1PR1	ETRASIMOD ARGININE	MODULATOR	APPROVAL	6	3	3	0	1	1	The study was terminated early as no patients were enrolled.	
+S1PR5	ETRASIMOD	MODULATOR	APPROVAL	25	4	19	9	4	3	Sponsor decision to terminate the study | The study was prematurely discontinued due to a lack of efficacy in sub-study 1 | The study was terminated early as no patients were enrolled.	36871574;40618942;41043449;31711921
+S1PR5	OZANIMOD	MODULATOR	APPROVAL	14	6	8	6	1	5	Business objectives have changed | Business objectives have changed. | Study was terminated due to business reasons. | The study has terminated due to non-safety reasons; Business Objectives have changed.	36208720;27144850;34587385;38723981
+S1PR5	AMISELIMOD HYDROCHLORIDE	MODULATOR	PHASE2	7	4	3	5	0	0		
+S1PR5	AMISELIMOD	MODULATOR	PHASE2	7	4	3	5	0	0		34758080
+S1PR5	ETRASIMOD ARGININE	MODULATOR	APPROVAL	6	3	3	0	1	1	The study was terminated early as no patients were enrolled.	
+CSF2RA	SARGRAMOSTIM	AGONIST	APPROVAL	6	6	0	2	0	4		19352588;15917384;19505878
+CSF2RB	SARGRAMOSTIM	AGONIST	APPROVAL	6	6	0	2	0	4		19352588;15917384;19505878
+MAPK14	DORAMAPIMOD	INHIBITOR	PHASE2	1	1	0	0	0	1		
+MAPK14	SEMAPIMOD	INHIBITOR	PHASE2	4	4	0	3	0	1	Unable to enroll into study.	20551461
+SMAD7	MONGERSEN SODIUM	ANTISENSE INHIBITOR	PHASE3	11	9	2	1	0	4	Sponsor decision not to start trial | Study terminated by Sponsor following a recommendation from external DMC based on lack of emerging benefit; there were no new emergent safet | Study terminated by Sponsor following a recommendation from external DMC to terminate the ongoing Phase 3 CD studies; there were no new emer	
+PIKFYVE	APILIMOD MESYLATE	INHIBITOR	PHASE2	3	3	0	3	0	0		19918967
+S1PR4	ETRASIMOD	MODULATOR	APPROVAL	25	4	19	9	4	3	Sponsor decision to terminate the study | The study was prematurely discontinued due to a lack of efficacy in sub-study 1 | The study was terminated early as no patients were enrolled.	36871574;40618942;41043449;31711921
+S1PR4	AMISELIMOD HYDROCHLORIDE	MODULATOR	PHASE2	7	4	3	5	0	0		
+S1PR4	AMISELIMOD	MODULATOR	PHASE2	7	4	3	5	0	0		34758080
+S1PR4	ETRASIMOD ARGININE	MODULATOR	APPROVAL	6	3	3	0	1	1	The study was terminated early as no patients were enrolled.	
+IL17A	SECUKINUMAB	INHIBITOR	APPROVAL	2	2	0	0	0	2	The study was terminated prematurely after futility criterion was met at planned interim analysis of 41 patients.	22595313
+S1PR3	AMISELIMOD HYDROCHLORIDE	MODULATOR	PHASE2	7	4	3	5	0	0		
+S1PR3	AMISELIMOD	MODULATOR	PHASE2	7	4	3	5	0	0		34758080
+S1PR2	AMISELIMOD HYDROCHLORIDE	MODULATOR	PHASE2	7	4	3	5	0	0		
+S1PR2	AMISELIMOD	MODULATOR	PHASE2	7	4	3	5	0	0		34758080
+ICAM1	ALICAFORSEN	ANTISENSE INHIBITOR	PHASE3	4	2	2	4	0	0		12269969;17296530;16669956;16669957
+PDE4B	TETOMILAST	INHIBITOR	PHASE3	8	2	6	4	0	2	Efficacy was not cleared at US study	17241861
+PDE4B	APREMILAST	INHIBITOR	APPROVAL	1	0	1	1	0	0		31926340
+PDE4A	TETOMILAST	INHIBITOR	PHASE3	8	2	6	4	0	2	Efficacy was not cleared at US study	17241861
+PDE4A	APREMILAST	INHIBITOR	APPROVAL	1	0	1	1	0	0		31926340
+PDE4D	TETOMILAST	INHIBITOR	PHASE3	8	2	6	4	0	2	Efficacy was not cleared at US study	17241861
+PDE4D	APREMILAST	INHIBITOR	APPROVAL	1	0	1	1	0	0		31926340
+PDE4C	TETOMILAST	INHIBITOR	PHASE3	8	2	6	4	0	2	Efficacy was not cleared at US study	17241861
+PDE4C	APREMILAST	INHIBITOR	APPROVAL	1	0	1	1	0	0		31926340
+IL17RA	BRODALUMAB	ANTAGONIST	APPROVAL	2	2	0	0	0	2	The study was terminated early based on an imbalance in worsening Crohn's disease in active treatment groups | The study was terminated early based on an imbalance in worsening Crohn's disease in active treatment groups.	27481309
+CD80	ABATACEPT	INHIBITOR	APPROVAL	4	2	2	1	0	1	Sponsor Decision	22504093
+CD86	ABATACEPT	INHIBITOR	APPROVAL	4	2	2	1	0	1	Sponsor Decision	22504093
+CXCL10	ELDELUMAB	INHIBITOR	PHASE2	3	1	2	3	0	0		28333187;26721935
+IFNAR1	INTERFERON BETA-1A	AGONIST	APPROVAL	4	1	3	3	0	1	Lack of Efficacy	12912859;19302707
+IFNAR2	INTERFERON BETA-1A	AGONIST	APPROVAL	4	1	3	3	0	1	Lack of Efficacy	12912859;19302707
+MMP9	ANDECALIXIMAB	INHIBITOR	PHASE3	2	1	1	0	0	2		29767728;29846530;40488582
+IL11RA	OPRELVEKIN	AGONIST	APPROVAL	1	1	0	1	0	0		
+IL18			PHASE3	0	0	0	0	0	0	3 drugs target this gene, none in IBD phase 2-3	

@@ -28,6 +28,9 @@ step() {
     14) $PY "$P/14_rank.py" tables/master_candidates.tsv tables/candidates_open_targets.tsv results/final "" tables/de_stability.tsv
         cp results/final/{top100.csv,top100_evidence.tsv,ranked_all.tsv} tables/{crohns_clinical_targets,de_stability}.tsv "$ROOT/results/"
         gzip -9 -n -c tables/master_candidates.tsv > "$ROOT/results/master_candidates.tsv.gz" ;;
+    15) cut -d, -f2 results/final/top100.csv | tail -n +2 > literature/amass/verify_genes.txt
+        python3 "$P/15_verify_targets.py" literature/amass literature/amass/verify_genes.txt literature/amass/ibd_trials.tsv literature/amass/verify_targets
+        cp literature/amass/verify_targets.tsv "$ROOT/results/" ;;
   esac
 }
-for s in ${@:-01 02 03 04 05 06 07 08 09 10 11 12 13 14}; do echo "== step $s"; step "$s"; done
+for s in ${@:-01 02 03 04 05 06 07 08 09 10 11 12 13 14 15}; do echo "== step $s"; step "$s"; done
