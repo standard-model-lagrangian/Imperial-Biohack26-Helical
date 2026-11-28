@@ -34,17 +34,18 @@ m["de_confirmed_both_methods"] = both
 m["A"] = np.where(both, 1.0, np.where(m.L7_paper_de | m.L8_our_de | m.L9_focus_specific, 0.5, 0.0))
 if STAB:
     m["de_stability"] = m.symbol.map(pd.read_csv(STAB, sep="\t").set_index("symbol").stability)
-m["n_classes"] = (m.C > 0).astype(int) + (m.G > 0) + (m.E > 0)
+m["n_classes"] = (m.C > 0).astype(int) + (m.G > 0)
 
 
-def rank(d, use=("C", "G", "E", "A"), scope=True):
+def rank(d, use=("C", "G", "A"), scope=True, mouse_tiebreak=True):
     k = d[(d.neg_hard == "") & (d.clin_verdict != "failed on efficacy")]
     if scope:
         k = k[k.in_focus_cells]
-    s = sum(k[c] for c in use if c != "A") + (0.5 * k.A if "A" in use else 0)
-    k = k.assign(score=s)[s - (0.5 * k.A if "A" in use else 0) > 0]      # at least one prior class
-    k = k.assign(approved=(k.C >= 1) if "C" in use else False)          # approved Crohn's targets lead the list
-    return k.sort_values(["approved", "score", "ot_cd_overall"], ascending=False)
+    prior = sum(k[c] for c in use if c != "A")
+    k = k.assign(score=prior + (0.5 * k.A if "A" in use else 0))[prior > 0]      # needs clinical or genetic evidence
+    k = k.assign(approved=(k.C >= 1) if "C" in use else False,                # approved Crohn's targets lead the list
+                 tie=k.E if mouse_tiebreak else 0)                             # mouse evidence only breaks ties
+    return k.sort_values(["approved", "score", "tie", "ot_cd_overall"], ascending=False)
 
 
 full = rank(m)
@@ -58,7 +59,7 @@ full.assign(rank=range(1, len(full) + 1))[["rank", "symbol", "score", "C", "G", 
 
 T = set(top.symbol)
 print(f"DE confirmed by both methods: {sum(both)} genes ({int((m.de_confirmed_both_methods & m.in_focus_cells & (m.neg_hard == '')).sum())} in scope); paper only {int(((m.paper_de_where != '') & ~m.de_confirmed_both_methods).sum())}")
-print(f"pool {len(full)} -> top 100 | classes in top 100: clinical {(top.C > 0).sum()}, genetic {(top.G > 0).sum()}, experimental {(top.E > 0).sum()}, atlas-supported {(top.A > 0).sum()}")
+print(f"pool {len(full)} -> top 100 | in top 100: clinical {(top.C > 0).sum()}, genetic {(top.G > 0).sum()}, mouse or animal {(top.E > 0).sum()}, atlas-supported {(top.A > 0).sum()}, DE both methods {(top.A == 1).sum()}")
 print("by number of prior classes:", top.n_classes.value_counts().sort_index().to_dict(), "| pool:", full.n_classes.value_counts().sort_index().to_dict())
 eff = m[m.L6_effector45]
 print(f"effector genes: {len(eff)} in table, {int(eff.in_focus_cells.sum())} in scope, {len(T & set(eff.symbol))} in top 100")
@@ -66,8 +67,8 @@ ap = m[m.clin_verdict == "approved in Crohn's"]
 print(f"approved Crohn's targets: {len(ap)}, in scope {int(ap.in_focus_cells.sum())}, in top 100 {len(T & set(ap.symbol))}")
 print(f"Open Targets Crohn's top 100: {len(T & set(m[m.ot_cd_rank <= 100].symbol))} shared")
 print("\nrobustness: top-100 overlap when one input is removed")
-for name, kw in (("no clinical", dict(use=("G", "E", "A"))), ("no genetic", dict(use=("C", "E", "A"))), ("no experimental", dict(use=("C", "G", "A"))),
-                 ("no atlas", dict(use=("C", "G", "E"))), ("no cell-type scope", dict(scope=False))):
+for name, kw in (("no clinical", dict(use=("G", "A"))), ("no genetic", dict(use=("C", "A"))), ("no mouse tie-break", dict(mouse_tiebreak=False)),
+                 ("mouse as a full class", dict(use=("C", "G", "E", "A"))), ("no atlas", dict(use=("C", "G"))), ("no cell-type scope", dict(scope=False))):
     alt = set(rank(m, **kw).head(100).symbol)
     print(f"  {name:20s} {len(T & alt):3d}/100 kept | enter: {', '.join(sorted(alt - T)[:12])}")
 print("\ntop 100:\n" + ", ".join(f"{r.rank}.{r.symbol}" for r in top.itertuples()))
