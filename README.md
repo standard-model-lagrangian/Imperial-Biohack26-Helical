@@ -1,6 +1,6 @@
-# Public record first
+# Public record first (branch `leif`)
 
-Branch `public-record-first`. Rank Crohn's targets from published genetic, clinical and experimental evidence. The atlas cross-checks and scopes; it does not nominate.
+Rank Crohn's targets from published genetic, clinical and experimental evidence. The atlas cross-checks and scopes; it does not nominate.
 
 Run: `pipeline/run.sh` (all steps) or `pipeline/run.sh 13 14`. Inputs and versions: `sources/sources.tsv`.
 
