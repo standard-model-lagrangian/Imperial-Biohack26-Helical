@@ -1,0 +1,72 @@
+keep,programme,gene_list,library,term,overlap,set_size,padj,genes,reason
+keep,Complement / coagulation,up,KEGG_2021_Human,Complement and coagulation cascades,7,27,1.1394129147608609e-05,C5AR1;CR1;CR1L;F13A1;ITGAX;PLAU;PLAUR,"C5AR1, uPA/uPAR, F13A1: complement and fibrinolysis in mucosal inflammation"
+keep,Complement / coagulation,up,MSigDB_Hallmark_2020,Complement,7,128,0.006532026377311668,CR1;LAP3;LGALS3;MMP12;PIM1;PLA2G7;PLAUR,Hallmark complement
+keep,Cytokine signalling,up,Reactome_Pathways_2024,Cytokine Signaling in Immune System,24,487,1.5805077555417033e-05,CD40;CD80;CDKN1A;CXCL10;F13A1;FCGR1A;GBP1;GBP5;IFI27;IFI30;IFIT2;IFITM2;IFITM3;IL1B;IL21R;IL2RA;ITGAX;JAK3;LMNB1;MT2A;NLRC5;PIM1;STAT1;STAT4,Reactome cytokine umbrella (24 genes)
+keep,Cytokine signalling,up,GO_Biological_Process_2025,Response to Cytokine (GO:0034097),10,86,0.00016892734896895319,CD274;GCH1;IFITM2;IFITM3;IL1B;JAK3;MEFV;MMP12;STAT1;STAT4,"core inflamed-macrophage cytokine response (STAT1/4, IL1B, JAK3)"
+keep,Cytokine signalling,up,GO_Biological_Process_2025,Cellular Response to Cytokine Stimulus (GO:0071345),11,158,0.0020169325894862362,GBP1;GBP5;IFITM2;IL1B;IL21R;JAK3;LILRA5;MMP12;MT2A;STAT1;STAT4,same genes as Response to Cytokine; kept as core term
+keep,Cytokine signalling,up,Reactome_Pathways_2024,Interleukin-4 and Interleukin-13 Signaling,7,55,0.004127175986615837,CDKN1A;F13A1;IL1B;ITGAX;JAK3;PIM1;STAT1,IL-4/13 macrophage polarisation
+keep,Cytokine signalling,up,GO_Biological_Process_2025,Cytokine-Mediated Signaling Pathway (GO:0019221),9,141,0.012512157019091431,CXCL10;CXCL9;IL1B;IL21R;IL2RA;JAK3;LILRA5;STAT1;STAT4,IL-2R/IL-21R/JAK3/STAT signalling
+keep,Cytokine signalling,up,KEGG_2021_Human,Cytokine-cytokine receptor interaction,6,77,0.01632534815914735,CD40;CXCL10;CXCL9;IL1B;IL21R;IL2RA,"core KEGG cytokine map (IL1B, IL2RA, IL21R, CXCL9/10, CD40)"
+keep,Cytokine signalling,up,KEGG_2021_Human,Inflammatory bowel disease,4,35,0.025601894053445585,IL1B;IL21R;STAT1;STAT4,"KEGG IBD map itself (IL1B, IL21R, STAT1, STAT4)"
+keep,Cytokine signalling,up,KEGG_2021_Human,Th17 cell differentiation,5,68,0.03926818875607206,IL1B;IL21R;IL2RA;JAK3;STAT1,Th17 axis: IL-23/IL-17 biology in CD
+keep,Hypoxia / metabolism,up,MSigDB_Hallmark_2020,Hypoxia,8,102,0.0004540842069951502,BHLHE40;CDKN1A;FBP1;MT2A;PIM1;PLAUR;SDC3;SLC2A3,inflamed mucosa is hypoxic; HIF biology studied in IBD
+keep,IFN-gamma / JAK-STAT,up,MSigDB_Hallmark_2020,Interferon Gamma Response,22,162,4.4706980835807716e-15,CD274;CD40;CDKN1A;CXCL10;CXCL9;FCGR1A;GCH1;IFI27;IFI30;IFIT2;IFITM2;IFITM3;LAP3;MT2A;NAMPT;NLRC5;PDE4B;PIM1;STAT1;STAT4;TAP1;VAMP5,"strongest signal (22 genes, FDR 4e-15)"
+keep,IFN-gamma / JAK-STAT,up,MSigDB_Hallmark_2020,Interferon Alpha Response,8,81,0.00010043150594194292,CXCL10;IFI27;IFI30;IFIT2;IFITM2;IFITM3;LAP3;TAP1,type I IFN programme
+keep,IFN-gamma / JAK-STAT,up,GO_Biological_Process_2025,Response to Type II Interferon (GO:0034341),7,39,0.00043630250631431877,GBP1;GBP5;GCH1;IFITM2;IFITM3;MEFV;STAT1,IFN-gamma is a central Th1 cytokine in Crohn's
+keep,IFN-gamma / JAK-STAT,up,MSigDB_Hallmark_2020,IL-6/JAK/STAT3 Signaling,6,62,0.000951960082262247,CXCL10;CXCL9;IL1B;IL2RA;PIM1;STAT1,IL-6/STAT3 is a CD pathway
+keep,IFN-gamma / JAK-STAT,up,KEGG_2021_Human,JAK-STAT signaling pathway,7,71,0.003534253370567391,CDKN1A;IL21R;IL2RA;JAK3;PIM1;STAT1;STAT4,JAK inhibitors approved for CD
+keep,IFN-gamma / JAK-STAT,up,GO_Biological_Process_2025,Type I Interferon-Mediated Signaling Pathway (GO:0060337),4,22,0.019458677146704947,IFI27;IFITM2;IFITM3;STAT1,type I IFN signature in inflamed CD macrophages
+keep,IFN-gamma / JAK-STAT,up,GO_Biological_Process_2025,Cell Surface Receptor Signaling Pathway via JAK-STAT (GO:0007259),4,27,0.030114962509322794,CD40;JAK3;STAT1;STAT4,JAK-STAT: clinically validated in CD (upadacitinib)
+keep,IFN-gamma / JAK-STAT,up,GO_Biological_Process_2025,Regulation of Type II Interferon Production (GO:0032649),5,50,0.035092645899595536,CD274;CR1;IL1B;PDCD1LG2;PDE4B,control of IFN-gamma production by APCs
+keep,Innate inflammation,up,MSigDB_Hallmark_2020,Inflammatory Response,12,109,2.632926873792312e-07,C5AR1;CD40;CDKN1A;CXCL10;CXCL9;GCH1;IL1B;LDLR;MEFV;NAMPT;PDE4B;PLAUR,Hallmark inflammatory programme
+keep,Innate inflammation,up,GO_Biological_Process_2025,Positive Regulation of Inflammatory Response (GO:0050729),8,66,0.0011323490560366585,GBP1;GBP5;IL1B;LGALS3;LILRA5;MEFV;MGST2;PLA2G7,"inflammasome/IL-1 axis (MEFV, IL1B, GBPs)"
+keep,Innate inflammation,up,GO_Biological_Process_2025,Inflammatory Response (GO:0006954),10,126,0.0019761591590738976,C5AR1;CD40;CXCL10;CXCL9;IFI27;IL1B;IL2RA;MEFV;NAMPT;PLA2G4C,"broad but disease-defining; C5AR1, CXCL9/10, IL1B"
+keep,Leukocyte recruitment,up,GO_Biological_Process_2025,Neutrophil Chemotaxis (GO:0030593),4,21,0.01797506066566635,CXCL10;CXCL9;LGALS3;PDE4B,CXCL9/10-driven recruitment into inflamed mucosa
+keep,Microbial sensing (LPS/TLR),up,GO_Biological_Process_2025,Cellular Response to Molecule of Bacterial Origin (GO:0071219),7,62,0.003739551269712271,CD274;CD80;CXCL10;CXCL9;IL1B;PDCD1LG2;PDE4B,response to gut bacteria is central to Crohn's
+keep,Microbial sensing (LPS/TLR),up,GO_Biological_Process_2025,Response to Lipopolysaccharide (GO:0032496),8,86,0.003739551269712271,CD274;CD80;CXCL10;CXCL9;GCH1;IL1B;PDCD1LG2;PDE4B,bacterial product sensing by lamina propria macrophages
+keep,Microbial sensing (LPS/TLR),up,KEGG_2021_Human,Toll-like receptor signaling pathway,6,67,0.01109726658771718,CD40;CD80;CXCL10;CXCL9;IL1B;STAT1,TLR sensing of gut microbiota
+keep,T-cell costimulation / checkpoint,up,GO_Biological_Process_2025,Negative Regulation of T Cell Activation (GO:0050868),7,31,0.00016892734896895319,CD274;CD80;CR1;IL4I1;JAK3;LGALS3;PDCD1LG2,PD-L1/PD-L2/CD80 on macrophages: T-cell control at the inflamed mucosa
+keep,T-cell costimulation / checkpoint,up,GO_Biological_Process_2025,Regulation of T Cell Proliferation (GO:0042129),7,48,0.0011368801783421928,CD274;CD80;CR1;IL1B;IL4I1;LGALS3;PDCD1LG2,antigen-presenting macrophage control of T cells
+keep,T-cell costimulation / checkpoint,up,MSigDB_Hallmark_2020,IL-2/STAT5 Signaling,7,121,0.0051738548945445256,BHLHE40;CST7;CXCL10;IFITM3;IL2RA;PIM1;SLC2A3,IL-2/Treg axis
+keep,T-cell costimulation / checkpoint,up,GO_Biological_Process_2025,Regulation of Interleukin-2 Production (GO:0032663),5,34,0.010530406742683258,CD80;CR1;GBP1;IL1B;PDE4B,IL-2 / Treg balance is relevant in IBD
+keep,T-cell costimulation / checkpoint,up,Reactome_Pathways_2024,Interleukin-2 Family Signaling,5,33,0.019342642248355576,IL21R;IL2RA;JAK3;STAT1;STAT4,IL-2/IL-21 receptors with JAK3
+keep,T-cell costimulation / checkpoint,up,KEGG_2021_Human,Cell adhesion molecules,5,57,0.022505408298902515,CD274;CD40;CD80;PDCD1LG2;SDC3,"CD40, CD80, PD-L1/2 immune synapse molecules"
+keep,T-cell costimulation / checkpoint,up,GO_Biological_Process_2025,Regulation of Interleukin-10 Production (GO:0032653),4,26,0.029238236291056745,CD274;JAK3;LILRA5;PDCD1LG2,IL-10 axis: loss-of-function causes very early onset IBD
+keep,TNF / NF-kB,up,MSigDB_Hallmark_2020,TNF-alpha Signaling via NF-kB,14,118,8.404409371099248e-09,BHLHE40;CD80;CDKN1A;CXCL10;GCH1;IFIT2;IL1B;LDLR;NAMPT;PDE4B;PLAU;PLAUR;SLC2A3;TAP1,"TNF is the main validated CD target (infliximab, adalimumab)"
+drop,-,up,MSigDB_Hallmark_2020,KRAS Signaling Up,11,100,8.189904273005679e-07,ACE;CXCL10;EPB41L3;F13A1;FUCA1;IL1B;PDCD1LG2;PLAU;PLAUR;PRDM1;TMEM176A,oncogenic signature; hits are inflammatory genes
+drop,-,up,MSigDB_Hallmark_2020,Allograft Rejection,8,116,0.000951960082262247,CD40;CD80;CXCL9;IL1B;IL2RA;STAT1;STAT4;TAP1,transplant-named; T-cell/APC genes covered by kept terms
+drop,-,up,MSigDB_Hallmark_2020,Apoptosis,7,98,0.0016128342930715545,CDKN1A;GCH1;IFITM3;IL1B;LGALS3;TAP1;TOP2A,generic
+drop,-,up,KEGG_2021_Human,Tuberculosis,9,123,0.003534253370567391,CR1;CR1L;FCGR1A;FCGR3A;IL1B;ITGAX;LAMP1;MRC1;STAT1,"infection-named; genes (FcgR, IL1B, STAT1) covered by kept immune terms"
+drop,-,up,GO_Biological_Process_2025,Positive Regulation of Response to External Stimulus (GO:0032103),8,89,0.003941696687965122,GBP5;IL1B;LGALS3;LILRA5;MEFV;MGST2;PLA2G7;PLAU,generic umbrella term
+drop,-,up,KEGG_2021_Human,Leishmaniasis,6,54,0.004947507638652702,CR1;CR1L;FCGR1A;FCGR3A;IL1B;STAT1,unrelated infection
+drop,-,up,KEGG_2021_Human,Malaria,4,19,0.005347732484927607,CD40;CR1;CR1L;IL1B,unrelated infection
+drop,-,up,GO_Biological_Process_2025,Positive Regulation of Defense Response (GO:0031349),7,72,0.00626804269848328,GBP5;IL1B;LGALS3;LILRA5;MEFV;MGST2;PLA2G7,generic; same genes as Positive Reg. of Inflammatory Response
+drop,-,down,GO_Molecular_Function_2025,Ion Channel Regulator Activity (GO:0099106),5,40,0.006322476973165982,CFTR;KCNMB4;PDE4D;PRKG1;SCN4B,generic molecular function (down list)
+drop,-,down,GO_Molecular_Function_2025,G Protein-Coupled Receptor Activity (GO:0004930),5,46,0.00633889603838009,ADGRB3;C5AR2;CALCRL;CX3CR1;GPR34,generic molecular function (down list); genes are resident-macrophage markers
+drop,-,up,GO_Cellular_Component_2025,Secretory Granule Membrane (GO:0030667),11,184,0.0064565497481734796,C5AR1;CR1;DGAT1;ITGAX;LAMP1;LGALS3;MMP12;PLAU;PLAUR;SLC2A3;STK10,"cellular compartment, not a pathway"
+drop,-,up,MSigDB_Hallmark_2020,Xenobiotic Metabolism,6,102,0.009093700349354205,ALDH2;ENTPD5;FBP1;GCH1;GSTM4;MT2A,"drug metabolism, not disease biology"
+drop,-,up,KEGG_2021_Human,Hematopoietic cell lineage,5,47,0.014378630487723143,CR1;CR1L;FCGR1A;IL1B;IL2RA,"cell-identity markers, not a mechanism"
+drop,-,up,GO_Cellular_Component_2025,Ficolin-1-Rich Granule Membrane (GO:0101003),5,41,0.01601318298270708,CR1;ITGAX;LAMP1;LGALS3;SLC2A3,"cellular compartment, not a pathway"
+drop,-,up,GO_Cellular_Component_2025,Lysosomal Lumen (GO:0043202),5,42,0.01601318298270708,ATP13A2;FUCA1;IFI30;SDC3;TCN2,"cellular compartment, not a pathway"
+drop,-,up,KEGG_2021_Human,Systemic lupus erythematosus,4,29,0.01632534815914735,CD40;CD80;FCGR1A;FCGR3A,other disease; FcgR/CD40 covered elsewhere
+drop,-,up,KEGG_2021_Human,Coronavirus disease,6,79,0.01632534815914735,ACE;C5AR1;CXCL10;F13A1;IL1B;STAT1,unrelated infection
+drop,-,up,GO_Molecular_Function_2025,Receptor Ligand Activity (GO:0048018),7,73,0.016607296037210086,CD274;CD80;CXCL10;CXCL9;IL1B;LGALS3;NRG1,generic molecular function
+drop,-,up,MSigDB_Hallmark_2020,Epithelial Mesenchymal Transition,4,52,0.018132159066196654,BASP1;FUCA1;PLAUR;PMP22,4 non-fibrotic genes in macrophages
+drop,-,up,GO_Biological_Process_2025,Cellular Response to Lipid (GO:0071396),7,101,0.029238236291056745,CD274;CD80;CXCL10;CXCL9;IL1B;PDCD1LG2;PDE4B,"driven by LPS genes, not lipid biology"
+drop,-,up,KEGG_2021_Human,Primary immunodeficiency,3,18,0.03412749653288024,CD40;JAK3;TAP1,"monogenic immunodeficiency label, 3 genes"
+drop,-,up,KEGG_2021_Human,Pathways in cancer,10,260,0.040902869671852055,CDKN1A;CKS1B;GSTM4;IL2RA;JAK3;MGST2;PIM1;STAT1;STAT4;TCF7L1,cancer umbrella map
+drop,-,up,MSigDB_Hallmark_2020,KRAS Signaling Dn,3,37,0.04434306083659206,CD80;MEFV;TCF7L1,"oncogenic signature, 3 genes"
+drop,-,up,MSigDB_Hallmark_2020,mTORC1 Signaling,6,149,0.04521724730194636,BHLHE40;CDKN1A;IFI30;LDLR;NAMPT;SLC2A3,"generic metabolic signature, borderline FDR 0.05"
+drop,Cytokine signalling,up,Reactome_Pathways_2024,Signaling by Interleukins,14,285,0.008175371768576328,CD80;CDKN1A;CXCL10;F13A1;IL1B;IL21R;IL2RA;ITGAX;JAK3;LMNB1;NLRC5;PIM1;STAT1;STAT4,redundant with Cytokine Signaling in Immune System
+drop,IFN-gamma / JAK-STAT,up,GO_Biological_Process_2025,Defense Response to Virus (GO:0051607),8,120,0.019458677146704947,CXCL10;GBP5;IFI27;IFIT2;IFITM2;IFITM3;NLRC5;STAT1,virus-specific label for interferon-stimulated genes; covered by IFN terms
+drop,IFN-gamma / JAK-STAT,up,GO_Biological_Process_2025,Cellular Response to Type I Interferon (GO:0071357),4,23,0.02215185791617652,IFI27;IFITM2;IFITM3;STAT1,redundant: same 4 genes as Type I IFN signalling
+drop,IFN-gamma / JAK-STAT,up,GO_Biological_Process_2025,Interferon-Mediated Signaling Pathway (GO:0140888),4,27,0.030114962509322794,IFI27;IFITM2;IFITM3;STAT1,redundant: same 4 genes as Type I IFN signalling
+drop,IFN-gamma / JAK-STAT,up,GO_Biological_Process_2025,Cell Surface Receptor Signaling Pathway via STAT (GO:0097696),4,29,0.03727684603330126,CD40;JAK3;STAT1;STAT4,redundant: same genes as via JAK-STAT
+drop,IFN-gamma / JAK-STAT,up,Reactome_Pathways_2024,Interferon Signaling,10,189,0.044124634698738334,FCGR1A;GBP1;GBP5;IFI27;IFI30;IFIT2;IFITM2;IFITM3;MT2A;STAT1,redundant with Hallmark IFN terms
+drop,Leukocyte recruitment,up,GO_Biological_Process_2025,Neutrophil Migration (GO:1990266),4,24,0.02506124640513887,CXCL10;CXCL9;LGALS3;PDE4B,redundant with Neutrophil Chemotaxis
+drop,Leukocyte recruitment,up,GO_Biological_Process_2025,Granulocyte Chemotaxis (GO:0071621),4,25,0.028191755491795287,CXCL10;CXCL9;LGALS3;PDE4B,redundant with Neutrophil Chemotaxis
+drop,Microbial sensing (LPS/TLR),up,GO_Biological_Process_2025,Cellular Response to Lipopolysaccharide (GO:0071222),7,69,0.005106509430502582,CD274;CD80;CXCL10;CXCL9;IL1B;PDCD1LG2;PDE4B,redundant with Response to LPS
+drop,T-cell costimulation / checkpoint,up,GO_Biological_Process_2025,Negative Regulation of T Cell Proliferation (GO:0042130),5,26,0.003941696687965122,CD274;CD80;CR1;IL4I1;PDCD1LG2,redundant: subset of Regulation of T Cell Proliferation
+drop,T-cell costimulation / checkpoint,up,GO_Biological_Process_2025,Negative Regulation of Lymphocyte Proliferation (GO:0050672),5,27,0.004109360836551316,CD274;CD80;CR1;IL4I1;PDCD1LG2,redundant: same 5 genes as T-cell proliferation terms
+drop,T-cell costimulation / checkpoint,up,GO_Biological_Process_2025,Negative Regulation of T Cell Mediated Immunity (GO:0002710),3,11,0.029238236291056745,CD274;CD80;IL4I1,"redundant, 3 genes"
+drop,T-cell costimulation / checkpoint,up,GO_Biological_Process_2025,Positive Regulation of Lymphocyte Proliferation (GO:0050671),5,47,0.029238236291056745,CD274;CD80;IL1B;PDCD1LG2;TCF7L1,redundant with T-cell proliferation terms

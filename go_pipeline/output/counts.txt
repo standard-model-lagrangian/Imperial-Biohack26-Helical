@@ -1,0 +1,10 @@
+background 8521 genes
+genes: 182 (up 112, down 70)
+  Macrophages CD163-hi: up 77, down 61
+  Macrophages CD163-lo: up 17, down 3
+  Macrophages ITGA4+: up 39, down 10
+significant pathways (FDR < 0.05):
+  up: 69 {'GO_Biological_Process_2025': 30, 'KEGG_2021_Human': 15, 'MSigDB_Hallmark_2020': 15, 'Reactome_Pathways_2024': 5, 'GO_Cellular_Component_2025': 3, 'GO_Molecular_Function_2025': 1}
+  down: 2 {'GO_Molecular_Function_2025': 2}
+  all: 48 {'GO_Biological_Process_2025': 15, 'MSigDB_Hallmark_2020': 12, 'KEGG_2021_Human': 8, 'GO_Molecular_Function_2025': 5, 'GO_Cellular_Component_2025': 4, 'Reactome_Pathways_2024': 4}
+  unique terms over all lists: 78
