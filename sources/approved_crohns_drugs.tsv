@@ -1,0 +1,12 @@
+# Drugs approved for Crohn's disease and the target each is designed against. Assistant's knowledge, not a database: verify.
+drug	primary_targets
+INFLIXIMAB	TNF
+ADALIMUMAB	TNF
+CERTOLIZUMAB PEGOL	TNF
+NATALIZUMAB	ITGA4
+VEDOLIZUMAB	ITGA4;ITGB7
+USTEKINUMAB	IL12B
+RISANKIZUMAB	IL23A
+GUSELKUMAB	IL23A
+MIRIKIZUMAB	IL23A
+UPADACITINIB	JAK1
