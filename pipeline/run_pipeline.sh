@@ -29,10 +29,11 @@ gpu() {
 score() {
   python s20_score.py
   python s30_combine.py
+  python s13_amass.py || echo "amass annotation skipped/failed"   # before s40: s40 reads amass/genecore.csv
   python s40_rank.py
   python s41_evaluate.py
   python s42_enrichment.py || echo "enrichment failed (needs internet for Enrichr libraries)"
-  python s13_amass.py || echo "amass annotation skipped/failed"
+  python s43_annotate.py || echo "annotation table failed"
 }
 
 case "$MODE" in

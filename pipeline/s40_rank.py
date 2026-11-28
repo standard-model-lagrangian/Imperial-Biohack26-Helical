@@ -36,23 +36,28 @@ log = get_logger("s40")
 
 # --------------------------------------------------------------------------- evidence
 
-def _biology_layers(cfg: dict, use_biology: bool) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Load optional biology layers (s06 activity, s07 LR axes, s08 network, s13 Amass)."""
-    act_df = pd.DataFrame(columns=["activity", "activity_mechanism"])
+def _biology_layers(cfg: dict, use_biology: bool):
+    """Load optional biology layers (s06 activity, s07 LR axes, s08 network, s13 Amass).
+    Also returns (label, gene) pairs from the activity and LR layers, for the cell-type groups."""
+    act_df = pd.DataFrame(columns=["activity", "activity_mechanism", "activity_replicated"])
     lr_df = pd.DataFrame(columns=["lr", "lr_axis"])
     net_df = pd.DataFrame(columns=["network", "network_z"])
     amass_df = pd.DataFrame(columns=["depmap_essential", "n_safety_liabilities", "n_drugs", "ibd_trial_hits"])
+    bio_pairs = pd.DataFrame(columns=["label", "gene"])
     if not use_biology:
-        return act_df, lr_df, net_df, amass_df
+        return act_df, lr_df, net_df, amass_df, bio_pairs
+    pairs = []
 
     mech = load_csv_if(out_dir(cfg, "activity") / "mechanism_genes.csv")
     if mech is not None and not mech.empty:
         mech = mech.copy()
-        mech["activity"] = mech["t_All"].abs() * np.where(mech["status"] == "replicated", 1.0, 0.5)
+        mech["activity_replicated"] = mech["status"] == "replicated"
+        mech["activity"] = mech["t_All"].abs() * np.where(mech["activity_replicated"], 1.0, 0.5)
         act_df = (mech.sort_values("activity", ascending=False)
                   .drop_duplicates("gene")
-                  .set_index("gene")[["activity", "mechanism"]]
+                  .set_index("gene")[["activity", "mechanism", "activity_replicated"]]
                   .rename(columns={"mechanism": "activity_mechanism"}))
+        pairs.append(mech.loc[mech["activity_replicated"], ["label", "gene"]])
 
     lr = load_csv_if(out_dir(cfg, "signalling") / "lr_axes.csv")
     if lr is not None and not lr.empty:
@@ -62,10 +67,16 @@ def _biology_layers(cfg: dict, use_biology: bool) -> tuple[pd.DataFrame, pd.Data
             lr["gene"] = lr["genes"].astype(str).str.split(";")
             lr = lr.explode("gene")
             lr = lr[lr["gene"].astype(bool)]
+            # ligand genes belong to the sender cell type, receptor genes to the receiver
+            is_lig = [str(g) in str(l) for g, l in zip(lr["gene"], lr["ligand"])]
+            lr["cell_label"] = np.where(is_lig, lr["sender"], lr["receiver"])
+            pairs.append(lr[["cell_label", "gene"]].rename(columns={"cell_label": "label"}))
             lr_df = (lr.sort_values("score", ascending=False)
                      .drop_duplicates("gene")
                      .set_index("gene")[["score", "lr_axis"]]
                      .rename(columns={"score": "lr"}))
+    if pairs:
+        bio_pairs = pd.concat(pairs, ignore_index=True).drop_duplicates()
 
     net = load_csv_if(out_dir(cfg, "network") / "propagation.csv")
     if net is not None and not net.empty:
@@ -79,7 +90,7 @@ def _biology_layers(cfg: dict, use_biology: bool) -> tuple[pd.DataFrame, pd.Data
                 if c in amass.columns]
         if keep:
             amass_df = amass.drop_duplicates("gene").set_index("gene")[keep]
-    return act_df, lr_df, net_df, amass_df
+    return act_df, lr_df, net_df, amass_df, bio_pairs
 
 
 def evidence_table(cfg, prior_types=None, use_de=True, use_model=True, use_biology=True) -> pd.DataFrame:
@@ -134,9 +145,12 @@ def evidence_table(cfg, prior_types=None, use_de=True, use_model=True, use_biolo
     tg["gene"] = tg["ensembl_id"].map(ens2sym)
     tg = tg.dropna(subset=["gene"]).drop_duplicates("gene").set_index("gene")
 
-    act_df, lr_df, net_df, amass_df = _biology_layers(cfg, use_biology)
+    act_df, lr_df, net_df, amass_df, bio_pairs = _biology_layers(cfg, use_biology)
 
-    genes = sorted(set(prior.index) | set(de.index[de["replicated"]]) | set(ml.index))
+    # Candidate universe: prior evidence, replicated DE, model hits, and genes in a replicated
+    # dysregulated pathway/TF programme or ligand-receptor axis.
+    bio_genes = set(act_df.index[act_df["activity_replicated"].astype(bool)]) | set(lr_df.index)
+    genes = sorted(set(prior.index) | set(de.index[de["replicated"]]) | set(ml.index) | bio_genes)
     t = pd.DataFrame(index=pd.Index(genes, name="gene"))
     t = t.join(prior).join(de).join(ml).join(focus_spec).join(spec_label).join(det)
     t = t.join(act_df).join(lr_df).join(net_df).join(amass_df)
@@ -146,6 +160,8 @@ def evidence_table(cfg, prior_types=None, use_de=True, use_model=True, use_biolo
               "max_detection_focus", "activity", "lr", "network"]:
         t[c] = t[c].fillna(0.0)
     t["replicated"] = t["replicated"].fillna(False).astype(bool)
+    t["activity_replicated"] = t["activity_replicated"].fillna(False).astype(bool)
+    t["bio_support"] = t["activity_replicated"] | (t["lr"] > 0)
 
     # Cell-type group membership (for the quotas)
     has_prior = t["prior"] >= cfg["opentargets"]["min_prior_score"]
@@ -154,6 +170,7 @@ def evidence_table(cfg, prior_types=None, use_de=True, use_model=True, use_biolo
         labels = g["labels"]
         de_g = set(rep_ok.loc[rep_ok["label"].isin(labels), "gene"])
         mo_g = set(mbl.loc[mbl["label"].isin(labels) & (mbl["model_score"] >= r["model_support"]), "gene"])
+        de_g |= set(bio_pairs.loc[bio_pairs["label"].isin(labels), "gene"])
         cols = [lb for lb in labels if lb in detl.columns]
         expr_g = detl.reindex(t.index)[cols].max(axis=1).fillna(0) >= r["min_detection_focus"]
         spec_g = t["spec_label"].isin(labels)
@@ -177,10 +194,12 @@ def score_and_filter(cfg, t: pd.DataFrame) -> pd.DataFrame:
     has_prior = t["prior"] >= cfg["opentargets"]["min_prior_score"]
     expressed = t["max_detection_focus"] >= r["min_detection_focus"]
     model_sup = t["model_score"] >= r["model_support"]
-    data_sup = t["replicated"] | model_sup
+    data_sup = t["replicated"] | model_sup | t["bio_support"]
+    # Tier C (no prior evidence) needs two independent data layers to agree
+    novel = ~has_prior & ((t["replicated"].astype(int) + model_sup.astype(int) + t["bio_support"].astype(int)) >= 2)
     t["tier"] = np.select(
         [has_prior & expressed & data_sup, has_prior & expressed,
-         ~has_prior & t["replicated"] & model_sup, has_prior & ~expressed, data_sup],
+         novel, has_prior & ~expressed, data_sup],
         ["A", "B", "C", "D", "E"], default="Z")
     w = r["weights"]
     pct = lambda s: s.rank(pct=True) if len(s) and s.max() > 0 else 0.0  # noqa: E731
@@ -208,16 +227,26 @@ def select(cfg, t: pd.DataFrame) -> tuple[list[str], list[dict], dict]:
     gprogs = {g: [p for p, m in progs.items() if g in m] for g in priority}
 
     chosen: list[str] = []
+    in_chosen: set[str] = set()
+    pc: Counter = Counter()           # programme counts over `chosen`, kept up to date
+    tier_of = ok["tier"].to_dict()
+    group_of = {gname: set(ok.index[ok[f"group_{gname}"].astype(bool)]) for gname in groups}
 
-    def pcount():
-        return Counter(p for g in chosen for p in gprogs[g])
+    def add(g):
+        chosen.append(g)
+        in_chosen.add(g)
+        pc.update(gprogs[g])
+
+    def replace(old, new):
+        chosen[chosen.index(old)] = new
+        in_chosen.discard(old)
+        in_chosen.add(new)
+        pc.subtract(gprogs[old])
+        pc.update(gprogs[new])
 
     def fits_cap(g, removing=None):
-        c = pcount()
-        if removing:
-            for p in gprogs[removing]:
-                c[p] -= 1
-        return all(c[p] < cap for p in gprogs[g])
+        drop = set(gprogs[removing]) if removing else set()
+        return all(pc[p] - (p in drop) < cap for p in gprogs[g])
 
     # 1-2: diversity-aware greedy fill over s09 IBD pathways (or priority order if unavailable)
     ref_pw = load_csv_if(out_dir(cfg, "reference") / "ibd_pathways.csv")
@@ -237,13 +266,14 @@ def select(cfg, t: pd.DataFrame) -> tuple[list[str], list[dict], dict]:
         pw_counts = np.zeros(len(ref_pw), dtype=int)
         base_score = {g: float(ok.loc[g, "composite"]) + float(tbonus.get(ok.loc[g, "tier"], 0.0)) for g in priority}
 
+    tier_caps = r["tier_caps"]
     for use_tier_caps in (True, False):
-        tc = Counter(t.loc[g, "tier"] for g in chosen)
+        tc = Counter(tier_of[g] for g in chosen)
         while len(chosen) < n:
             elig = [
                 g for g in priority
-                if g not in chosen and fits_cap(g)
-                and not (use_tier_caps and tc[t.loc[g, "tier"]] >= r["tier_caps"].get(t.loc[g, "tier"], n))
+                if g not in in_chosen and fits_cap(g)
+                and not (use_tier_caps and tc[tier_of[g]] >= tier_caps.get(tier_of[g], n))
             ]
             if not elig:
                 break
@@ -259,26 +289,25 @@ def select(cfg, t: pd.DataFrame) -> tuple[list[str], list[dict], dict]:
                     pw_counts[pi] += 1
             else:
                 best_g = elig[0]
-            chosen.append(best_g)
-            tc[t.loc[best_g, "tier"]] += 1
+            add(best_g)
+            tc[tier_of[best_g]] += 1
 
     def group_count(gname):
-        return int(t.loc[chosen, f"group_{gname}"].sum())
+        return len(in_chosen & group_of[gname])
 
     def removable(g):
         """A chosen gene can go if no quota or programme coverage depends on it."""
         for gname, gcfg in groups.items():
-            if t.loc[g, f"group_{gname}"] and group_count(gname) <= gcfg["min_genes"]:
+            if g in group_of[gname] and group_count(gname) <= gcfg["min_genes"]:
                 return False
-        c = pcount()
-        if any(c[p] == 1 for p in gprogs[g]):
+        if any(pc[p] == 1 for p in gprogs[g]):
             return False
         return True
 
     def swap_in(new, reason):
         for old in sorted(chosen, key=lambda x: -prank[x]):  # lowest priority first
             if old != new and removable(old) and fits_cap(new, removing=old):
-                chosen[chosen.index(old)] = new
+                replace(old, new)
                 swaps.append({"reason": reason, "added": new, "removed": old})
                 return True
         return False
@@ -287,7 +316,7 @@ def select(cfg, t: pd.DataFrame) -> tuple[list[str], list[dict], dict]:
     shortfalls = {}
     # 3: per-cell-type quotas
     for gname, gcfg in groups.items():
-        pool = [g for g in priority if g not in chosen and t.loc[g, f"group_{gname}"]]
+        pool = [g for g in priority if g not in in_chosen and g in group_of[gname]]
         while group_count(gname) < gcfg["min_genes"] and pool:
             if not swap_in(pool.pop(0), f"quota:{gname}"):
                 break
@@ -296,9 +325,9 @@ def select(cfg, t: pd.DataFrame) -> tuple[list[str], list[dict], dict]:
     # 4: programme coverage
     if r["ensure_coverage"]:
         for name, members in progs.items():
-            if any(g in chosen for g in members):
+            if any(g in in_chosen for g in members):
                 continue
-            elig = [g for g in priority if g in members and t.loc[g, "tier"] in r["coverage_tiers"]]
+            elig = [g for g in priority if g in members and tier_of[g] in r["coverage_tiers"]]
             if elig:
                 swap_in(elig[0], f"coverage:{name}")
     chosen.sort(key=lambda g: prank[g])
@@ -323,9 +352,12 @@ def balance(cfg, t: pd.DataFrame, genes: list[str]) -> dict:
     ref_pw = load_csv_if(out_dir(cfg, "reference") / "ibd_pathways.csv")
     if ref_pw is not None and not ref_pw.empty:
         gset = set(genes)
-        cov = sum(bool(gset & set(str(m).split(";"))) for m in ref_pw["members"])
-        out_b["reference_pathways_covered"] = int(cov)
+        hit = np.array([bool(gset & set(str(m).split(";"))) for m in ref_pw["members"]])
+        w = ref_pw["weight"].to_numpy(dtype=float) if "weight" in ref_pw else np.ones(len(ref_pw))
+        out_b["reference_pathways_covered"] = int(hit.sum())
         out_b["reference_pathways_total"] = int(len(ref_pw))
+        # share of the (FDR-weighted) IBD pathway reference touched by the list
+        out_b["functional_recall_weighted"] = float((w * hit).sum() / max(w.sum(), 1e-12))
     return out_b
 
 

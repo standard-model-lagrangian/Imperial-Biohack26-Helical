@@ -14,6 +14,7 @@ Metrics on the top 100:
   hit recovery: hits, recall, precision, AP@100, hits in top 20
   balance:      programmes covered, largest programme, fibroblast / myeloid genes,
                 genes with model support
+  function:     reference IBD pathways covered (s09) and FDR-weighted functional recall
 Output: outputs/evaluation.csv
 """
 from __future__ import annotations
@@ -43,7 +44,9 @@ def hit_metrics(genes: list[str], holdout: set[str]) -> dict:
 def balance_metrics(cfg, t, genes) -> dict:
     b = balance(cfg, t, [g for g in genes if g in t.index])
     out = {"programmes_covered": b["programmes_covered"], "max_per_programme": b["max_per_programme"],
-           "with_model_support": b["with_model_support"]}
+           "with_model_support": b["with_model_support"],
+           "ref_pathways_covered": b.get("reference_pathways_covered", np.nan),
+           "functional_recall_weighted": b.get("functional_recall_weighted", np.nan)}
     out.update({f"n_{k}": v for k, v in b["cell_groups"].items()})
     return out
 

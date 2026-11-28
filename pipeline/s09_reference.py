@@ -32,10 +32,12 @@ def main(argv=None):
          "ibd_keywords": cfg["enrichment"]["ibd_keywords"]}
     libs = {name: load_library(cfg, name) for name in rcfg["libraries"]}
 
-    det = detection_by_label(cfg)
-    background = set(det.index[det.max(axis=1) > 0])
-
     gt, ens2sym = symbol_map(cfg)
+    det = detection_by_label(cfg)
+    # Excluded genes (ribosomal, mitochondrial, stress, sex, housekeeping) can never be chosen,
+    # so pathways they drive (e.g. translation) would only inflate the reference.
+    excluded = set(gt.index[gt["exclusion"].notna()])
+    background = set(det.index[det.max(axis=1) > 0]) - excluded
     assoc = pd.read_csv(out_dir(cfg, "opentargets") / "associations.csv")
     assoc["gene"] = assoc["ensembl_id"].map(ens2sym).fillna(assoc["symbol"])
     cols = [c for c in assoc.columns if c.endswith(("_genetic_association", "_clinical"))]

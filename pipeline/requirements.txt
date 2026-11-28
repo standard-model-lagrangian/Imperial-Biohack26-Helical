@@ -1,5 +1,5 @@
 # CPU stages (s00-s05, s20-s41). Python 3.11.
-numpy
+numpy<2            # torch 2.3.1 is built against numpy 1.x
 scipy
 pandas
 anndata

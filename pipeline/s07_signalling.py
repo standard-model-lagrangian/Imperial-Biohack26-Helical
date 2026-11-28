@@ -1,8 +1,9 @@
 """Biology layer 3: ligand-receptor axes between the focus cell types that change with
 inflammation (LIANA+ consensus resource joined with our replicated pseudobulk DE).
 
-An axis sender -> receiver is kept when the ligand is up in inflamed CD in the sender and the
-receptor is detected in the receiver, and at least one side is replicated across cohorts.
+An axis sender -> receiver is kept when the ligand is up in inflamed CD in the sender
+(log2FC >= min_ligand_lfc) and the receptor is detected in the receiver. It counts as
+replicated when the ligand's increase replicates across cohorts (require_ligand_replicated).
 Complexes (e.g. ITGA4_ITGB7) need every subunit detected; their log2FC is the minimum.
 
 Output: outputs/signalling/lr_axes.csv
@@ -64,7 +65,7 @@ def main(argv=None):
                 if min(det.loc[L, S]) < s["min_detection"] or min(det.loc[Rc, R]) < s["min_detection"]:
                     continue
                 l_lfc = float(np.min([lfc.loc[g, S] if (g in lfc.index and S in lfc.columns) else np.nan for g in L]))
-                if not (l_lfc > 0):
+                if not (l_lfc >= s.get("min_ligand_lfc", 0.0)):
                     continue
                 r_lfc = float(np.min([lfc.loc[g, R] if (g in lfc.index and R in lfc.columns) else np.nan for g in Rc]))
                 l_rep = all((S, g) in rep_up for g in L)
@@ -73,7 +74,9 @@ def main(argv=None):
                 score = l_lfc * r_det + 0.5 * max(r_lfc if r_lfc == r_lfc else 0.0, 0.0)
                 rows.append({"sender": S, "receiver": R, "ligand": row["ligand"], "receptor": row["receptor"],
                              "lig_lfc": l_lfc, "lig_replicated": l_rep, "rec_detection": r_det, "rec_lfc": r_lfc,
-                             "rec_replicated": r_rep, "score": score, "replicated": l_rep or r_rep,
+                             "rec_replicated": r_rep, "score": score,
+                             # the disease signal is the ligand rising: it must replicate in the sender
+                             "replicated": l_rep if s.get("require_ligand_replicated", True) else (l_rep or r_rep),
                              "genes": ";".join(L + Rc)})
     df = pd.DataFrame(rows).sort_values("score", ascending=False)
     path = out_dir(cfg, "signalling") / "lr_axes.csv"

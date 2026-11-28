@@ -219,6 +219,8 @@ signalling:                      # s07: ligand-receptor axes between focus label
   resource: consensus            # LIANA+ resource name
   min_detection: 0.10
   include_autocrine: true
+  min_ligand_lfc: 0.5              # ligand must rise at least ~1.4x in the sender
+  require_ligand_replicated: true  # replicated = the ligand's increase replicates in both cohorts
 
 network:                         # s08: network propagation of IBD genetic evidence
   restart: 0.5

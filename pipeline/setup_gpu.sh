@@ -10,7 +10,8 @@ pip install -U pip wheel
 # torch first, matched to CUDA 12.1 (change the index URL for other CUDA versions)
 pip install torch==2.3.1 --index-url https://download.pytorch.org/whl/cu121
 pip install -r pipeline/requirements.txt
-pip install -r pipeline/requirements-gpu.txt
+# keep torch pinned: torchtext otherwise pulls the newest torch
+pip install -r pipeline/requirements-gpu.txt torch==2.3.1 --extra-index-url https://download.pytorch.org/whl/cu121
 # scGPT pins old versions of several packages; install it without its dependency list
 pip install scgpt --no-deps
 
