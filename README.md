@@ -91,8 +91,9 @@ Filter: not a hard negative; in scope; not failed (rule above). A gene takes the
 | 1 | Approved in Crohn's disease | Designed target of an approved drug | clinical + genetic score | 6 | 6 |
 | 2 | Clinical, Crohn's disease | Target of a disease-directed drug in any trial phase, not failed | clinical + genetic score | 24 | 24 |
 | 3 | Effector gene | Curated causal gene at an IBD GWAS locus (Krzak 2026) | Open Targets score, atlas-verified first | 31 | 31 |
-| 4 | GWAS + atlas | GWAS score of 0.5 or more, or a rare variant, and atlas verified | GWAS score | 19 | 19 |
-| 5 | Open Targets + atlas | Any Open Targets Crohn's disease score, and atlas verified | Open Targets score | 242 | 20 |
+| 4 | Open Targets + atlas | Any Open Targets Crohn's disease score, and atlas verified | Open Targets score | 261 | 39 |
+
+The Open Targets overall score already contains GWAS evidence as one component, alongside literature, clinical and animal-model evidence, so GWAS is not a separate source. Of the 39 genes from source 4, 18 have a GWAS score of 0.5 or more or a rare variant.
 
 Atlas verified: differentially expressed between inflamed Crohn's disease and healthy tissue, same direction in the paper's per-cell model and our pseudobulk, each replicated across cohorts, and stable in at least 80% of random half-splits. Either direction counts.
 
@@ -100,21 +101,20 @@ Sources 1 to 3 do not require atlas verification; TNF, IL12B, IL23A, JAK1 and NO
 
 Clinical score: approved 1.0; secondary target or active trials 0.7; mixed 0.5; outcome unknown 0.4; phase 1 0.2. Genetic score: max of GWAS score, effector gene 1.0, rare variant 0.7.
 
-Top 100: atlas verified 45 (32 up, 13 down). Effector genes in scope 36, in top 100: 35 (OSMR excluded). Shared with Open Targets' Crohn's disease top 100: 32. Source 5 reaches Open Targets rank 800. Highest in: monocyte 45, macrophage 35, fibroblast 20.
+Top 100: atlas verified 45 (32 up, 13 down). Effector genes in scope 36, in top 100: 35 (OSMR excluded). Shared with Open Targets' Crohn's disease top 100: 32. Source 4 reaches Open Targets rank 854. Highest in: monocyte 45, macrophage 34, fibroblast 21.
 
 | Source removed | Top 100 kept |
 |---|---|
 | Clinical | 75 |
 | Effector genes | 71 |
-| GWAS + atlas | 99 |
-| Open Targets + atlas | 80 |
+| Open Targets + atlas | 61 |
 | Cell-type scope | 65 |
 
 ## Limits
 
 - Hidden list unknown. The three-cell-type scope is our choice; it drops IL23R, S1PR1, MADCAM1, PTPN22, FUT2.
 - Trials that completed and missed their endpoint carry no stop reason: 23 Crohn's disease targets have unknown outcome.
-- Open Targets' score counts trials of drugs we filter as broad or supportive, so source 5 re-admits ALOX5 (mesalazine), FKBP1A (tacrolimus) and GLP2R (teduglutide).
+- Open Targets' score counts trials of drugs we filter as broad or supportive, so source 4 re-admits ALOX5 (mesalazine), FKBP1A (tacrolimus) and GLP2R (teduglutide).
 - 18 genes in the list carry a housekeeping or dissociation-stress flag.
 - Monocytes have no testable contrast; atlas verification comes from fibroblasts and macrophages.
 - Order within sources is untuned. No pathway-diversity constraint. No foundation model.
@@ -187,42 +187,42 @@ Top 100: atlas verified 45 (32 up, 13 down). Effector genes in scope 36, in top 
 | 59 | DOK2 | effector gene | effector gene; not atlas verified | macrophage |
 | 60 | PDLIM5 | effector gene | effector gene; not atlas verified | macrophage |
 | 61 | PLCG2 | effector gene | effector gene; not atlas verified | fibroblast |
-| 62 | NFKBIA | GWAS + atlas | GWAS 0.84; atlas verified (up) | monocyte |
-| 63 | PTPN2 | GWAS + atlas | GWAS 0.81; atlas verified (up) | macrophage |
-| 64 | TRIM22 | GWAS + atlas | rare variant; atlas verified (up) | monocyte |
-| 65 | FMNL2 | GWAS + atlas | rare variant; atlas verified (up) | macrophage |
-| 66 | SYK | GWAS + atlas | rare variant; atlas verified (down) | macrophage |
-| 67 | IRF1 | GWAS + atlas | GWAS 0.64; atlas verified (up) | monocyte |
-| 68 | PTPRC | GWAS + atlas | GWAS 0.62; atlas verified (up) | monocyte |
-| 69 | NFKB1 | GWAS + atlas | GWAS 0.62; atlas verified (up) | monocyte |
-| 70 | CIITA | GWAS + atlas | GWAS 0.60; atlas verified (down) | macrophage |
-| 71 | APOE | GWAS + atlas | GWAS 0.59; atlas verified (up) | fibroblast |
-| 72 | AKAP11 | GWAS + atlas | GWAS 0.58; atlas verified (down) | macrophage |
-| 73 | FCGR2A | GWAS + atlas | GWAS 0.57; atlas verified (up) | monocyte |
-| 74 | LITAF | GWAS + atlas | GWAS 0.57; atlas verified (up) | monocyte |
-| 75 | SP110 | GWAS + atlas | GWAS 0.57; atlas verified (up) | monocyte |
-| 76 | RNASET2 | GWAS + atlas | GWAS 0.57; atlas verified (down) | macrophage |
-| 77 | CPEB4 | GWAS + atlas | GWAS 0.56; atlas verified (up) | monocyte |
-| 78 | PRKCB | GWAS + atlas | GWAS 0.54; atlas verified (up) | monocyte |
-| 79 | FOXP1 | GWAS + atlas | GWAS 0.54; atlas verified (down) | monocyte |
-| 80 | CUL1 | GWAS + atlas | GWAS 0.51; atlas verified (up) | macrophage |
-| 81 | ALOX5 | Open Targets + atlas | Open Targets rank 108; atlas verified (down) | monocyte |
-| 82 | UBE2L3 | Open Targets + atlas | GWAS 0.48; Open Targets rank 220; atlas verified (up) | macrophage |
-| 83 | SKAP2 | Open Targets + atlas | GWAS 0.48; Open Targets rank 228; atlas verified (up) | monocyte |
-| 84 | FOXO1 | Open Targets + atlas | GWAS 0.45; Open Targets rank 261; atlas verified (down) | macrophage |
-| 85 | ACTN1 | Open Targets + atlas | GWAS 0.35; Open Targets rank 326; atlas verified (down) | monocyte |
-| 86 | CREM | Open Targets + atlas | GWAS 0.32; Open Targets rank 351; atlas verified (up) | monocyte |
-| 87 | VCAM1 | Open Targets + atlas | GWAS 0.31; Open Targets rank 359; atlas verified (up) | fibroblast |
-| 88 | HMGB1 | Open Targets + atlas | GWAS 0.28; Open Targets rank 387; atlas verified (down) | fibroblast |
-| 89 | MCL1 | Open Targets + atlas | GWAS 0.24; Open Targets rank 423; atlas verified (up) | monocyte |
-| 90 | FKBP1A | Open Targets + atlas | Open Targets rank 499; atlas verified (up) | monocyte |
-| 91 | GLP2R | Open Targets + atlas | Open Targets rank 519; atlas verified (down) | fibroblast |
-| 92 | EPSTI1 | Open Targets + atlas | GWAS 0.14; Open Targets rank 575; atlas verified (up) | monocyte |
-| 93 | IL6ST | Open Targets + atlas | GWAS 0.12; Open Targets rank 629; atlas verified (up) | fibroblast |
-| 94 | S100A8 | Open Targets + atlas | Open Targets rank 669; atlas verified (up) | monocyte |
-| 95 | S100A9 | Open Targets + atlas | Open Targets rank 672; atlas verified (up) | monocyte |
-| 96 | PGK1 | Open Targets + atlas | Open Targets rank 687; atlas verified (up) | monocyte |
-| 97 | FPR1 | Open Targets + atlas | Open Targets rank 753; atlas verified (up) | monocyte |
-| 98 | TRAF3 | Open Targets + atlas | Open Targets rank 761; atlas verified (up) | monocyte |
-| 99 | CXCL1 | Open Targets + atlas | Open Targets rank 795; atlas verified (up) | fibroblast |
-| 100 | POSTN | Open Targets + atlas | Open Targets rank 800; atlas verified (down) | fibroblast |
+| 62 | NFKBIA | Open Targets + atlas | GWAS 0.84; Open Targets rank 22; atlas verified (up) | monocyte |
+| 63 | PTPN2 | Open Targets + atlas | GWAS 0.81; Open Targets rank 26; atlas verified (up) | macrophage |
+| 64 | TRIM22 | Open Targets + atlas | rare variant; Open Targets rank 37; atlas verified (up) | monocyte |
+| 65 | IRF1 | Open Targets + atlas | GWAS 0.64; Open Targets rank 85; atlas verified (up) | monocyte |
+| 66 | PTPRC | Open Targets + atlas | GWAS 0.62; Open Targets rank 92; atlas verified (up) | monocyte |
+| 67 | NFKB1 | Open Targets + atlas | GWAS 0.62; Open Targets rank 96; atlas verified (up) | monocyte |
+| 68 | ALOX5 | Open Targets + atlas | Open Targets rank 108; atlas verified (down) | monocyte |
+| 69 | CIITA | Open Targets + atlas | GWAS 0.60; Open Targets rank 121; atlas verified (down) | macrophage |
+| 70 | APOE | Open Targets + atlas | GWAS 0.59; Open Targets rank 131; atlas verified (up) | fibroblast |
+| 71 | FCGR2A | Open Targets + atlas | GWAS 0.57; Open Targets rank 135; atlas verified (up) | monocyte |
+| 72 | AKAP11 | Open Targets + atlas | GWAS 0.58; Open Targets rank 139; atlas verified (down) | macrophage |
+| 73 | RNASET2 | Open Targets + atlas | GWAS 0.57; Open Targets rank 143; atlas verified (down) | macrophage |
+| 74 | LITAF | Open Targets + atlas | GWAS 0.57; Open Targets rank 145; atlas verified (up) | monocyte |
+| 75 | SP110 | Open Targets + atlas | GWAS 0.57; Open Targets rank 152; atlas verified (up) | monocyte |
+| 76 | CPEB4 | Open Targets + atlas | GWAS 0.56; Open Targets rank 163; atlas verified (up) | monocyte |
+| 77 | PRKCB | Open Targets + atlas | GWAS 0.54; Open Targets rank 179; atlas verified (up) | monocyte |
+| 78 | FOXP1 | Open Targets + atlas | GWAS 0.54; Open Targets rank 182; atlas verified (down) | monocyte |
+| 79 | CUL1 | Open Targets + atlas | GWAS 0.51; Open Targets rank 203; atlas verified (up) | macrophage |
+| 80 | UBE2L3 | Open Targets + atlas | GWAS 0.48; Open Targets rank 220; atlas verified (up) | macrophage |
+| 81 | SKAP2 | Open Targets + atlas | GWAS 0.48; Open Targets rank 228; atlas verified (up) | monocyte |
+| 82 | FOXO1 | Open Targets + atlas | GWAS 0.45; Open Targets rank 261; atlas verified (down) | macrophage |
+| 83 | FMNL2 | Open Targets + atlas | rare variant; Open Targets rank 280; atlas verified (up) | macrophage |
+| 84 | ACTN1 | Open Targets + atlas | GWAS 0.35; Open Targets rank 326; atlas verified (down) | monocyte |
+| 85 | CREM | Open Targets + atlas | GWAS 0.32; Open Targets rank 351; atlas verified (up) | monocyte |
+| 86 | VCAM1 | Open Targets + atlas | GWAS 0.31; Open Targets rank 359; atlas verified (up) | fibroblast |
+| 87 | HMGB1 | Open Targets + atlas | GWAS 0.28; Open Targets rank 387; atlas verified (down) | fibroblast |
+| 88 | MCL1 | Open Targets + atlas | GWAS 0.24; Open Targets rank 423; atlas verified (up) | monocyte |
+| 89 | FKBP1A | Open Targets + atlas | Open Targets rank 499; atlas verified (up) | monocyte |
+| 90 | GLP2R | Open Targets + atlas | Open Targets rank 519; atlas verified (down) | fibroblast |
+| 91 | EPSTI1 | Open Targets + atlas | GWAS 0.14; Open Targets rank 575; atlas verified (up) | monocyte |
+| 92 | IL6ST | Open Targets + atlas | GWAS 0.12; Open Targets rank 629; atlas verified (up) | fibroblast |
+| 93 | S100A8 | Open Targets + atlas | Open Targets rank 669; atlas verified (up) | monocyte |
+| 94 | S100A9 | Open Targets + atlas | Open Targets rank 672; atlas verified (up) | monocyte |
+| 95 | PGK1 | Open Targets + atlas | Open Targets rank 687; atlas verified (up) | monocyte |
+| 96 | FPR1 | Open Targets + atlas | Open Targets rank 753; atlas verified (up) | monocyte |
+| 97 | TRAF3 | Open Targets + atlas | Open Targets rank 761; atlas verified (up) | monocyte |
+| 98 | CXCL1 | Open Targets + atlas | Open Targets rank 795; atlas verified (up) | fibroblast |
+| 99 | POSTN | Open Targets + atlas | Open Targets rank 800; atlas verified (down) | fibroblast |
+| 100 | ADAMDEC1 | Open Targets + atlas | Open Targets rank 854; atlas verified (down) | fibroblast |

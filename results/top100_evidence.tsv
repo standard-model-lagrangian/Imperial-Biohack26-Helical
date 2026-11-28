@@ -60,42 +60,42 @@ ENSG00000158714	58	SLAMF8	effector gene	0.0	0.0	1.0	0.005	3194.0	False		1.0					
 ENSG00000147443	59	DOK2	effector gene	0.0	0.0	1.0	0.003	3905.0	False		1.0						True	False	MAC	89.0		+macrophage:0.23;+mac_CD163hi:0.33	
 ENSG00000163110	60	PDLIM5	effector gene	0.0	0.0	1.0	0.0		False		0.0						True	False	MAC	182.3			housekeeping_eisenberg2013
 ENSG00000197943	61	PLCG2	effector gene	0.0	0.0	1.0	0.0		False		0.6						True	False	FIB	916.1		-fibroblast?:-1.07;-macrophage?:-0.48;-mac_CD163hi?:-0.55;-mac_ITGA4?:-0.37	
-ENSG00000100906	62	NFKBIA	GWAS + atlas	0.0	0.0	0.839	0.514	22.0	True	up	0.8					0.839	False	False	MONO	568.4	+fib	+fibroblast:0.61;+macrophage:0.46	dissociation_stress
-ENSG00000175354	63	PTPN2	GWAS + atlas	0.0	0.0	0.808	0.499	26.0	True	up	1.0					0.808	False	False	MAC	229.9	+mac_ITGA4;+mac_CD163hi	+macrophage:0.42;+mac_CD163lo?:0.32;+mac_CD163hi:0.25;+mac_ITGA4?:0.21	
-ENSG00000132274	64	TRIM22	GWAS + atlas	0.0	0.0	0.7	0.467	37.0	True	up	1.0						False	True	MONO	385.7	+mac_ITGA4	+macrophage:0.37;+mac_ITGA4:0.26	
-ENSG00000157827	65	FMNL2	GWAS + atlas	0.0	0.0	0.7	0.259	280.0	True	up	1.0						False	True	MAC	212.7	+mac_CD163hi	+mac_CD163lo?:0.67;+mac_CD163hi:0.53	
-ENSG00000165025	66	SYK	GWAS + atlas	0.0	0.0	0.7	0.008	2725.0	True	down	1.0						False	True	MAC	401.9	-mac_ITGA4;-mac_CD163hi	-macrophage:-0.23;-mac_CD163hi:-0.20;-mac_ITGA4:-0.24	
-ENSG00000125347	67	IRF1	GWAS + atlas	0.0	0.0	0.64	0.398	85.0	True	up	1.0					0.64	False	False	MONO	1489.0	+mac_ITGA4;+fib;+mac_CD163lo;+mac_CD163hi	+fibroblast:0.65;+macrophage:0.69;+mac_CD163lo:0.60;+mac_CD163hi:0.45;+mac_ITGA4:0.42	
-ENSG00000081237	68	PTPRC	GWAS + atlas	0.0	0.0	0.625	0.391	92.0	True	up	1.0					0.625	False	False	MONO	4640.9	+mac_ITGA4	+macrophage:0.35;+mac_CD163lo:0.22;+mac_CD163hi?:0.18;+mac_ITGA4:0.19	
-ENSG00000109320	69	NFKB1	GWAS + atlas	0.0	0.0	0.624	0.386	96.0	True	up	1.0					0.624	False	False	MONO	558.4	+mac_CD163hi	+fibroblast:0.26;+macrophage:0.58;+mac_CD163hi?:0.17	
-ENSG00000179583	70	CIITA	GWAS + atlas	0.0	0.0	0.599	0.37	121.0	True	down	1.0					0.599	False	False	MAC	451.9	-mac_CD163hi	-mac_CD163hi:-0.27	
-ENSG00000130203	71	APOE	GWAS + atlas	0.0	0.0	0.591	0.362	131.0	True	up	0.9					0.591	False	False	FIB	1118.0	+mac_CD163hi	+mac_CD163hi:1.09	
-ENSG00000023516	72	AKAP11	GWAS + atlas	0.0	0.0	0.585	0.357	139.0	True	down	1.0					0.585	False	False	MAC	91.7	-mac_CD163hi	-macrophage:-0.44;-mac_CD163hi:-0.29	
-ENSG00000143226	73	FCGR2A	GWAS + atlas	0.0	0.0	0.575	0.36	135.0	True	up	1.0					0.575	False	False	MONO	1517.1	+mac_ITGA4;+mac_CD163lo;+mac_CD163hi	+macrophage:0.70;+mac_CD163lo:0.76;+mac_CD163hi:0.69;+mac_ITGA4:0.60	
-ENSG00000189067	74	LITAF	GWAS + atlas	0.0	0.0	0.571	0.352	145.0	True	up	1.0					0.571	False	False	MONO	5579.1	+mac_ITGA4;+fib;+mac_CD163hi	+fibroblast:0.61;+macrophage:0.65;+mac_CD163lo?:0.29;+mac_CD163hi:0.68;+mac_ITGA4:0.40	
-ENSG00000135899	75	SP110	GWAS + atlas	0.0	0.0	0.57	0.348	152.0	True	up	1.0					0.57	False	False	MONO	658.0	+mac_ITGA4	+macrophage:0.44;+mac_CD163hi?:0.19;+mac_ITGA4:0.22	
-ENSG00000026297	76	RNASET2	GWAS + atlas	0.0	0.0	0.57	0.353	143.0	True	down	1.0					0.57	False	False	MAC	476.5	-mac_CD163hi	-fibroblast?:-0.34;-macrophage:-0.52;-mac_CD163hi?:-0.27	
-ENSG00000113742	77	CPEB4	GWAS + atlas	0.0	0.0	0.556	0.339	163.0	True	up	1.0					0.556	False	False	MONO	548.0	+mac_CD163hi	+fibroblast:0.80;+macrophage:0.30;+mac_CD163lo?:0.42;+mac_CD163hi:0.44;+mac_ITGA4:0.28	
-ENSG00000166501	78	PRKCB	GWAS + atlas	0.0	0.0	0.543	0.331	179.0	True	up	1.0					0.543	False	False	MONO	1636.6	+mac_ITGA4;+mac_CD163hi	+macrophage:0.69;+mac_CD163hi:0.55;+mac_ITGA4:0.36	
-ENSG00000114861	79	FOXP1	GWAS + atlas	0.0	0.0	0.539	0.328	182.0	True	down	1.0					0.539	False	False	MONO	600.4	-mac_CD163hi	-macrophage?:-0.19;-mac_CD163hi:-0.45	
-ENSG00000055130	80	CUL1	GWAS + atlas	0.0	0.0	0.511	0.31	203.0	True	up	1.0					0.511	False	False	MAC	235.0	+mac_ITGA4;+mac_CD163hi	+macrophage:0.65;+mac_CD163lo:0.48;+mac_CD163hi:0.31;+mac_ITGA4:0.50	housekeeping_eisenberg2013
-ENSG00000012779	81	ALOX5	Open Targets + atlas	0.0	0.0	0.0	0.378	108.0	True	down	1.0						False	False	MONO	353.2	-mac_CD163hi	-mac_CD163lo?:-0.39;-mac_CD163hi:-0.40	
-ENSG00000185651	82	UBE2L3	Open Targets + atlas	0.0	0.0	0.482	0.296	220.0	True	up	1.0					0.482	False	False	MAC	142.7	+mac_ITGA4	+macrophage:0.17;+mac_CD163hi:0.23	housekeeping_eisenberg2013
-ENSG00000005020	83	SKAP2	Open Targets + atlas	0.0	0.0	0.479	0.292	228.0	True	up	1.0					0.479	False	False	MONO	765.3	+mac_CD163hi	-fibroblast?:-0.21;+macrophage?:0.08;+mac_CD163hi:0.22	
-ENSG00000150907	84	FOXO1	Open Targets + atlas	0.0	0.0	0.45	0.273	261.0	True	down	1.0					0.45	False	False	MAC	109.6	-mac_CD163hi	-macrophage:-0.27;-mac_CD163hi:-0.30;-mac_ITGA4:-0.37	
-ENSG00000072110	85	ACTN1	Open Targets + atlas	0.0	0.0	0.35	0.213	326.0	True	down	0.9					0.35	False	False	MONO	392.9	-mac_ITGA4	-mac_ITGA4:-0.39	
-ENSG00000095794	86	CREM	Open Targets + atlas	0.0	0.0	0.323	0.197	351.0	True	up	0.9					0.323	False	False	MONO	344.4	+mac_CD163hi	+mac_CD163hi:0.43;+mac_ITGA4?:0.26	
-ENSG00000162692	87	VCAM1	Open Targets + atlas	0.0	0.0	0.308	0.192	359.0	True	up	0.9					0.308	False	False	FIB	220.9	+fib	+fibroblast:0.65;-macrophage:-0.49;-mac_ITGA4?:-0.58	
-ENSG00000189403	88	HMGB1	Open Targets + atlas	0.0	0.0	0.283	0.179	387.0	True	down	0.9					0.283	False	False	FIB	743.1	-mac_CD163hi	-macrophage:-0.22;-mac_ITGA4?:-0.17	housekeeping_eisenberg2013
-ENSG00000143384	89	MCL1	Open Targets + atlas	0.0	0.0	0.237	0.146	423.0	True	up	1.0					0.237	False	False	MONO	866.4	+mac_CD163hi	+fibroblast:0.63;+macrophage:0.49;+mac_CD163hi:0.36	dissociation_stress
-ENSG00000088832	90	FKBP1A	Open Targets + atlas	0.0	0.0	0.0	0.101	499.0	True	up	1.0						False	False	MONO	196.2	+mac_ITGA4	+fibroblast?:0.34;+macrophage:0.45;+mac_CD163lo?:0.22;+mac_CD163hi:0.44;+mac_ITGA4:0.47	
-ENSG00000065325	91	GLP2R	Open Targets + atlas	0.0	0.0	0.0	0.096	519.0	True	down	0.8						False	False	FIB	122.9	-fib	-fibroblast:-0.55	
-ENSG00000133106	92	EPSTI1	Open Targets + atlas	0.0	0.0	0.14	0.086	575.0	True	up	1.0					0.14	False	False	MONO	566.9	+mac_ITGA4	+fibroblast:1.31;+mac_CD163lo?:0.22;+mac_ITGA4:0.38	
-ENSG00000134352	93	IL6ST	Open Targets + atlas	0.0	0.0	0.117	0.074	629.0	True	up	1.0					0.117	False	False	FIB	470.4	+mac_CD163hi	+fibroblast?:0.38;+mac_CD163hi:0.32	housekeeping_eisenberg2013
-ENSG00000143546	94	S100A8	Open Targets + atlas	0.0	0.0	0.0	0.065	669.0	True	up	0.9						False	False	MONO	11785.7	+mac_ITGA4	+macrophage:1.00;+mac_CD163hi?:4.54	
-ENSG00000163220	95	S100A9	Open Targets + atlas	0.0	0.0	0.0	0.065	672.0	True	up	1.0						False	False	MONO	10214.1	+mac_ITGA4	+fibroblast?:0.09;+macrophage:1.13;+mac_CD163lo:2.60;+mac_CD163hi?:4.09	
-ENSG00000102144	96	PGK1	Open Targets + atlas	0.0	0.0	0.0	0.063	687.0	True	up	1.0						False	False	MONO	311.5	+mac_ITGA4	+macrophage:0.36;+mac_CD163lo?:0.18;+mac_CD163hi:0.30;+mac_ITGA4:0.22	housekeeping_eisenberg2013;reference_gene
-ENSG00000171051	97	FPR1	Open Targets + atlas	0.0	0.0	0.0	0.056	753.0	True	up	0.9						False	False	MONO	1171.8	+mac_ITGA4	+macrophage:0.59;+mac_ITGA4:0.53	
-ENSG00000131323	98	TRAF3	Open Targets + atlas	0.0	0.0	0.0	0.055	761.0	True	up	0.8						False	False	MONO	230.8	+mac_CD163hi	+fibroblast?:0.25;+macrophage:0.23;+mac_CD163hi:0.36	
-ENSG00000163739	99	CXCL1	Open Targets + atlas	0.0	0.0	0.0	0.052	795.0	True	up	1.0						False	False	FIB	782.2	+fib	+fibroblast:3.08;+macrophage:1.48;+mac_CD163lo:1.86;+mac_CD163hi:0.53	
-ENSG00000133110	100	POSTN	Open Targets + atlas	0.0	0.0	0.0	0.051	800.0	True	down	0.8						False	False	FIB	391.7	-fib	-fibroblast:-0.87	
+ENSG00000100906	62	NFKBIA	Open Targets + atlas	0.0	0.0	0.839	0.514	22.0	True	up	0.8					0.839	False	False	MONO	568.4	+fib	+fibroblast:0.61;+macrophage:0.46	dissociation_stress
+ENSG00000175354	63	PTPN2	Open Targets + atlas	0.0	0.0	0.808	0.499	26.0	True	up	1.0					0.808	False	False	MAC	229.9	+mac_ITGA4;+mac_CD163hi	+macrophage:0.42;+mac_CD163lo?:0.32;+mac_CD163hi:0.25;+mac_ITGA4?:0.21	
+ENSG00000132274	64	TRIM22	Open Targets + atlas	0.0	0.0	0.7	0.467	37.0	True	up	1.0						False	True	MONO	385.7	+mac_ITGA4	+macrophage:0.37;+mac_ITGA4:0.26	
+ENSG00000125347	65	IRF1	Open Targets + atlas	0.0	0.0	0.64	0.398	85.0	True	up	1.0					0.64	False	False	MONO	1489.0	+mac_ITGA4;+fib;+mac_CD163lo;+mac_CD163hi	+fibroblast:0.65;+macrophage:0.69;+mac_CD163lo:0.60;+mac_CD163hi:0.45;+mac_ITGA4:0.42	
+ENSG00000081237	66	PTPRC	Open Targets + atlas	0.0	0.0	0.625	0.391	92.0	True	up	1.0					0.625	False	False	MONO	4640.9	+mac_ITGA4	+macrophage:0.35;+mac_CD163lo:0.22;+mac_CD163hi?:0.18;+mac_ITGA4:0.19	
+ENSG00000109320	67	NFKB1	Open Targets + atlas	0.0	0.0	0.624	0.386	96.0	True	up	1.0					0.624	False	False	MONO	558.4	+mac_CD163hi	+fibroblast:0.26;+macrophage:0.58;+mac_CD163hi?:0.17	
+ENSG00000012779	68	ALOX5	Open Targets + atlas	0.0	0.0	0.0	0.378	108.0	True	down	1.0						False	False	MONO	353.2	-mac_CD163hi	-mac_CD163lo?:-0.39;-mac_CD163hi:-0.40	
+ENSG00000179583	69	CIITA	Open Targets + atlas	0.0	0.0	0.599	0.37	121.0	True	down	1.0					0.599	False	False	MAC	451.9	-mac_CD163hi	-mac_CD163hi:-0.27	
+ENSG00000130203	70	APOE	Open Targets + atlas	0.0	0.0	0.591	0.362	131.0	True	up	0.9					0.591	False	False	FIB	1118.0	+mac_CD163hi	+mac_CD163hi:1.09	
+ENSG00000143226	71	FCGR2A	Open Targets + atlas	0.0	0.0	0.575	0.36	135.0	True	up	1.0					0.575	False	False	MONO	1517.1	+mac_ITGA4;+mac_CD163lo;+mac_CD163hi	+macrophage:0.70;+mac_CD163lo:0.76;+mac_CD163hi:0.69;+mac_ITGA4:0.60	
+ENSG00000023516	72	AKAP11	Open Targets + atlas	0.0	0.0	0.585	0.357	139.0	True	down	1.0					0.585	False	False	MAC	91.7	-mac_CD163hi	-macrophage:-0.44;-mac_CD163hi:-0.29	
+ENSG00000026297	73	RNASET2	Open Targets + atlas	0.0	0.0	0.57	0.353	143.0	True	down	1.0					0.57	False	False	MAC	476.5	-mac_CD163hi	-fibroblast?:-0.34;-macrophage:-0.52;-mac_CD163hi?:-0.27	
+ENSG00000189067	74	LITAF	Open Targets + atlas	0.0	0.0	0.571	0.352	145.0	True	up	1.0					0.571	False	False	MONO	5579.1	+mac_ITGA4;+fib;+mac_CD163hi	+fibroblast:0.61;+macrophage:0.65;+mac_CD163lo?:0.29;+mac_CD163hi:0.68;+mac_ITGA4:0.40	
+ENSG00000135899	75	SP110	Open Targets + atlas	0.0	0.0	0.57	0.348	152.0	True	up	1.0					0.57	False	False	MONO	658.0	+mac_ITGA4	+macrophage:0.44;+mac_CD163hi?:0.19;+mac_ITGA4:0.22	
+ENSG00000113742	76	CPEB4	Open Targets + atlas	0.0	0.0	0.556	0.339	163.0	True	up	1.0					0.556	False	False	MONO	548.0	+mac_CD163hi	+fibroblast:0.80;+macrophage:0.30;+mac_CD163lo?:0.42;+mac_CD163hi:0.44;+mac_ITGA4:0.28	
+ENSG00000166501	77	PRKCB	Open Targets + atlas	0.0	0.0	0.543	0.331	179.0	True	up	1.0					0.543	False	False	MONO	1636.6	+mac_ITGA4;+mac_CD163hi	+macrophage:0.69;+mac_CD163hi:0.55;+mac_ITGA4:0.36	
+ENSG00000114861	78	FOXP1	Open Targets + atlas	0.0	0.0	0.539	0.328	182.0	True	down	1.0					0.539	False	False	MONO	600.4	-mac_CD163hi	-macrophage?:-0.19;-mac_CD163hi:-0.45	
+ENSG00000055130	79	CUL1	Open Targets + atlas	0.0	0.0	0.511	0.31	203.0	True	up	1.0					0.511	False	False	MAC	235.0	+mac_ITGA4;+mac_CD163hi	+macrophage:0.65;+mac_CD163lo:0.48;+mac_CD163hi:0.31;+mac_ITGA4:0.50	housekeeping_eisenberg2013
+ENSG00000185651	80	UBE2L3	Open Targets + atlas	0.0	0.0	0.482	0.296	220.0	True	up	1.0					0.482	False	False	MAC	142.7	+mac_ITGA4	+macrophage:0.17;+mac_CD163hi:0.23	housekeeping_eisenberg2013
+ENSG00000005020	81	SKAP2	Open Targets + atlas	0.0	0.0	0.479	0.292	228.0	True	up	1.0					0.479	False	False	MONO	765.3	+mac_CD163hi	-fibroblast?:-0.21;+macrophage?:0.08;+mac_CD163hi:0.22	
+ENSG00000150907	82	FOXO1	Open Targets + atlas	0.0	0.0	0.45	0.273	261.0	True	down	1.0					0.45	False	False	MAC	109.6	-mac_CD163hi	-macrophage:-0.27;-mac_CD163hi:-0.30;-mac_ITGA4:-0.37	
+ENSG00000157827	83	FMNL2	Open Targets + atlas	0.0	0.0	0.7	0.259	280.0	True	up	1.0						False	True	MAC	212.7	+mac_CD163hi	+mac_CD163lo?:0.67;+mac_CD163hi:0.53	
+ENSG00000072110	84	ACTN1	Open Targets + atlas	0.0	0.0	0.35	0.213	326.0	True	down	0.9					0.35	False	False	MONO	392.9	-mac_ITGA4	-mac_ITGA4:-0.39	
+ENSG00000095794	85	CREM	Open Targets + atlas	0.0	0.0	0.323	0.197	351.0	True	up	0.9					0.323	False	False	MONO	344.4	+mac_CD163hi	+mac_CD163hi:0.43;+mac_ITGA4?:0.26	
+ENSG00000162692	86	VCAM1	Open Targets + atlas	0.0	0.0	0.308	0.192	359.0	True	up	0.9					0.308	False	False	FIB	220.9	+fib	+fibroblast:0.65;-macrophage:-0.49;-mac_ITGA4?:-0.58	
+ENSG00000189403	87	HMGB1	Open Targets + atlas	0.0	0.0	0.283	0.179	387.0	True	down	0.9					0.283	False	False	FIB	743.1	-mac_CD163hi	-macrophage:-0.22;-mac_ITGA4?:-0.17	housekeeping_eisenberg2013
+ENSG00000143384	88	MCL1	Open Targets + atlas	0.0	0.0	0.237	0.146	423.0	True	up	1.0					0.237	False	False	MONO	866.4	+mac_CD163hi	+fibroblast:0.63;+macrophage:0.49;+mac_CD163hi:0.36	dissociation_stress
+ENSG00000088832	89	FKBP1A	Open Targets + atlas	0.0	0.0	0.0	0.101	499.0	True	up	1.0						False	False	MONO	196.2	+mac_ITGA4	+fibroblast?:0.34;+macrophage:0.45;+mac_CD163lo?:0.22;+mac_CD163hi:0.44;+mac_ITGA4:0.47	
+ENSG00000065325	90	GLP2R	Open Targets + atlas	0.0	0.0	0.0	0.096	519.0	True	down	0.8						False	False	FIB	122.9	-fib	-fibroblast:-0.55	
+ENSG00000133106	91	EPSTI1	Open Targets + atlas	0.0	0.0	0.14	0.086	575.0	True	up	1.0					0.14	False	False	MONO	566.9	+mac_ITGA4	+fibroblast:1.31;+mac_CD163lo?:0.22;+mac_ITGA4:0.38	
+ENSG00000134352	92	IL6ST	Open Targets + atlas	0.0	0.0	0.117	0.074	629.0	True	up	1.0					0.117	False	False	FIB	470.4	+mac_CD163hi	+fibroblast?:0.38;+mac_CD163hi:0.32	housekeeping_eisenberg2013
+ENSG00000143546	93	S100A8	Open Targets + atlas	0.0	0.0	0.0	0.065	669.0	True	up	0.9						False	False	MONO	11785.7	+mac_ITGA4	+macrophage:1.00;+mac_CD163hi?:4.54	
+ENSG00000163220	94	S100A9	Open Targets + atlas	0.0	0.0	0.0	0.065	672.0	True	up	1.0						False	False	MONO	10214.1	+mac_ITGA4	+fibroblast?:0.09;+macrophage:1.13;+mac_CD163lo:2.60;+mac_CD163hi?:4.09	
+ENSG00000102144	95	PGK1	Open Targets + atlas	0.0	0.0	0.0	0.063	687.0	True	up	1.0						False	False	MONO	311.5	+mac_ITGA4	+macrophage:0.36;+mac_CD163lo?:0.18;+mac_CD163hi:0.30;+mac_ITGA4:0.22	housekeeping_eisenberg2013;reference_gene
+ENSG00000171051	96	FPR1	Open Targets + atlas	0.0	0.0	0.0	0.056	753.0	True	up	0.9						False	False	MONO	1171.8	+mac_ITGA4	+macrophage:0.59;+mac_ITGA4:0.53	
+ENSG00000131323	97	TRAF3	Open Targets + atlas	0.0	0.0	0.0	0.055	761.0	True	up	0.8						False	False	MONO	230.8	+mac_CD163hi	+fibroblast?:0.25;+macrophage:0.23;+mac_CD163hi:0.36	
+ENSG00000163739	98	CXCL1	Open Targets + atlas	0.0	0.0	0.0	0.052	795.0	True	up	1.0						False	False	FIB	782.2	+fib	+fibroblast:3.08;+macrophage:1.48;+mac_CD163lo:1.86;+mac_CD163hi:0.53	
+ENSG00000133110	99	POSTN	Open Targets + atlas	0.0	0.0	0.0	0.051	800.0	True	down	0.8						False	False	FIB	391.7	-fib	-fibroblast:-0.87	
+ENSG00000134028	100	ADAMDEC1	Open Targets + atlas	0.0	0.0	0.0	0.047	854.0	True	down	0.9						False	False	FIB	5978.6	-fib	-fibroblast:-0.71;-macrophage:-0.58	

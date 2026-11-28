@@ -25,18 +25,17 @@ m["de_stability"] = m.symbol.map(pd.read_csv(STAB, sep="\t").set_index("symbol")
 m["atlas_verified"] = np.array([bool(a & b) for a, b in zip(paper, ours)]) & (m.de_stability >= 0.8)
 m["atlas_direction"] = ["up" if "+" in (a & b) else "down" if (a & b) else "" for a, b in zip(paper, ours)]
 
-SOURCES = ["approved in Crohn's disease", "clinical, Crohn's disease", "effector gene", "GWAS + atlas", "Open Targets + atlas"]
+SOURCES = ["approved in Crohn's disease", "clinical, Crohn's disease", "effector gene", "Open Targets + atlas"]
 
 
-def rank(d, scope=True, clinical=True, effector=True, genetic=True, ot=True, n=100):
+def rank(d, scope=True, clinical=True, effector=True, ot=True, n=100):
     # excluded: failed in Crohn's disease, or failed in ulcerative colitis without an approved or active Crohn's disease programme
     k = d[(d.neg_hard == "") & (d.clin_verdict != "failed on efficacy") & ~((d.uc_verdict == "failed on efficacy") & (d.C < 0.7))]
     if scope:
         k = k[k.in_focus_cells]
     v = k.atlas_verified
-    strong_gwas = (k.gwas_cd_score.fillna(0) >= 0.5) | k.list_rare_variant                           # weaker GWAS hits compete in the Open Targets source
-    src = np.select([(k.C >= 1) & clinical, (k.C > 0) & clinical, k.list_effector_genes & effector, strong_gwas & v & genetic, (k.OT > 0) & v & ot], [0, 1, 2, 3, 4], -1)
-    key = np.select([src <= 1, src == 2, src == 3], [k.C + k.G, k.OT + 0.5 * v, k.gwas_cd_score.fillna(0.7)], k.OT)   # order inside a source
+    src = np.select([(k.C >= 1) & clinical, (k.C > 0) & clinical, k.list_effector_genes & effector, (k.OT > 0) & v & ot], [0, 1, 2, 3], -1)
+    key = np.select([src <= 1, src == 2], [k.C + k.G, k.OT + 0.5 * v], k.OT)   # order inside a source; the Open Targets score already contains GWAS
     k = k.assign(src=src, key=key)[src >= 0].sort_values(["src", "key", "OT"], ascending=[True, False, False])
     return k.head(n) if n else k
 
@@ -55,15 +54,17 @@ T = set(top.symbol)
 print(f"pool {len(full)}\nsource: in pool / in top 100")
 for i, name in enumerate(SOURCES):
     print(f"  {name:34s} {int((full.src == i).sum()):4d} / {int((top.src == i).sum()):3d}")
-last = top[top.src == 4]
+last = top[top.src == 3]
 if len(last):
     print(f"Open Targets + atlas reaches down to Open Targets rank {int(last.ot_cd_rank.max())}")
+sg = (last.gwas_cd_score.fillna(0) >= 0.5) | last.list_rare_variant
+print(f"Open Targets + atlas in top 100: {int(sg.sum())} with strong GWAS or rare-variant evidence, {int((~sg).sum())} without")
 print(f"in top 100: atlas verified {int(top.atlas_verified.sum())} (up {int((top.atlas_direction == 'up').sum())}, down {int((top.atlas_direction == 'down').sum())}); soft-flagged {int((top.neg_soft != '').sum())}")
 eff = m[m.list_effector_genes]
 print(f"effector genes: in scope {int(eff.in_focus_cells.sum())}, in top 100 {len(T & set(eff.symbol))}; left out: {', '.join(sorted(set(eff[eff.in_focus_cells].symbol) - T))}")
 print(f"shared with Open Targets Crohn's disease top 100: {len(T & set(m[m.ot_cd_rank <= 100].symbol))}")
 print("\nrobustness: top-100 overlap when one source is removed")
-for name, kw in (("no clinical", dict(clinical=False)), ("no effector genes", dict(effector=False)), ("no GWAS + atlas", dict(genetic=False)), ("no Open Targets + atlas", dict(ot=False)), ("no cell-type scope", dict(scope=False))):
+for name, kw in (("no clinical", dict(clinical=False)), ("no effector genes", dict(effector=False)), ("no Open Targets + atlas", dict(ot=False)), ("no cell-type scope", dict(scope=False))):
     print(f"  {name:22s} {len(T & set(rank(m, **kw).symbol)):3d}/100 kept")
 for i, name in enumerate(SOURCES):
     print(f"\n{name}: " + ", ".join(f"{r.rank}.{r.symbol}" for r in top[top.src == i].itertuples()))
