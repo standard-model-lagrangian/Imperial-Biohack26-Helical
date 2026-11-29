@@ -1,0 +1,7 @@
+	H1 OT top 100	H2 OT top 300	H3 curated clinical+genetic+experimental	H3b curated, efficacy failures removed	H4 curated, expressed in focus cells	H5 curated, FM-visible (focus CPM >= 100)	H6 curated, ligand or receptor	H7 atlas consensus DE with any Open Targets link	H8 atlas consensus DE only	overlap_sub1
+Sub 1 (36 hits)	65	82	79	79	66	41	28	26	26	100
+Sub 2 current (CDH11@100)	65	82	79	79	66	41	28	25	26	99
+Leif 44f8e77 (T1 DE + T2 GF top39)	26	34	62	61	62	33	26	22	45	45
+Leif T1 DE + T2 GF clean39	26	35	61	60	61	32	26	19	43	45
+Hybrid (Sub1[1..61] + T2 GF top39)	49	56	56	56	47	29	22	26	49	61
+Hybrid (Sub1[1..61] + T2 GF clean39)	49	57	55	55	46	28	22	23	47	61

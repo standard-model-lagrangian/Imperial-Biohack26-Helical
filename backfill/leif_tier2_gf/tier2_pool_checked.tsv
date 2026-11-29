@@ -1,0 +1,121 @@
+symbol	direction	best_label	labels	log2fc_mean	model_score	essential_checked	depmap_24q4_essential	ot_is_essential	sub1_exclude	any_essential	ensembl_id	needs_nemo_gf
+GBP1	up	cd163_hi	cd163_hi;itga4;cd163_lo	1.897	-11.402	True	False	False		False	ENSG00000117228	False
+GBP5	up	itga4	itga4;cd163_hi	1.615	-9.429	True	False	False		False	ENSG00000154451	False
+TAP1	up	cd163_hi	cd163_hi;itga4	1.222	-7.926	True	False	False		False	ENSG00000168394	False
+CR1	up	cd163_hi	cd163_hi	1.147	-6.847	True	False	False		False	ENSG00000203710	False
+STAT1	up	cd163_hi	cd163_hi;cd163_lo;itga4	1.614	-6.628	True	False	False		False	ENSG00000115415	False
+CXCL9	up	cd163_hi	cd163_hi;cd163_lo	2.97	-6.45	True	False	False		False	ENSG00000138755	False
+NLRC5	up	cd163_hi	cd163_hi	0.997	-5.107	True	False	False		False	ENSG00000140853	False
+LMNB1	up	cd163_hi	cd163_hi;itga4	0.962	-4.725	True	False	False		False	ENSG00000113368	False
+F13A1	up	cd163_lo	cd163_lo	1.583	-4.432	True	False	False	manual biology review: wrong direction or no target rationale	False	ENSG00000124491	False
+CD274	up	cd163_hi	cd163_hi;itga4	1.27	-4.426	True	False	False		False	ENSG00000120217	False
+PLA2G7	up	cd163_hi	cd163_hi	0.942	-4.367	True	False	False		False	ENSG00000146070	False
+GCH1	up	cd163_hi	cd163_hi	1.203	-4.274	True	False	False		False	ENSG00000131979	False
+LILRA5	up	cd163_hi	cd163_hi	1.12	-4.23	True	False	False		False	ENSG00000187116	False
+PIM1	up	cd163_hi	cd163_hi;itga4	1.107	-3.567	True	False	False		False	ENSG00000137193	False
+MEFV	up	itga4	itga4	0.866	-3.325	True	False	False		False	ENSG00000103313	False
+CR1L	up	cd163_hi	cd163_hi	0.974	-3.015	True	False	False		False	ENSG00000197721	False
+CST7	up	itga4	itga4	1.392	-2.961	True	False	False		False	ENSG00000077984	False
+IFI27	up	cd163_hi	cd163_hi	1.663	-2.684	True	False	False		False	ENSG00000165949	False
+PLAUR	up	cd163_hi	cd163_hi	0.954	-2.657	True	False	False		False	ENSG00000011422	False
+LDLR	up	itga4	itga4	0.515	-2.5	True	False	False		False	ENSG00000130164	False
+IFI30	up	itga4	itga4	0.954	-2.445	True	False	False		False	ENSG00000216490	False
+SLC2A3	up	cd163_hi	cd163_hi	1.784	-2.311	True	False	False		False	ENSG00000059804	False
+PDCD1LG2	up	itga4	itga4	0.977	-2.004	True	False	False		False	ENSG00000197646	False
+BHLHE40	up	cd163_hi	cd163_hi	1.089	-1.997	True	False	False		False	ENSG00000134107	False
+CDKN1A	up	itga4	itga4	1.032	-1.185	True	False	False		False	ENSG00000124762	False
+C5AR1	up	cd163_hi	cd163_hi	0.98	-0.773	True	False	False		False	ENSG00000197405	False
+IFIT2	up	cd163_hi	cd163_hi	0.727	-0.767	True	False	False		False	ENSG00000119922	False
+MGST2	up	cd163_lo	cd163_lo	0.884	-0.417	True	False	False		False	ENSG00000085871	False
+IL21R	up	cd163_hi	cd163_hi	1.043	-0.097	True	False	False		False	ENSG00000103522	False
+PLA2G4C	up	cd163_hi	cd163_hi	1.407	-0.046	True	False	False		False	ENSG00000105499	False
+PLAU	up	cd163_hi	cd163_hi	1.154	0.006	False	False	False		False	ENSG00000122861	False
+CD40	up	cd163_hi	cd163_hi	1.007	0.036	False	False	False		False	ENSG00000101017	False
+SDC3	up	itga4	itga4	0.735	0.117	True	False	False		False	ENSG00000162512	False
+ITGAX	up	cd163_hi	cd163_hi	0.905	0.572	True	False	False		False	ENSG00000140678	False
+IL4I1	up	cd163_hi	cd163_hi	1.026	0.817	True	False	False		False	ENSG00000104951	False
+MMP12	up	cd163_hi	cd163_hi;cd163_lo	2.643	4.064	True	False	False		False	ENSG00000262406	False
+TCF7L1	up	cd163_hi	cd163_hi	3.095		False	False	False		False	ENSG00000152284	True
+FCER1A	down	cd163_hi	cd163_hi	-2.752		True	False	False		False	ENSG00000179639	True
+ADGRB3	down	cd163_hi	cd163_hi	-2.552		False	False	False		False	ENSG00000135298	True
+ANKRD22	up	itga4	itga4	2.468		True	False	False		False	ENSG00000152766	True
+EML1	down	cd163_hi	cd163_hi	-2.451		False	False	False		False	ENSG00000066629	True
+PMP22	up	itga4	itga4	2.415		True	False	False		False	ENSG00000109099	True
+GULP1	down	cd163_hi	cd163_hi	-2.212		False	False	False		False	ENSG00000144366	True
+NRG1	up	itga4	itga4	2.104		True	False	False		False	ENSG00000157168	True
+PRKG1	down	cd163_hi	cd163_hi	-2.048		False	False	False		False	ENSG00000185532	True
+KIFC3	up	cd163_hi	cd163_hi	1.995		True	False	False		False	ENSG00000140859	True
+ENOX1	down	cd163_hi	cd163_hi	-1.979		True	False	False		False	ENSG00000120658	True
+ZNF704	down	cd163_hi	cd163_hi	-1.949		False	False	False		False	ENSG00000164684	True
+CLEC9A	down	cd163_hi	cd163_hi	-1.937		False	False	False		False	ENSG00000197992	True
+FCGR3A	up	cd163_hi	cd163_hi;cd163_lo	1.854		True	False	False		False	ENSG00000203747	True
+CX3CR1	down	cd163_hi	cd163_hi;itga4	-1.842		True	False	False		False	ENSG00000168329	True
+EPB41L3	up	cd163_lo	cd163_lo	1.839		False	False	False		False	ENSG00000082397	True
+CLEC4F	down	cd163_hi	cd163_hi	-1.757		True	False	False		False	ENSG00000152672	True
+SLC1A3	up	cd163_hi	cd163_hi	1.744		True	False	False		False	ENSG00000079215	True
+WDR49	down	cd163_hi	cd163_hi	-1.648		True	False	False		False	ENSG00000174776	True
+PDE7B	down	cd163_hi	cd163_hi	-1.645		False	False	False		False	ENSG00000171408	True
+BASP1	up	cd163_hi	cd163_hi	1.643		True	False	False		False	ENSG00000176788	True
+ADAM19	down	cd163_hi	cd163_hi	-1.618		True	False	False		False	ENSG00000135074	True
+GK	up	cd163_hi	cd163_hi	1.515		True	False	False		False	ENSG00000198814	True
+SEMA3C	down	cd163_hi	cd163_hi	-1.508		True	False	False		False	ENSG00000075223	True
+TCN2	up	cd163_hi	cd163_hi	1.47		True	False	False		False	ENSG00000185339	True
+ARHGAP24	down	cd163_hi	cd163_hi	-1.468		True	False	False		False	ENSG00000138639	True
+ANOS1	up	cd163_hi	cd163_hi	1.44		True	False	False		False	ENSG00000011201	True
+CLIP4	up	cd163_hi	cd163_hi	1.439		False	False	False		False	ENSG00000115295	True
+FAM20A	up	cd163_hi	cd163_hi	1.429		True	False	False		False	ENSG00000108950	True
+TMEM163	up	cd163_hi	cd163_hi	1.368		True	False	False		False	ENSG00000152128	True
+MYOF	up	cd163_hi	cd163_hi	1.323		False	False	False		False	ENSG00000138119	True
+WARS	up	cd163_hi	cd163_hi;itga4;cd163_lo	1.314		False	False	True	core-essential (DepMap) without IBD clinical evidence	True	ENSG00000140105	False
+SAMD4A	up	itga4	itga4	1.288		False	False	False		False	ENSG00000020577	True
+FAR2	down	cd163_hi	cd163_hi	-1.259		False	False	False		False	ENSG00000064763	True
+ADGRA3	down	cd163_hi	cd163_hi	-1.219		False	False	False		False	ENSG00000152990	True
+AC104123.1	up	cd163_hi	cd163_hi	1.181		False	False	False		False	ENSG00000251314	True
+RYR1	down	cd163_hi	cd163_hi;itga4	-1.171		False	False	False		False	ENSG00000196218	True
+AHNAK	down	cd163_hi	cd163_hi	-1.166		False	False	False		False	ENSG00000124942	True
+OSBPL6	up	cd163_hi	cd163_hi	1.16		False	False	False		False	ENSG00000079156	True
+AC012368.1	down	cd163_hi	cd163_hi	-1.151		False	False	False	non-coding or pseudogene	False	ENSG00000225889	True
+AC007991.3	up	itga4	itga4	1.145		False	False	False		False	ENSG00000253939	True
+SCN4B	down	cd163_hi	cd163_hi	-1.128		False	False	False		False	ENSG00000177098	True
+GPC4	down	cd163_hi	cd163_hi	-1.118		False	False	False		False	ENSG00000076716	True
+CEACAM4	up	itga4	itga4	1.117		True	False	False		False	ENSG00000105352	True
+ALOX5AP	down	cd163_lo	cd163_lo	-1.1		True	False	False		False	ENSG00000132965	True
+SNCAIP	down	cd163_hi	cd163_hi	-1.077		False	False	False		False	ENSG00000064692	True
+CALHM6	up	itga4	itga4	1.059		True	False	False		False	ENSG00000188820	True
+APOL4	up	itga4	itga4;cd163_hi	1.051		True	False	False		False	ENSG00000100336	True
+COL23A1	up	cd163_hi	cd163_hi	1.05		True	False	False		False	ENSG00000050767	True
+PCBP3	down	cd163_hi	cd163_hi	-1.035		False	False	False		False	ENSG00000183570	True
+SDS	up	cd163_hi	cd163_hi	1.027		True	False	False		False	ENSG00000135094	True
+KCNMB4	down	cd163_hi	cd163_hi	-1.015		False	False	False		False	ENSG00000135643	True
+GFRA2	down	cd163_hi	cd163_hi	-1.009		False	False	False		False	ENSG00000168546	True
+SMCO4	up	cd163_hi	cd163_hi	0.991		False	False	False		False	ENSG00000166002	True
+USP53	down	cd163_hi	cd163_hi	-0.991		False	False	False		False	ENSG00000145390	True
+PLD4	down	cd163_hi	cd163_hi	-0.984		False	False	False		False	ENSG00000166428	True
+CACNB4	down	cd163_hi	cd163_hi;itga4	-0.973		False	False	False		False	ENSG00000182389	True
+TYMP	up	cd163_hi	cd163_hi;itga4	0.972		True	False	False		False	ENSG00000025708	True
+GEM	down	cd163_hi	cd163_hi	-0.971		True	False	False		False	ENSG00000164949	True
+FGD5	down	cd163_hi	cd163_hi	-0.965		False	False	False		False	ENSG00000154783	True
+FRMD4A	down	itga4	itga4	-0.953		False	False	False		False	ENSG00000151474	True
+P3H2	down	cd163_hi	cd163_hi	-0.944		True	False	False		False	ENSG00000090530	True
+SLC8A1	up	cd163_lo	cd163_lo	0.944		False	False	False		False	ENSG00000183023	True
+DNM3	down	cd163_hi	cd163_hi	-0.928		True	False	False		False	ENSG00000197959	True
+MRC1	up	cd163_lo	cd163_lo	0.917		True	False	False		False	ENSG00000260314	True
+LRP5	down	cd163_hi	cd163_hi	-0.906		True	False	False		False	ENSG00000162337	True
+C1orf162	up	cd163_hi	cd163_hi	0.889		True	False	False		False	ENSG00000143110	True
+EPN2	down	cd163_hi	cd163_hi	-0.883		False	False	False		False	ENSG00000072134	True
+SPRED1	up	cd163_lo	cd163_lo	0.883		False	False	False		False	ENSG00000166068	True
+STK10	up	cd163_hi	cd163_hi	0.859		False	False	False		False	ENSG00000072786	True
+ATP13A2	up	cd163_hi	cd163_hi	0.831		False	False	False		False	ENSG00000159363	True
+UNC5B	down	cd163_hi	cd163_hi	-0.817		False	False	False		False	ENSG00000107731	True
+MACROD2	down	cd163_hi	cd163_hi	-0.815		True	False	False		False	ENSG00000172264	True
+TMEM176A	up	cd163_lo	cd163_lo	0.77		False	False	False		False	ENSG00000002933	True
+ITM2C	down	cd163_lo	cd163_lo	-0.763		True	False	False		False	ENSG00000135916	True
+PRDM1	up	itga4	itga4	0.723		False	False	False		False	ENSG00000057657	True
+SERPINB9	up	itga4	itga4	0.712		True	False	False		False	ENSG00000170542	True
+C5AR2	down	cd163_hi	cd163_hi	-0.698		True	False	False		False	ENSG00000134830	True
+ALDH2	up	cd163_lo	cd163_lo	0.661		False	False	False		False	ENSG00000111275	True
+CXCL12	down	cd163_hi	cd163_hi	-0.652		True	False	False		False	ENSG00000107562	True
+FBXO16	down	cd163_hi	cd163_hi	-0.601		True	False	False		False	ENSG00000214050	True
+FUCA1	up	cd163_hi	cd163_hi	0.593		False	False	False		False	ENSG00000179163	True
+GPR34	down	itga4	itga4	-0.584		False	False	False		False	ENSG00000171659	True
+MGLL	down	itga4	itga4	-0.528		False	False	False		False	ENSG00000074416	True

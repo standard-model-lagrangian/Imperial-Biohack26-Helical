@@ -411,3 +411,16 @@ Sources:
 - **Effect on disease separation.** Geneformer goes from AUROC 0.58–0.60 (cosine) to 0.79–0.80 in macrophages (donor-grouped cross-validation), matching the NEMO probe (0.76–0.85). scGPT stays weak (0.54–0.63).
 - **Knockouts still barely move cells.** Geneformer's median shift is under 0.25% of the gap, and the largest is 1.8% (IRF1, ITGA4+). The scGPT numbers are larger but rest on an axis it barely sees, and they are noisy. 85–90% of each edit's displacement is off-axis (direction purity 0.12–0.15). The two models disagree on which genes move cells (Spearman −0.03 to 0.24).
 - **Conclusion unchanged.** The models respond coherently: knockout and overexpression move cells in opposite directions (ρ −0.7 to −0.8 in `isp_diagnostics`), and the response tracks DE. They do not separate positive controls. The untested route is a disease-fine-tuned Geneformer before the knockout (B5c), which is Geneformer's own recommended workflow. No list changes.
+
+### 2026-11-29 09:38 — NEMO Geneformer-V2-104M side-run on Leif's 83 unscored Tier 2 genes (119/119 scored)
+
+- Evaluated `origin/leif@44f8e77`'s `submission2/tier2_pool_to_score.tsv` (120 Szonja macrophage DE genes: 36 scored + 84 unscored) on the side, leaving `submission2/submission2_top100.csv` untouched.
+- Checked all 120 against DepMap 24Q4 (`1,523` common-essential genes) and Open Targets essentiality: `WARS` removed as core-essential, leaving **119 eligible** (**83 unscored**: 38 up/KO, 45 down/OE, 89 gene–label blocks = `17,800` cells).
+- Added [hpc/nemo_ibd_fm/build_tier2_84_h5ad.py](hpc/nemo_ibd_fm/build_tier2_84_h5ad.py) and [hpc/nemo_ibd_fm/slurm/07_tier2_83_geneformer.sbatch](hpc/nemo_ibd_fm/slurm/07_tier2_83_geneformer.sbatch). Ran NEMO job `65278297` on `ga101` (`COMPLETED 00:05:26`, exit `0`, 0 Helical credits) using exact `unperturbed_panel.h5ad` base cells and `oe_q99`; pulled `geneformer_tier2_83_emb.npz` (`17,800 × 768`, 25 MB) into gitignored `artifacts/nemo_ibd_fm/outputs/`.
+- Scored all 119/119 genes apples-to-apples on the same 5-fold donor-CV NEMO Geneformer probe and `null_bg` calibration via [backfill/leif_tier2_gf/score_tier2_119_gf.py](backfill/leif_tier2_gf/score_tier2_119_gf.py) (outputs in `backfill/leif_tier2_gf/`):
+  - 27 of the top 39 come from the 83 new non-GO genes (`20 OE`, `19 KO`): top new hits are `TYMP` (KO, `z = −21.2`), `CLEC9A` (OE, `−9.5`), `SCN4B` (OE, `−7.5`), `PLD4` (OE, `−7.3`), `MRC1` (KO, `−6.5`), `FAM20A`, `FCGR3A` (KO, `−5.2`), `CLEC4F`, `FCER1A`. Only **1** gene in the top 39 (`F13A1`, review-dropped) sits in H1–H5 (0 valid H1–H5 genes in the clean top 39).
+  - Side-by-side proxy counts (`backfill/leif_tier2_gf/candidate_lists_comparison.tsv`):
+    - Current `submission2_top100.csv` (`CDH11`@100): `H1=65, H2=82, H3=79, H4=66, H5=41, H6=28, H7=25, H8=26` (`99/100` overlap with Sub 1).
+    - Leif `44f8e77` (T1 DE + T2 GF top 39): `H1=26, H2=34, H3=62, H4=62, H5=33, H6=26, H7=22, H8=45` (`45/100` overlap with Sub 1).
+    - Hybrid (`Sub1[1..61]` + T2 GF top 39): `H1=49, H2=56, H3=56, H4=47, H5=29, H6=22, H7=26, H8=49` (`61/100` overlap with Sub 1).
+- Confirms keeping `submission2/submission2_top100.csv` (with `leif_plan_gf_top100.csv` and `hybrid_sub1_61_gf_clean_top100.csv` saved under `backfill/leif_tier2_gf/` for comparison). Still open: upload submission 2 and submit the rationale.

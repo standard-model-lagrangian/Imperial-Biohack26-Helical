@@ -1,0 +1,120 @@
+gf_rank	symbol	direction	edit_type	source_run	best_label_gf	best_z_gf	best_pct_gap	n_changed_cells	orig_4fm_score	log2fc_mean	P_sub1	ot_max	H	bio_flag
+1	TYMP	up	KO	extra_83	Macrophages ITGA4+	-21.19	-7.041	178		0.972	0.2728	0.0123	H8	
+2	GBP1	up	KO	orig_52	Macrophages ITGA4+	-11.74	-3.923	124	-11.4	1.897	0.43	0.0711	H7,H8	isg_effector
+3	CLEC9A	down	OE	extra_83	Macrophages CD163-hi	-9.5	-8.267	200		-1.937	0.2989	0.0264	H8	
+4	GBP5	up	KO	orig_52	Macrophages ITGA4+	-7.578	-2.547	63	-9.429	1.615	0.4392	0.1027	H7,H8	isg_effector
+5	STAT1	up	KO	orig_52	Macrophages CD163-lo	-7.529	-4.484	112	-6.628	1.614	0.4927	0.1321	H7,H8	
+6	SCN4B	down	OE	extra_83	Macrophages CD163-hi	-7.505	-6.578	198		-1.128	0.25		H8	
+7	PLD4	down	OE	extra_83	Macrophages CD163-hi	-7.325	-6.426	199		-0.984	0.25		H8	
+8	MRC1	up	KO	extra_83	Macrophages CD163-lo	-6.522	-3.885	85		0.917	0.2344	0.0402	none	
+9	TAP1	up	KO	orig_52	Macrophages ITGA4+	-6.156	-2.078	103	-7.926	1.222	0.2908	0.0232	H8	
+10	FAM20A	up	KO	extra_83	Macrophages CD163-hi	-5.434	-1.147	55		1.429	0.125	0.029	none	
+11	FCGR3A	up	KO	extra_83	Macrophages CD163-hi	-5.166	-1.092	68		1.854	0.404	0.0832	H7,H8	
+12	USP53	down	OE	extra_83	Macrophages CD163-hi	-5.164	-4.596	200		-0.991	0.25		H8	
+13	C1orf162	up	KO	extra_83	Macrophages CD163-hi	-5.129	-1.084	55		0.889	0.25	0.002	H8	
+14	CLEC4F	down	OE	extra_83	Macrophages CD163-hi	-5.011	-4.467	200		-1.757	0.3962	0.079	H7,H8	
+15	FCER1A	down	OE	extra_83	Macrophages CD163-hi	-4.795	-4.284	199		-2.752	0.4255	0.0948	H7,H8	
+16	CR1	up	KO	orig_52	Macrophages CD163-hi	-4.607	-0.9756	99	-6.847	1.147	0.3153	0.0353	H8	brake_or_failed_axis
+17	NLRC5	up	KO	orig_52	Macrophages CD163-hi	-4.246	-0.9005	90	-5.107	0.997	0.2929	0.0232	H8	
+18	ADAM19	down	OE	extra_83	Macrophages CD163-hi	-4.207	-3.786	198		-1.618	0.304	0.0292	H8	
+19	ITM2C	down	OE	extra_83	Macrophages CD163-lo	-4.049	-9.625	195		-0.763	0.25	0.0124	H8	
+20	TMEM176A	up	KO	extra_83	Macrophages CD163-lo	-3.621	-2.156	88		0.77	0.2087	0.0044	H8	
+21	DNM3	down	OE	extra_83	Macrophages CD163-hi	-3.35	-3.06	199		-0.928	0.184	0.0962	none	
+22	KCNMB4	down	OE	extra_83	Macrophages CD163-hi	-3.314	-3.031	200		-1.015	0.3895	0.1885	H7,H8	
+23	FRMD4A	down	OE	extra_83	Macrophages ITGA4+	-3.025	-2.361	198		-0.953	0.224	0.0122	H8	
+24	CXCL12	down	OE	extra_83	Macrophages CD163-hi	-3.018	-2.78	198		-0.652	0.4025	0.1026	H7,H8	
+25	CX3CR1	down	OE	extra_83	Macrophages ITGA4+	-2.971	-2.317	197		-1.842	0.4044	0.0834	H7,H8	
+26	LMNB1	up	KO	orig_52	Macrophages ITGA4+	-2.966	-1.025	112	-4.725	0.962	0.2801	0.0163	H8	
+27	UNC5B	down	OE	extra_83	Macrophages CD163-hi	-2.821	-2.613	198		-0.817	0.2636	0.0322	H8	
+28	ZNF704	down	OE	extra_83	Macrophages CD163-hi	-2.784	-2.582	200		-1.949	0.25		H8	
+29	PIM1	up	KO	orig_52	Macrophages ITGA4+	-2.779	-0.9633	47	-3.567	1.107	0.425	0.0946	H7,H8	
+30	GCH1	up	KO	orig_52	Macrophages CD163-hi	-2.761	-0.5922	73	-4.274	1.203	0.25		H8	
+31	GPR34	down	OE	extra_83	Macrophages ITGA4+	-2.594	-2.009	191		-0.584	0.2		H8	
+32	AHNAK	down	OE	extra_83	Macrophages CD163-hi	-2.414	-2.269	200		-1.166	0.25		H8	
+33	RYR1	down	OE	extra_83	Macrophages CD163-hi	-2.292	-2.166	199		-1.171	0.2527	0.0015	H8	
+34	TCN2	up	KO	extra_83	Macrophages CD163-hi	-2.286	-0.4934	65		1.47	0.1886	0.0294	none	
+35	CXCL9	up	KO	orig_52	Macrophages CD163-hi	-2.068	-0.4483	33	-6.45	2.97	0.412	0.1091	H7,H8	brake_or_failed_axis
+36	PLA2G7	up	KO	orig_52	Macrophages CD163-hi	-1.997	-0.4333	151	-4.367	0.942	0.3541	0.0567	H7,H8	
+37	PRKG1	down	OE	extra_83	Macrophages CD163-hi	-1.975	-1.897	198		-2.048	0.3548	0.0434	H8	
+38	F13A1	up	KO	orig_52	Macrophages CD163-lo	-1.928	-1.147	38	-4.432	1.583	0.5565	0.0482	H3,H3b,H4,H5,H8	review_drop
+39	SNCAIP	down	OE	extra_83	Macrophages CD163-hi	-1.922	-1.852	199		-1.077	0.25		H8	
+40	P3H2	down	OE	extra_83	Macrophages CD163-hi	-1.916	-1.847	199		-0.944	0.25	0.0192	H8	
+41	SMCO4	up	KO	extra_83	Macrophages CD163-hi	-1.806	-0.3937	103		0.991	0.25		H8	
+42	APOL4	up	KO	extra_83	Macrophages ITGA4+	-1.771	-0.6304	33		1.051	0.2568	0.008	H8	
+43	ALOX5AP	down	OE	extra_83	Macrophages CD163-lo	-1.721	-4.158	196		-1.1	0.6257	0.3916	H2	
+44	GK	up	KO	extra_83	Macrophages CD163-hi	-1.685	-0.3686	58		1.515	0.2033	0.0254	none	
+45	CALHM6	up	KO	extra_83	Macrophages ITGA4+	-1.554	-0.5589	112		1.059	0.3964	0.1816	H7,H8	
+46	CLIP4	up	KO	extra_83	Macrophages CD163-hi	-1.541	-0.3386	47		1.439	0.25		H8	
+47	PLAUR	up	KO	orig_52	Macrophages CD163-hi	-1.505	-0.3313	36	-2.657	0.954	0.4284	0.0971	H7,H8	
+48	MEFV	up	KO	orig_52	Macrophages ITGA4+	-1.423	-0.5156	65	-3.325	0.866	0.4506	0.1084	H7,H8	
+49	IFI30	up	KO	orig_52	Macrophages ITGA4+	-1.391	-0.5051	69	-2.445	0.954	0.2534	0.0032	H8	isg_effector
+50	GEM	down	OE	extra_83	Macrophages CD163-hi	-1.294	-1.32	198		-0.971	0.0676	0.0034	none	
+51	PDCD1LG2	up	KO	orig_52	Macrophages ITGA4+	-1.293	-0.4726	33	-2.004	0.977	0.3472	0.0525	H7,H8	brake_or_failed_axis
+52	KIFC3	up	KO	extra_83	Macrophages CD163-hi	-1.279	-0.2843	48		1.995	0.25	0.002	H8	
+53	GPC4	down	OE	extra_83	Macrophages CD163-hi	-1.26	-1.291	199		-1.118	0.125		none	
+54	CD274	up	KO	orig_52	Macrophages ITGA4+	-1.168	-0.4314	42	-4.426	1.27	0.7184	0.3896	H2,H7,H8	brake_or_failed_axis
+55	EPB41L3	up	KO	extra_83	Macrophages CD163-lo	-1.131	-0.6729	39		1.839	0.2565	0.0035	H8	
+56	LRP5	down	OE	extra_83	Macrophages CD163-hi	-1.121	-1.174	200		-0.906	0.1763	0.0238	none	
+57	NRG1	up	KO	extra_83	Macrophages ITGA4+	-1.103	-0.4099	32		2.104	0.2766	0.0388	H8	
+58	PLA2G4C	up	KO	orig_52	Macrophages CD163-hi	-1.044	-0.2356	55	-0.046	1.407	0.133	0.0037	none	
+59	LDLR	up	KO	orig_52	Macrophages ITGA4+	-1.037	-0.3883	41	-2.5	0.515	0.2009	0.0351	none	
+60	CEACAM4	up	KO	extra_83	Macrophages ITGA4+	-1.017	-0.3815	48		1.117	0.25	0.023	H8	
+61	ANKRD22	up	KO	extra_83	Macrophages ITGA4+	-0.9467	-0.3584	49		2.468	0.2347	0.0313	H8	
+62	FGD5	down	OE	extra_83	Macrophages CD163-hi	-0.8529	-0.9469	199		-0.965	0.25		H8	
+63	ENOX1	down	OE	extra_83	Macrophages CD163-hi	-0.8205	-0.9194	199		-1.979	0.4034	0.1563	H7,H8	
+64	SLC2A3	up	KO	orig_52	Macrophages CD163-hi	-0.7396	-0.1723	20	-2.311	1.784	0.2109	0.0151	H8	
+65	ADGRA3	down	OE	extra_83	Macrophages CD163-hi	-0.7148	-0.8299	198		-1.219	0.025		none	
+66	MGST2	up	KO	orig_52	Macrophages CD163-lo	-0.6873	-0.4084	48	-0.417	0.884	0.1628	0.0061	none	
+67	SPRED1	up	KO	extra_83	Macrophages CD163-lo	-0.6829	-0.4058	41		0.883	0.2		H8	
+68	CST7	up	KO	orig_52	Macrophages ITGA4+	-0.5966	-0.2428	12	-2.961	1.392	0.1605	0.005	none	
+69	STK10	up	KO	extra_83	Macrophages CD163-hi	-0.5885	-0.1409	75		0.859	0.0625		none	
+70	SLC8A1	up	KO	extra_83	Macrophages CD163-lo	-0.5664	-0.3364	47		0.944	0.2303	0.0153	H8	
+71	FAR2	down	OE	extra_83	Macrophages CD163-hi	-0.5402	-0.6821	199		-1.259	0.2073	0.0037	H8	
+72	EML1	down	OE	extra_83	Macrophages CD163-hi	-0.4432	-0.6	199		-2.451	0.25		H8	
+73	ADGRB3	down	OE	extra_83	Macrophages CD163-hi	-0.4154	-0.5764	92		-2.552	0.2073	0.0037	H8	
+74	PCBP3	down	OE	extra_83	Macrophages CD163-hi	-0.4084	-0.5706	198		-1.035	0.025		none	
+75	SAMD4A	up	KO	extra_83	Macrophages ITGA4+	-0.3635	-0.1659	40		1.288	0.2		H8	
+76	ARHGAP24	down	OE	extra_83	Macrophages CD163-hi	-0.344	-0.5161	199		-1.468	0.125	0.0024	none	
+77	CACNB4	down	OE	extra_83	Macrophages CD163-hi	-0.3433	-0.5155	199		-0.973	0.4347	0.0599	H7,H8	
+78	BHLHE40	up	KO	orig_52	Macrophages CD163-hi	-0.3178	-0.08467	22	-1.997	1.089	0.2756	0.0149	H8	
+79	LILRA5	up	KO	orig_52	Macrophages CD163-hi	-0.2365	-0.06779	20	-4.23	1.12	0.2825	0.0418	H8	
+80	PMP22	up	KO	extra_83	Macrophages ITGA4+	-0.2186	-0.118	28		2.415	0.25	0.0031	H8	
+81	SLC1A3	up	KO	extra_83	Macrophages CD163-hi	-0.2054	-0.06132	17		1.744	0.2568	0.0192	H8	
+82	FBXO16	down	OE	extra_83	Macrophages CD163-hi	-0.005118	-0.2291	198		-0.601	0.0031	0.0031	none	
+83	WDR49	down	OE	extra_83	Macrophages CD163-hi	0.03857	-0.1921	200		-1.648	0.0625	0.008	none	
+84	C5AR1	up	KO	orig_52	Macrophages CD163-hi	0.07211	-0.003685	26	-0.773	0.98	0.3099	0.0333	H8	
+85	AC104123.1	up	KO	extra_83	Macrophages CD163-hi	0.08986	0	0		1.181	0.25		H8	
+86	AC007991.3	up	KO	extra_83	Macrophages ITGA4+	0.1389	0	0		1.145	0.2		H8	
+87	ALDH2	up	KO	extra_83	Macrophages CD163-lo	0.1547	0.09325	30		0.661	0.075	0.0382	none	
+88	PDE7B	down	OE	extra_83	Macrophages CD163-hi	0.2093	-0.04765	199		-1.645	0.5464	0.1018	H3,H3b,H4,H5,H7,H8	
+89	ITGAX	up	KO	orig_52	Macrophages CD163-hi	0.2175	0.02651	18	0.572	0.905	0.3338	0.0678	H7,H8	
+90	AC012368.1	down	OE	extra_83	Macrophages CD163-hi	0.2655	0	0		-1.151	0.25		H8	
+91	PRDM1	up	KO	extra_83	Macrophages ITGA4+	0.2686	0.04281	54		0.723	0.8803	0.533	H1,H2,H7,H8	
+92	MGLL	down	OE	extra_83	Macrophages ITGA4+	0.2899	0.3443	198		-0.528	0.0328	0.0133	none	
+93	CDKN1A	up	KO	orig_52	Macrophages ITGA4+	0.3026	0.05401	22	-1.185	1.032	0.4223	0.1932	none	
+94	IFIT2	up	KO	orig_52	Macrophages CD163-hi	0.3226	0.04834	31	-0.767	0.727	0.0767	0.0069	none	isg_effector
+95	GULP1	down	OE	extra_83	Macrophages CD163-hi	0.3292	0.05388	200		-2.212	0.25		H8	
+96	CR1L	up	KO	orig_52	Macrophages CD163-hi	0.3659	0.05733	36	-3.015	0.974	0.0625		none	
+97	EPN2	down	OE	extra_83	Macrophages CD163-hi	0.4085	0.121	199		-0.883	0.0625		none	
+98	ATP13A2	up	KO	extra_83	Macrophages CD163-hi	0.4189	0.06834	80		0.831	0.2647	0.0079	H8	
+99	COL23A1	up	KO	extra_83	Macrophages CD163-hi	0.4328	0.07123	61		1.05	0.2036	0.0073	H8	
+100	SDS	up	KO	extra_83	Macrophages CD163-hi	0.5876	0.1034	23		1.027	0.2312	0.0158	H8	
+101	IL21R	up	KO	orig_52	Macrophages CD163-hi	0.688	0.1242	33	-0.097	1.043	0.5398	0.2762	none	brake_or_failed_axis
+102	MYOF	up	KO	extra_83	Macrophages CD163-hi	0.7036	0.1275	61		1.323	0.25		H8	
+103	IFI27	up	KO	orig_52	Macrophages CD163-hi	0.8866	0.1655	13	-2.684	1.663	0.1684	0.0088	none	isg_effector
+104	SDC3	up	KO	orig_52	Macrophages ITGA4+	0.9109	0.2548	30	0.117	0.735	0.25	0.0051	H8	
+105	CD40	up	KO	orig_52	Macrophages CD163-hi	1.009	0.1908	81	0.036	1.007	0.9063	0.5782	H1,H2,H3,H3b,H4,H6,H7,H8	
+106	BASP1	up	KO	extra_83	Macrophages CD163-hi	1.12	0.214	27		1.643	0.075	0.0064	none	
+107	TCF7L1	up	KO	extra_83	Macrophages CD163-hi	1.163	0.2229	50		3.095	0.25		H8	
+108	ANOS1	up	KO	extra_83	Macrophages CD163-hi	1.262	0.2434	39		1.44	0.0997	0.0161	none	
+109	GFRA2	down	OE	extra_83	Macrophages CD163-hi	1.292	0.8691	199		-1.009	0.25		H8	
+110	TMEM163	up	KO	extra_83	Macrophages CD163-hi	1.295	0.2502	43		1.368	0.5295	0.3058	H7,H8	
+111	C5AR2	down	OE	extra_83	Macrophages CD163-hi	1.313	0.887	199		-0.698	0.079	0.0071	none	
+112	MMP12	up	KO	orig_52	Macrophages CD163-lo	1.365	0.8142	55	4.064	2.643	0.3731	0.0686	H7,H8	
+113	SEMA3C	down	OE	extra_83	Macrophages CD163-hi	1.799	1.298	199		-1.508	0.2623	0.007	H8	
+114	FUCA1	up	KO	extra_83	Macrophages CD163-hi	1.885	0.3728	161		0.593	0.2206	0.0104	H8	
+115	IL4I1	up	KO	orig_52	Macrophages CD163-hi	1.96	0.3885	42	0.817	1.026	0.145	0.0097	none	brake_or_failed_axis
+116	OSBPL6	up	KO	extra_83	Macrophages CD163-hi	2.305	0.46	24		1.16	0.25		H8	
+117	PLAU	up	KO	orig_52	Macrophages CD163-hi	3.321	0.671	47	0.006	1.154	0.8526	0.508	H1,H2,H7,H8	
+118	MACROD2	down	OE	extra_83	Macrophages CD163-hi	4.797	3.836	198		-0.815	0.237	0.0037	none	
+119	SERPINB9	up	KO	extra_83	Macrophages ITGA4+	5.675	1.827	139		0.712	0.2091	0.0055	H8	
