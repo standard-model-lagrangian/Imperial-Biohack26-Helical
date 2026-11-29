@@ -1,0 +1,3 @@
+cohort	auroc_pos_vs_neg	cond1_auroc_ge_7of9	n_pos_z_gt_1_64	cond2	mean_pos_z	median_all_cytosig_z	cond3	cohort_pass	GATE_PASSED
+Discovery	0.8888888888888888	True	3	True	9.200393779099354	5.841253416292582	True	True	False
+Replication	0.6666666666666666	False	3	True	5.813031471929951	2.8501932607387275	True	False	False

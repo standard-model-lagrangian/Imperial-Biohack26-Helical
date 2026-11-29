@@ -1,0 +1,10 @@
+mechanism	gene	footprint	role	reason
+TNF	TNF	CYTO:TNFA	positive	anti-TNF approved in Crohn's
+IL12/23 p40	IL12B	CYTO:IL12	positive	ustekinumab approved in Crohn's
+IL6	IL6	CYTO:IL6	positive	PF-04236921 phase 2 efficacy in Crohn's; olamkicept in UC
+IL17A	IL17A	CYTO:IL17A	negative	secukinumab worsened Crohn's
+IL13	IL13	CYTO:IL13	negative	tralokinumab and anrukinzumab failed in UC
+IL10	IL10	CYTO:IL10	negative	IL-10 is protective; loss causes very-early-onset IBD
+IFNG	IFNG	CYTO:IFNG	reported	fontolizumab missed its endpoint; drug question unclear
+IL1B	IL1B	CYTO:IL1B	reported	no clear IBD trial
+JAK	JAK1;JAK2;TYK2	PROG:JAK-STAT	reported	JAK inhibitors approved; one mechanism, different footprint type

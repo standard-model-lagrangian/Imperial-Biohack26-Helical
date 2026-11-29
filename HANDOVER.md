@@ -19,9 +19,15 @@ Shared log for any agent (or person) picking up work in this folder. **Append an
     - `IBDverse_focus_69k_qc_clean.h5ad` (`63,094 × 28,868`, SHA-256 `7a257745da6812e10426624cfea58e9542ab0e52e06e1792195aaf27e1c46370`) — ready for Geneformer / scVI / target ranking.
     - `IBDverse_TI_atlas_300k_qc_annotated.h5ad` (`300,000 × 33,538`, SHA-256 `cbcdd49e1c7c25feddc0e6d60f6a8dd7f9d52eebef849bfaea43c295a5bc22bf`).
   - See `results/QC_ANALYSIS_REPORT.md` for the original run summary and [the DE review](results/DE_REVIEW.md) for corrected source QC provenance, donor support and next-run priorities. Stage 03 is a cell-level marker screen. The completed [Stage 05 cohort-supported DE table](results/stage_05_donor_de/replicated.tsv) contains 333 macrophage gene–label pairs from separate donor-level fits in the two published cohorts.
-- **Submission 1 (built, not yet submitted):** [submission1/submission1_top100.csv](submission1/submission1_top100.csv). It is external-evidence-first: Leif's literature list, Szonja's evidence prior and Open Targets, filtered and ordered with the Stage 05 × PyDESeq2 consensus DE. It has no FM or LR score in the ranking. [submission1/README.md](submission1/README.md) holds the method, the pre-registered probe (expected hits under eight hidden-list hypotheses), the decision rules for submission 2 and a rationale draft.
+- **Submission 1 (scored 45.63, 36 hits, rationale 7/25):** [submission1/submission1_top100.csv](submission1/submission1_top100.csv). It is external-evidence-first: Leif's literature list, Szonja's evidence prior and Open Targets, filtered and ordered with the Stage 05 × PyDESeq2 consensus DE. It has no FM or LR score in the ranking. [submission1/README.md](submission1/README.md) holds the method, the pre-registered probe (expected hits under eight hidden-list hypotheses), the decision rules for submission 2 and a rationale draft.
+
+- **Backfill footprint test (2026-11-29, done): gate failed.** See [backfill/RESULTS.md](backfill/RESULTS.md). PROGENy, CollecTRI and CytoSig reversal against the Stage 05 signatures cannot separate positive from negative clinical controls in Replication (AUROC 0.67; IL-10 scores like IL-6). Reversal is therefore report-only, with no weight and no veto. The swap comparison is external-evidence-only: the score-led 20-swap set gains under H3–H5 and loses under H1–H2, and 7 of its incoming genes fail a biology check. Candidate lists are in `backfill/submission2_candidates/`. No decision on submission 2 yet.
 
 - **Frederick's DE for the last 39.** Start with the [last-39 runbook](submission1/FREDERICK_DE_LAST_39.md). The [candidate pool](submission1/leif39_candidate_pool.tsv) contains 383 eligible genes. The [39 picks](submission1/leif39_reselected.tsv) use Frederick’s cohort evidence and enrichment for ranking. The [alternative top 100](submission1/alt_leif_top100_reselected39.csv) preserves Leif's first 61 ranks.
+
+- **Crick NEMO 4-FM Pipeline (completed, outputs mirrored locally):** See [hpc/nemo_ibd_fm/README.md](hpc/nemo_ibd_fm/README.md) for full cluster paths (`/nemo/project/proj-datachallenge/shared/ext-steinmf-ibd/`), `$HOME` 5 GB cap rules, venv/module setup, and NPZ schema. `Geneformer-V2-104M`, `STATE SE-600M`, `STATE ST-SE-Replogle`, and `TranscriptFormer tf_sapiens` are complete and mirrored locally under `artifacts/nemo_ibd_fm/`; `scGPT` (`65265830`) + `06_score_rank` (`65265831`) also completed and their outputs were pulled. The cluster cosine-score diagnostics contain missing values.
+
+- **Frozen embedding probe reviewed (2026-11-29).** The [local probe](hpc/nemo_ibd_fm/isp_probe_check.py) and [ensemble](hpc/nemo_ibd_fm/isp_probe_ensemble.py) reproduced all 16 tables from the three-model run before scGPT was added. The 52-gene panel overlaps eight of Frederick's selected 39. STATE SE fails the repeated-input check, and a chip-g Discovery-to-Replication sensitivity gives positive-control AUROC 0.47 for the three-model ensemble. The later four-model run gives positive-control AUROC 0.608 before DE adjustment and 0.508 after. Treat the current ranks as exploratory.
 
 ## Files
 
@@ -31,6 +37,7 @@ Shared log for any agent (or person) picking up work in this folder. **Append an
 | `data/README.md` | Data provenance and `obs` column guide. |
 | `pipeline/` | Deterministic, SHA-256 chained stages (`stage_00`..`stage_04`, `provenance.py`, `verify_trace.py`). |
 | `hpc/run_qc_pipeline.pbs` | CX3 PBS batch script (8 CPUs, 96 GB RAM, `$TMPDIR` NVMe staging). |
+| `hpc/nemo_ibd_fm/` | Crick NEMO 4-FM perturbation pipeline (`README.md` runbook, Python runners, `setup_nemo_envs.sh`, Slurm `.sbatch` scripts, and `inputs/` from `origin/szonja@2ca2dad`). |
 | `results/QC_ANALYSIS_REPORT.md` | Executive summary of reads/QC status, lineage/donor findings, batch confounding, and ClawBio baseline. |
 | `results/pipeline_trace.json`, `results/checksums.sha256` | Cryptographic stage DAG and `shasum -a 256 -c` manifest (50 files). |
 | `results/cx3_large_artifacts.sha256` | SHA-256 ledger for multi-GB `.h5ad` and `*_full.csv` outputs on CX3. |
@@ -162,3 +169,94 @@ Sources:
 
 - Removed PyDESeq2 and shared-term weighting from the selector. It uses the same either-cohort screen and ranks with Frederick’s cohort significance, Frederick’s archived enrichment, and the existing Open Targets evidence. The local enrichment snapshot includes significant Frederick-only terms from the archived run.
 - Added the [last-39 runbook](submission1/FREDERICK_DE_LAST_39.md) and linked it from the repo README. The 383 candidates produce 39 baseline picks, including 24 with both-cohort significance in at least one cell label and nine qualifying through Replication alone. Follow-on model scores are a separate step.
+
+### 2026-11-28 — Crick NEMO 4-FM perturbation pipeline staged for Szonja's 52 targets
+
+- Staged a NEMO-compliant Slurm + Python pipeline under [hpc/nemo_ibd_fm/](hpc/nemo_ibd_fm/) and `/nemo/project/proj-datachallenge/shared/ext-steinmf-ibd/` (`$HOME` kept at `19M / 5.0G` quota) to evaluate Szonja's 52 curated up-regulated macrophage genes from `origin/szonja@2ca2dad` (`go_pipeline/output/pathways_curated.csv`, `keep == 'keep'`, 68 macrophage DE pairs across `cd163_hi`=36, `itga4`=23, `cd163_lo`=9, plus 30 expressed `Fibroblasts` checks).
+- Built 3 isolated Python 3.11.5 venvs (`gf_scgpt`, `transcriptformer`, `state`) and pre-downloaded all 4 model checkpoints (`Geneformer-V2-104M` 409M, `scGPT_human` 198M, `TranscriptFormer tf_sapiens` 1.9G, `STATE SE-600M` + `ST-SE-Replogle` 53G) in NEMO setup job `65265516` (`SETUP_EXIT=0`).
+- Ran `00_build_inputs.sbatch` (`65265575`, exit 0) on `IBDverse_focus_69k_qc_clean.h5ad` across the 4 primary labels (`Fibroblasts`, `Macrophages CD163-hi`, `Macrophages CD163-lo`, `Macrophages ITGA4+`), generating `unperturbed_panel.h5ad` (`2,000` cells: 300 `Healthy` + 200 `CD_inflamed` per label) and `perturbed_panel.h5ad` (`87,600 × 28,868`, 2.4 GB, `428` KO/OE edit blocks covering all 52 candidates, 60 neutral `null_bg` blocks/direction, and 56 positive/negative IBD controls/direction).
+- Verified `ST-SE-Replogle` (`pert_onehot_map.pt`, 2,024 genes) overlaps only `3/52` Szonja targets (`IFITM2`, `IFITM3`, `MT2A`) + `TYK2`, so equal-weighted scoring uses the 4 full-coverage models (`Geneformer-V2-104M`, `scGPT`, `TranscriptFormer tf_sapiens`, `STATE SE-600M`) with `ST-SE-Replogle` + a 2-minute PCA diagnostic reported alongside. All downstream Slurm scripts (`01`–`06`) passed `sbatch --test-only` on `ga100`/`ncpu`. Launch command: `ssh nemo 'bash /nemo/project/proj-datachallenge/shared/ext-steinmf-ibd/slurm/submit_all.sh --skip-build'`.
+
+### 2026-11-29 — NEMO outputs pulled locally + cluster runbook added
+
+- Completed `STATE SE-600M` (`65265590`, `24m37s`), `STATE ST-SE-Replogle` (`65265591`, `1m40s`), `Geneformer-V2-104M` (`65265587` + `geneformer_coverage.tsv` via `65265821`), and `TranscriptFormer tf_sapiens` (`65265826`, `22m22s`, after adding `obs['assay'] = "10x 3' v3"` and `observed=True` fixes).
+- Pulled all completed outputs (`geneformer_emb.npz`, `geneformer_coverage.tsv`, `state_se_emb.npz`, `state_st_jurkat_scores.tsv`, `state_st_vocab_overlap.tsv`, `transcriptformer_emb.npz`, `transcriptformer_coverage.tsv`) plus `unperturbed_panel.h5ad`, `edit_manifest.tsv`, `szonja_52_targets.tsv`, and `szonja_52_pairs.tsv` into gitignored `artifacts/nemo_ibd_fm/`.
+- Added [hpc/nemo_ibd_fm/README.md](hpc/nemo_ibd_fm/README.md) documenting cluster access, the 5 GB `$HOME` cap, ESS paths, Python 3.11 module/venv rules, solved dependency/schema traps, NPZ schema, and copy-paste rsync/resubmit commands.
+- Open on NEMO: `scGPT` (`65265830`, `ga101`) is finishing, followed by `06_score_rank` (`65265831`, `ncpu`); pull remaining outputs with `rsync -rvltoD nemo:/nemo/project/proj-datachallenge/shared/ext-steinmf-ibd/outputs/ artifacts/nemo_ibd_fm/outputs/`.
+
+### 2026-11-29 — submission 1 leaderboard read-out (we are UMImaxxing, rank 8/14)
+
+- Submission 1 (`submission1_top100.csv`) scored 45.63: 36 hits (overlap 12.60 = 0.35 per hit), ranking quality 8.18, functional 17.86 (5/7, same as 9 other teams), rationale 7/25 (lowest on the board: model use 0, example target 0, ranking logic 1). The DE baseline has 2 hits, so R = 20.6 and the scorer rewards external evidence; the two most model/atlas-heavy teams (panacea, Unravel) have 2–4 hits but the top rationale scores.
+- 36 hits is about half the pre-registered H1–H4 expectations (65–82), so the hidden list is not Open Targets top-N or our curated set. The nearest prediction is H5 (curated ∩ FM-visible, 41).
+- Ranking quality is not binary nDCG@100 (several teams exceed its maximum), so it likely weights hits by hidden-list rank. Our 0.227 points per hit is the best among teams with 30+ hits: the top of the list is right, breadth is the problem.
+- Cheapest gains: rationale (median model use 2 and example target 3 would add ~5 points), then more hits in ranks 21–100. Candidate tail changes: drop the atlas-only consensus genes at 95–100 and test whether the excluded IBD efficacy failures (IL17A, IFNG, IL13, SMAD7, ICAM1 …) are in the hidden list.
+- No files changed apart from this log.
+
+### 2026-11-29 — cost check for the planned bottom-39 swap (DE → Szonja GO filter → FM ensemble)
+
+- Probe hypotheses applied to the bottom 39: submission 1 ranks 62–100 carry about a third of its expected hits (H3 24/79, H5 13/41), which scales to roughly 8–12 of the observed 36. Frederick's current 39 DE picks score H3 8, H5 5, so the swap costs an estimated 5–10 hits (about 2–3.5 overlap points plus ranking quality) against about 2–5 model-use rationale points. Of the 383-gene DE pool, only 27 are in the curated (H3) set and 38 in Open Targets top 300.
+- Advice given: keep submission 1's top 61, not Leif's (Leif OT100 34 against 65); put an external-evidence floor on the FM-ranked pool or order externally supported picks first; leave ST-SE-Replogle (3/52 coverage) out of the ensemble average; rank-normalise per model against the null_bg blocks; check the positive controls; control for expression. No files changed apart from this log.
+
+### 2026-11-29 — frozen Geneformer ISP with a linear disease probe (local, no cluster jobs)
+
+- Reviewed local state: new `AGENTS.md` (same instructions as CLAUDE.md), updated `hpc/nemo_ibd_fm/README.md` runbook (scGPT was still running and `06_score_rank` pending at last check), `origin/fung` (Harvey: Geneformer-only run 1 top 100, null-control NA bug fix) and `origin/szonja@2ca2dad` (GO pipeline on Frederick's DE).
+- Added [isp_probe_check.py](hpc/nemo_ibd_fm/isp_probe_check.py). It reads the mirrored `artifacts/nemo_ibd_fm/outputs/geneformer_emb.npz`, fits a per-label L2 logistic regression (healthy vs CD_inflamed) on the 2,000 unperturbed panel cells with 5 donor-grouped folds, and scores each edited cell with the fold model that never saw its source donor. Score = change in logit from source to edited cell (KO on cells that expressed the gene). z is against the 15 null_bg genes per label and edit type. The DE score is from donor pseudobulk on the full strict focus H5AD. Outputs in `results/isp_probe_check/` (blocks, probe AUROC, Spearman, controls).
+- Probe: donor AUROC 0.76–0.85 (cell 0.72–0.79). Among healthy cells the same embeddings predict chip lot at AUROC 0.59–0.75, so batch is in the embedding; cohort is not (0.53–0.57).
+- Effect size: the median candidate KO moves 0.7% of the healthy–inflamed logit gap; the best moves 6–9%. The null 5–95% range is −2.7% to +1.4%.
+- DE echo: Spearman of the ISP score with DE is 0.2–0.56 (KO −0.33 signed, 0.41 absolute; OE 0.57). That is below 0.8, so it is not just repeating DE, but there is little independent signal: after regressing out DE, Szonja's candidate KOs no longer beat null (AUROC 0.54, p 0.19).
+- Controls: cell-intrinsic positive KOs (JAK1/2, TYK2, MAP3K8, TNF, TNFSF15) beat null weakly (AUROC 0.63, p 0.04; 0.61, p 0.08 after removing DE). Negative controls do not move healthy-ward (0.37; 0.33 after DE), and SQSTM1 KO moves inflamed-ward in two macrophage labels. NR3C1 and ITGB7 KO move inflamed-ward, but both genes are lower in inflamed tissue, so that is the DE direction, not drug biology.
+- Top candidate KOs are the interferon programme (LAP3, GBP5, GBP1, IFITM3, TAP1, CXCL9, STAT1, VAMP5), plus NAMPT, PIM1, PDCD1LG2 and IL2RA. The ISG effectors are the family the biology review dropped; STAT1/JAK is the druggable node.
+- Reading: frozen Geneformer separates positive from negative controls a little and adds a small signal beyond DE. Fine-tuning would sharpen the classifier (probe AUROC has room) but not the size of a single-gene KO shift, so it is low priority for ranking. Open: run the same probe on TranscriptFormer and STATE SE (embeddings already mirrored) and scGPT when it lands, then rank by agreement.
+
+### 2026-11-29 — linear-probe ISP on TranscriptFormer and STATE SE, plus a 3-model ensemble
+
+- `isp_probe_check.py` now takes `--model` (geneformer, transcriptformer, state_se, scgpt) and writes `<model>_*.tsv`. Added [isp_probe_ensemble.py](hpc/nemo_ibd_fm/isp_probe_ensemble.py): mean null-calibrated z across models, re-calibrated against the null genes, plus agreement counts and the same control and DE-residual tests. Outputs in `results/isp_probe_check/ensemble_*.tsv`.
+- Probes: TranscriptFormer donor AUROC 0.77–0.84, STATE SE 0.80–0.83, Geneformer 0.76–0.85. Chip lot among healthy cells: TranscriptFormer 0.41–0.76, STATE SE 0.44–0.64.
+- DE echo: Spearman with DE is 0.05–0.59 for every model, so none is above 0.8. After regressing out DE, candidate KOs no longer beat null in any model (AUROC 0.50–0.54) or in the ensemble (0.51).
+- Controls: only Geneformer separated the cell-intrinsic positive KOs from null (0.63). TranscriptFormer 0.55, STATE SE 0.48, ensemble 0.59 (p 0.12) and 0.52 after DE. NR3C1 OE moves healthy-ward in the ensemble (0.85, n 4) but loses it after DE.
+- Model agreement is low: pairwise Spearman of candidate KO z is 0.20–0.35, and 0.14–0.30 after DE.
+- The consistent result is the IFN-γ/JAK–STAT1 programme in ITGA4+ and CD163-lo macrophages. Ensemble top 10: GBP1, STAT1, LAP3, GBP5, VAMP5, IFITM3, CXCL10, NAMPT, CR1, F13A1. All three models agree (z < −1) on GBP1, STAT1, VAMP5, F13A1, CXCL9 and PDE4B. F13A1 is review-dropped and PDE4 inhibitors failed in IBD trials.
+- Reading: the frozen-FM ensemble does not add a ranking signal beyond DE and does not recover the positive controls. Use it for the model-use rationale and as a tie-break, not for selection. STAT1 is the defensible example (JAK inhibitors are approved in IBD). Open: add scGPT when its embeddings land (rerun both scripts).
+
+### 2026-11-29 — Local embedding probe validation
+
+- Replayed the three probe runs and ensemble in a scratch directory. All 16 tables matched byte for byte. Each archive held 87,600 finite embeddings with matching metadata and 428 edit blocks. Compared with Frederick's shortlist and candidate pool, the 52 genes overlap 8 of 39 and 22 of 383 respectively.
+- Geneformer and TranscriptFormer returned identical embeddings for all 26,290 zero-count KO rows and their unedited sources. STATE SE differed for every one. Median relative embedding change was 8.54%. Applied to the same probe, the median absolute no-op block score was roughly half the median absolute expressed-KO block score. The public STATE loader randomly orders tied counts, which could explain the variation. The installed build used on NEMO still needs to be checked. Excluding STATE SE from the existing ensemble increased descriptive positive-control AUROC from 0.589 to 0.604 and changed four of its top ten genes.
+- Ran a separate sensitivity with fold-local scaling, donor-weighted fitting and donor-averaged edit scores. With chip-g-only Discovery training and Replication evaluation, the three-model KO ensemble scored 0.469 for the script's selected positives versus nulls. A logistic probe trained on log-normalized counts and scored on the same one-gene zeroing operation scored 0.650. These are descriptive values because gene–label blocks share donors and genes.
+- The current probe also pools expression-quintile nulls within each label and edit type, scores targets without verifying pre-edit token coverage, and ranks by the most extreme cell type. The open corrections are deterministic paired tokenization with no-op checks, a coverage and cell-identity check, and a matched baseline with cohort validation. Probe code and result tables were preserved.
+
+### 2026-11-29 — scGPT added; 4-model probe ensemble
+
+- NEMO (read-only, via the guardrails skill): scGPT job `65265830` COMPLETED 0:0 in 36 min, and scoring job `65265831` COMPLETED. Pulled `scgpt_emb.npz` (86 MB), `scgpt_coverage.tsv`, `nemo_fm_52_ranked.csv`, `nemo_fm_per_pair_scores.tsv` and `nemo_fm_diagnostics.md` to `artifacts/nemo_ibd_fm/outputs/`. Nothing was written on the cluster.
+- The cluster's cosine-shift scoring (`score_and_rank.py`) wrote `nan` control z and PCA correlations for Geneformer, scGPT and TranscriptFormer in `nemo_fm_diagnostics.md`, probably because the KO in-window gate makes them NA. Do not use `nemo_fm_52_ranked.csv` until that is fixed; use `results/isp_probe_check/ensemble_candidate_ranking.tsv`.
+- scGPT probe: donor AUROC 0.79–0.82, but it predicts chip lot among healthy cells at 0.57–0.87 (0.87 in CD163-lo), the most batch of the four. It repeats DE the most (Spearman 0.41–0.61; KO absolute 0.60). Its null genes barely move (5–95% −0.7% to +0.5% of the gap), so its z values are inflated (to −21). Cell-intrinsic positive KOs 0.53, and 0.36 after removing DE.
+- The ensemble now caps each model's z at ±5 before averaging, so scGPT cannot dominate. Four models: cell-intrinsic positive KOs AUROC 0.61 (p 0.08) and 0.51 after DE; candidate KOs 0.76 and 0.57 (p 0.07) after DE; negative controls 0.51 and 0.43. Pairwise agreement on candidate KO z is 0.20–0.41; scGPT agrees best with Geneformer (0.41).
+- Ensemble top 10: GBP1, VAMP5, LAP3, GBP5, IFITM3, TAP1, MT2A, CR1, STAT1, CXCL9, all IFN-γ/JAK–STAT1 programme in ITGA4+, CD163-hi and CD163-lo macrophages except CR1. All four models agree (z < −1) on GBP1, VAMP5, STAT1, CXCL9, F13A1 and PDE4B. STAT1 has 3 labels below z −2.
+- Conclusion is unchanged from three models: no ranking signal beyond DE and no recovery of the positive controls. Use the ensemble for the model-use rationale and as a tie-break; STAT1 is the example target.
+
+### 2026-11-29 — critique of the "scFM pivot" proposal and backfill plan
+
+- Reviewed an external proposal (drop scFM fine-tuning, use the 0.65 log-count LR probe as disease axis, project public perturbation signatures, scFM context gating, safety and bootstrap) against results on `frederick`, `origin/fung`, `origin/szonja` and `origin/leif`. Saved the critique and a stepwise build plan in [backfill/PLAN.md](backfill/PLAN.md).
+- Main corrections: 0.47 vs 0.65 is within noise (about six positive genes sharing donors, 0.47 from a three-model run that includes the non-deterministic STATE SE). The robust result is no signal beyond DE in any of four models. Zeroing a gene in a linear log-count probe is −w·x, which is a DE proxy, so use the Stage 05 cohort-split limma signatures as the disease axis. Replogle and LINCS barely cover this pool (ST-SE-Replogle 3/52), so use PROGENy, CollecTRI and CytoSig footprints. Cut scFM context gating, since one reference per class leaves ranks unchanged. The leaderboard rewards external evidence, so the reversal score orders and vetoes only within external-evidence tiers.
+- Pool to score: 391 genes (Frederick's 383 ∪ Szonja keep-52, minus submission 1). Nothing has been run. Open: Steps 1–7 in the plan; pre-register the positive-control gate and the probe.py swap cost before choosing the 39.
+
+### 2026-11-29 — backfill proposal checked against completed benchmarks
+
+- Verified the four-model control results, the 391 possible additions, the scoring brief and Harvey’s offline data-only versus data-plus-model comparison. The latter increased held-out hits in the top 20 from 4 to 6 while total hits in the top 100 went from 10 to 9. This supports keeping model evidence in the rationale and testing ordering separately from target selection.
+- Recommended auditing coverage and distinct footprints before scoring, validating within mapped mechanism classes, and bootstrapping the Stage 05 fit with its covariates. A failed validation gate should disable reversal-based vetoes as well as ranking weights. The decision on individual tail swaps remains open. No model jobs, footprint scoring or submission changes were made.
+
+### 2026-11-29 01:35 — backfill pre-registration frozen (before any scoring)
+
+- Revised [backfill/PLAN.md](backfill/PLAN.md) after review and wrote [backfill/PREREGISTRATION.md](backfill/PREREGISTRATION.md). Footprints were downloaded to `backfill/refs/`: PROGENy top 500, CollecTRI and CytoSig 43 cytokines.
+- SHA-256 before scoring: PREREGISTRATION.md `f826d5632b2f0e5662d3246bea6aa4d408d37e67c25d35d7fa94916e84374984`, footprint_map.tsv `65c2846e0e1124fc50ae41ac5d6991b5f94c679f984f46839322da251e015bc1`, controls.tsv `dea4359a7298b60417612eb3078438899b7b7c9c28bfc14566ab12a2867a29c2`.
+
+### 2026-11-29 — backfill footprint reversal run (pre-registered)
+
+- Ran `backfill/build_pool.py`, `reversal.py`, `bootstrap.py`, `safety.py` and `select.py` (shared code in `fplib.py`). Pool: 391 genes. 42 have a footprint, sharing 35 distinct footprints; 6 mappings have outside direction evidence (3 support, 3 contradict). Atlas coverage for the pool was rebuilt in `backfill/expression_coverage/` (1,081 genes).
+- The gate failed in Replication (AUROC 0.67 against the required 0.78). Bootstrap intervals confirm that all controls are robustly on. The Python re-fit of Stage 05 matches limma at ρ ≥ 0.999. DE echo is 0.18. Five essential genes were removed and 78 epithelial bystanders flagged.
+- Swaps against submission 1 ranks 62–100: A = B (one swap, EPSTI1 → CD274; do not use, because PD-L1 blockade causes colitis). C (20 swaps) is H1 65→59, H2 82→73, H3 79→93, H5 41→53, H6 28→32, H7 26→25. Amendment 1 (Open Targets as the final tie-break) is recorded in PREREGISTRATION.md.
+- Open: decide whether to submit a reviewed subset of C (✔ swaps CCR1, FKBP1A, RHBDF2, SIRT1; check why FKBP1A was excluded earlier) or keep the submission 1 tail. Any reviewed subset is post-hoc and needs probe counts. Paste the rationale draft from RESULTS §6. Nothing committed.
+
+### 2026-11-29 — STORY.md added
+
+- Added [STORY.md](STORY.md), a plain-English, step-by-step summary of the project (QC → donor DE → submission 1 → four-scFM probe → pre-registered footprint test → swap options), with the key numbers and links. Nothing committed.

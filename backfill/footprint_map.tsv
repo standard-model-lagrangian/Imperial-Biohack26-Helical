@@ -1,0 +1,47 @@
+gene	footprint	source	evidence_class	preferred_intervention	reason
+STAT1	TF:STAT1	CollecTRI	direct	inhibit	STAT1 regulon; JAK inhibitors (approved in IBD) block STAT1 signalling
+STAT1	CYTO:IFNG	CytoSig	pathway	inhibit	STAT1 is the main IFN-gamma transcription factor
+STAT1	PROG:JAK-STAT	PROGENy	pathway	inhibit	STAT1 is a core JAK-STAT component
+STAT4	TF:STAT4	CollecTRI	direct	inhibit	STAT4 regulon; IL-12 signals through STAT4 and p40 blockade is approved
+STAT4	CYTO:IL12	CytoSig	pathway	inhibit	STAT4 mediates IL-12 responses
+BCL3	TF:BCL3	CollecTRI	direct	unknown	BCL3 regulon (NF-kB co-regulator); direction in IBD unclear
+BHLHE40	TF:BHLHE40	CollecTRI	direct	unknown	BHLHE40 regulon; no IBD intervention evidence
+CREM	TF:CREM	CollecTRI	direct	unknown	CREM regulon; no IBD intervention evidence
+EPAS1	TF:EPAS1	CollecTRI	direct	unknown	HIF-2alpha regulon; epithelial and myeloid roles conflict
+FOXO1	TF:FOXO1	CollecTRI	direct	unknown	FOXO1 regulon; no IBD intervention evidence
+NR1H3	TF:NR1H3	CollecTRI	direct	activate	LXR-alpha regulon; LXR agonists reduce colitis in mouse models
+RBPJ	TF:RBPJ	CollecTRI	direct	unknown	Notch effector regulon; Notch has opposing epithelial and myeloid roles
+RUNX2	TF:RUNX2	CollecTRI	direct	unknown	RUNX2 regulon; no IBD intervention evidence
+SATB1	TF:SATB1	CollecTRI	direct	unknown	SATB1 regulon (chromatin organiser); no IBD intervention evidence
+SIRT1	TF:SIRT1	CollecTRI	direct	activate	SIRT1 (deacetylase co-regulator); SIRT1 activators reduce colitis in mouse models
+HHEX	TF:HHEX	CollecTRI	direct	unknown	HHEX regulon; no IBD intervention evidence
+KDM5A	TF:KDM5A	CollecTRI	direct	unknown	KDM5A (histone demethylase co-regulator); no IBD intervention evidence
+DNMT3A	TF:DNMT3A	CollecTRI	direct	unknown	DNMT3A (methyltransferase co-regulator); no IBD intervention evidence
+HDAC5	TF:HDAC5	CollecTRI	direct	unknown	HDAC5 (co-repressor); no IBD intervention evidence
+THRB	TF:THRB	CollecTRI	direct	unknown	thyroid hormone receptor beta regulon; no IBD intervention evidence
+CXCL12	CYTO:CXCL12	CytoSig	direct	inhibit	CXCL12 response; CXCR4 antagonism reduces colitis in mouse models
+HGF	CYTO:HGF	CytoSig	direct	activate	HGF response; HGF promotes mucosal repair and HGF delivery reduces colitis in models
+TNFSF10	CYTO:TRAIL	CytoSig	direct	unknown	TRAIL response; protective and harmful roles both reported
+IL4R	CYTO:IL4	CytoSig	receptor	unknown	IL4R carries IL-4 signalling
+IL4R	CYTO:IL13	CytoSig	receptor	unknown	IL4R carries IL-13 signalling; IL-13 blockade failed in UC
+IL15RA	CYTO:IL15	CytoSig	receptor	unknown	IL-15 receptor alpha; no IBD trial evidence
+IL21R	CYTO:IL21	CytoSig	receptor	unknown	IL-21 receptor; anti-IL-21 was tested in Crohn's without clear efficacy
+CSF1R	CYTO:MCSF	CytoSig	receptor	unknown	M-CSF receptor; CSF1R blockade both reduces and worsens colitis in models
+MAP3K14	PROG:NFkB	PROGENy	pathway	unknown	NIK drives non-canonical NF-kB
+RIPK2	PROG:NFkB	PROGENy	pathway	unknown	RIPK2 transmits NOD2 signalling to NF-kB; NOD2 loss of function is the CD risk allele
+PELI1	PROG:NFkB	PROGENy	pathway	unknown	Pellino-1 is an E3 ligase in TLR/IL-1R to NF-kB signalling
+BIRC3	PROG:TNFa	PROGENy	pathway	unknown	cIAP2 in TNF receptor signalling; also restrains non-canonical NF-kB
+TMEM173	CYTO:IFN1	CytoSig	pathway	unknown	STING drives type I interferon
+CGAS	CYTO:IFN1	CytoSig	pathway	unknown	cGAS activates STING and type I interferon
+AIM2	CYTO:IL1B	CytoSig	pathway	unknown	AIM2 inflammasome releases IL-1beta
+CASP1	CYTO:IL1B	CytoSig	pathway	unknown	caspase-1 processes IL-1beta
+CASP4	CYTO:IL1B	CytoSig	pathway	unknown	caspase-4 non-canonical inflammasome
+GSDMD	CYTO:IL1B	CytoSig	pathway	unknown	gasdermin D pore releases IL-1beta
+MEFV	CYTO:IL1B	CytoSig	pathway	unknown	pyrin inflammasome releases IL-1beta
+NLRP1	CYTO:IL1B	CytoSig	pathway	unknown	NLRP1 inflammasome releases IL-1beta
+CARD8	CYTO:IL1B	CytoSig	inverse	unknown	CARD8 restrains NLRP3 activation
+CARD16	CYTO:IL1B	CytoSig	inverse	unknown	CARD16 (COP) inhibits caspase-1
+NFKBIZ	CYTO:IL17A	CytoSig	pathway	unknown	IkB-zeta mediates IL-17 and IL-1 target gene induction
+PIK3R5	PROG:PI3K	PROGENy	pathway	unknown	PI3K-gamma regulatory subunit
+PIK3AP1	PROG:PI3K	PROGENy	pathway	unknown	BCAP links TLR signalling to PI3K
+THBS1	CYTO:TGFB1	CytoSig	pathway	unknown	thrombospondin-1 activates latent TGF-beta

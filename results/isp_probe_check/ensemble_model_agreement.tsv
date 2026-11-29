@@ -1,0 +1,25 @@
+edit	subset	pair	rho_z	rho_z_resid_de
+KO	all blocks	geneformer vs transcriptformer	0.2380148450145563	0.13758246064082824
+KO	all blocks	geneformer vs state_se	0.22029755328681977	0.12790299720513912
+KO	all blocks	geneformer vs scgpt	0.37432056982136136	0.24261902648230174
+KO	all blocks	transcriptformer vs state_se	0.22267997433991135	0.10117396401884465
+KO	all blocks	transcriptformer vs scgpt	0.36567751976993296	0.19668045219808306
+KO	all blocks	state_se vs scgpt	0.2266378792846362	0.07810978017638541
+KO	candidates	geneformer vs transcriptformer	0.34984603025840133	0.2956537816626181
+KO	candidates	geneformer vs state_se	0.28843664926139145	0.2160740584893751
+KO	candidates	geneformer vs scgpt	0.406129462094116	0.3255679028874905
+KO	candidates	transcriptformer vs state_se	0.19590179089442708	0.1416840400640106
+KO	candidates	transcriptformer vs scgpt	0.3132885769115518	0.21924908670122217
+KO	candidates	state_se vs scgpt	0.27923034255876666	0.1539506149226326
+OE	all blocks	geneformer vs transcriptformer	0.47177035719139876	0.14066935846769377
+OE	all blocks	geneformer vs state_se	0.34102272348104845	0.20114365829841033
+OE	all blocks	geneformer vs scgpt	0.593331268053343	0.42227133721695526
+OE	all blocks	transcriptformer vs state_se	0.19754743994645074	0.09897970741204452
+OE	all blocks	transcriptformer vs scgpt	0.49563046345127876	0.21599162460089816
+OE	all blocks	state_se vs scgpt	0.3222466402731462	0.13185437336035338
+OE	candidates	geneformer vs transcriptformer	0.5540934274365791	0.3947937187996098
+OE	candidates	geneformer vs state_se	0.41704441851717255	0.38280766852195414
+OE	candidates	geneformer vs scgpt	0.6084386894401621	0.5295475266020184
+OE	candidates	transcriptformer vs state_se	0.3374009397573462	0.2664537230074785
+OE	candidates	transcriptformer vs scgpt	0.47816052381589924	0.2892144674177074
+OE	candidates	state_se vs scgpt	0.3380384956231789	0.1932750607271962

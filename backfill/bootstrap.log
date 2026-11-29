@@ -1,0 +1,93 @@
+cd163_hi Discovery: donors 51, genes 8695, fidelity rho 1.000
+cd163_hi Replication: donors 61, genes 8060, fidelity rho 1.000
+cd163_lo Discovery: donors 78, genes 1661, fidelity rho 1.000
+cd163_lo Replication: donors 82, genes 1652, fidelity rho 1.000
+itga4 Discovery: donors 35, genes 8067, fidelity rho 1.000
+itga4 Replication: donors 41, genes 9029, fidelity rho 0.999
+/Users/frederick/Visual Studio /helical-hack-26/backfill/bootstrap.py:133: RuntimeWarning: Mean of empty slice
+  Tm = np.nanmean(np.stack([boot[(l, co)] for l in MAC]), axis=0)  # label-averaged t per resample
+/Users/frederick/Visual Studio /helical-hack-26/backfill/bootstrap.py:133: RuntimeWarning: Mean of empty slice
+  Tm = np.nanmean(np.stack([boot[(l, co)] for l in MAC]), axis=0)  # label-averaged t per resample
+   label      cohort  n_donors  n_genes  spearman_signed_z  spearman_log2FC  passes_0_95
+cd163_hi   Discovery        51     8695           0.999663         0.999675         True
+cd163_hi Replication        61     8060           0.999788         0.999856         True
+cd163_lo   Discovery        78     1661           0.999927         0.999991         True
+cd163_lo Replication        82     1652           0.999923         0.999983         True
+   itga4   Discovery        35     8067           0.999512         0.999618         True
+   itga4 Replication        41     9029           0.999387         0.999099         True
+FIDELITY OK (all >= 0.95): True
+    footprint      cohort  full_t  boot_lo  boot_hi  frac_pos  n_boot  fidelity_ok
+  CYTO:CXCL12   Discovery    4.01     1.70     4.84      1.00     200         True
+     CYTO:HGF   Discovery    4.54     1.97     5.73      1.00     200         True
+    CYTO:IFN1   Discovery    9.17     5.41     9.84      1.00     200         True
+    CYTO:IFNG   Discovery   12.89     7.72    13.11      1.00     200         True
+    CYTO:IL10   Discovery    6.04     2.32     7.44      1.00     200         True
+    CYTO:IL12   Discovery   12.21     7.11    13.17      1.00     200         True
+    CYTO:IL13   Discovery    5.21     3.13     5.64      1.00     200         True
+    CYTO:IL15   Discovery   12.97     7.79    13.78      1.00     200         True
+   CYTO:IL17A   Discovery    7.27     3.72     7.99      1.00     200         True
+    CYTO:IL1B   Discovery    8.31     3.76     9.66      1.00     200         True
+    CYTO:IL21   Discovery    8.75     4.70     9.75      1.00     200         True
+     CYTO:IL4   Discovery   -7.16    -7.90    -3.87      0.00     200         True
+     CYTO:IL6   Discovery    7.32     4.10     8.37      1.00     200         True
+    CYTO:MCSF   Discovery   -1.02    -3.53     2.13      0.24     200         True
+   CYTO:TGFB1   Discovery   -0.01    -2.42     2.35      0.58     200         True
+    CYTO:TNFA   Discovery    8.19     3.93     9.44      1.00     200         True
+   CYTO:TRAIL   Discovery   -0.02    -2.66     2.53      0.52     200         True
+PROG:JAK-STAT   Discovery   10.49     6.24    11.28      1.00     200         True
+    PROG:NFkB   Discovery    9.15     5.03     9.78      1.00     200         True
+    PROG:PI3K   Discovery    4.80     2.70     5.62      1.00     200         True
+    PROG:TNFa   Discovery    7.95     4.52     8.36      1.00     200         True
+      TF:BCL3   Discovery    0.54    -0.29     1.08      0.82     200         True
+   TF:BHLHE40   Discovery   -0.13    -0.68     0.65      0.45     200         True
+      TF:CREM   Discovery    0.44    -0.50     1.09      0.78     200         True
+    TF:DNMT3A   Discovery   -1.34    -1.95     0.01      0.03     200         True
+     TF:EPAS1   Discovery    0.80     0.06     1.17      1.00     200         True
+     TF:FOXO1   Discovery    1.34     0.34     1.64      0.99     200         True
+      TF:HHEX   Discovery   -0.71    -1.36     0.07      0.04     200         True
+     TF:KDM5A   Discovery    0.18    -0.92     1.04      0.63     200         True
+     TF:NR1H3   Discovery    1.11     0.06     1.60      0.98     200         True
+      TF:RBPJ   Discovery    1.11     0.28     1.63      1.00     200         True
+     TF:RUNX2   Discovery    0.63    -0.08     1.02      0.96     200         True
+     TF:SATB1   Discovery    0.71    -0.02     1.07      0.96     200         True
+     TF:SIRT1   Discovery    1.50     0.63     2.02      1.00     200         True
+     TF:STAT1   Discovery    5.65     3.05     6.05      1.00     200         True
+     TF:STAT4   Discovery    0.78    -0.10     1.10      0.94     200         True
+      TF:THRB   Discovery    0.73    -0.04     1.17      0.96     200         True
+  CYTO:CXCL12 Replication    2.26     0.30     4.75      1.00     200         True
+     CYTO:HGF Replication   -0.15    -2.96     3.91      0.57     200         True
+    CYTO:IFN1 Replication    9.08     4.35    11.44      1.00     200         True
+    CYTO:IFNG Replication   12.42     7.12    14.08      1.00     200         True
+    CYTO:IL10 Replication    6.69     2.98     9.47      1.00     200         True
+    CYTO:IL12 Replication    6.26     1.37     9.32      1.00     200         True
+    CYTO:IL13 Replication    2.82     0.57     4.83      1.00     200         True
+    CYTO:IL15 Replication    5.96     0.83     9.69      1.00     200         True
+   CYTO:IL17A Replication    3.18     0.43     6.43      0.99     200         True
+    CYTO:IL1B Replication    4.59     0.78     8.77      1.00     200         True
+    CYTO:IL21 Replication    8.24     4.32     9.10      1.00     200         True
+     CYTO:IL4 Replication   -4.50    -6.72    -1.65      0.00     200         True
+     CYTO:IL6 Replication    6.66     2.98     9.18      1.00     200         True
+    CYTO:MCSF Replication    4.04    -0.09     6.40      0.97     200         True
+   CYTO:TGFB1 Replication   -2.81    -4.34     1.59      0.12     200         True
+    CYTO:TNFA Replication    4.45     0.63     8.65      0.99     200         True
+   CYTO:TRAIL Replication   -0.20    -2.16     3.05      0.56     200         True
+PROG:JAK-STAT Replication   11.35     5.44    13.67      1.00     200         True
+    PROG:NFkB Replication    5.83     2.40     8.60      1.00     200         True
+    PROG:PI3K Replication    1.46    -0.71     4.09      0.89     200         True
+    PROG:TNFa Replication    4.90     2.07     7.13      1.00     200         True
+      TF:BCL3 Replication   -0.39    -0.87     0.36      0.28     200         True
+   TF:BHLHE40 Replication    0.37    -0.30     1.26      0.82     200         True
+      TF:CREM Replication    1.39     0.39     2.00      1.00     200         True
+    TF:DNMT3A Replication   -0.64    -1.01     0.17      0.06     200         True
+     TF:EPAS1 Replication   -0.39    -1.05     0.35      0.16     200         True
+     TF:FOXO1 Replication    0.83     0.01     1.39      0.98     200         True
+      TF:HHEX Replication    0.24    -0.41     1.02      0.82     200         True
+     TF:KDM5A Replication    0.80    -0.09     1.47      0.96     200         True
+     TF:NR1H3 Replication    0.06    -0.60     0.93      0.60     200         True
+      TF:RBPJ Replication    0.41    -0.42     1.47      0.84     200         True
+     TF:RUNX2 Replication    0.74     0.07     1.21      0.99     200         True
+     TF:SATB1 Replication    0.81    -0.07     1.29      0.96     200         True
+     TF:SIRT1 Replication    1.40     0.44     1.82      1.00     200         True
+     TF:STAT1 Replication    4.88     2.35     5.96      1.00     200         True
+     TF:STAT4 Replication    1.11     0.38     1.67      1.00     200         True
+      TF:THRB Replication    0.98     0.26     1.42      1.00     200         True

@@ -1,0 +1,23 @@
+set	rank	outgoing	outgoing_H	outgoing_reason	incoming	incoming_H	incoming_reason	admissible
+A small	100	EPSTI1	H7,H8	tier 5 external evidence; OT CD 0.09; GWAS CD L2G 0.14	CD274	H2,H7,H8	tier 4 external + atlas consensus; OT CD 0.39; DE cd163_hi=both;itga4=Discovery	True
+B medium	100	EPSTI1	H7,H8	tier 5 external evidence; OT CD 0.09; GWAS CD L2G 0.14	CD274	H2,H7,H8	tier 4 external + atlas consensus; OT CD 0.39; DE cd163_hi=both;itga4=Discovery	True
+C score-led	100	EPSTI1	H7,H8	tier 5 external evidence; OT CD 0.09; GWAS CD L2G 0.14	CD274	H2,H7,H8	tier 4 external + atlas consensus; OT CD 0.39; DE cd163_hi=both;itga4=Discovery	True
+C score-led	99	RNASET2	H2,H7,H8	tier 4 external + atlas consensus; OT CD 0.37; GWAS CD L2G 0.57	CARD8	H1,H2,H3,H3b,H4,H5,H7,H8	tier 4 external + atlas consensus; OT CD 0.51; DE itga4=Discovery; footprint CYTO:IL1B (reported only)	True
+C score-led	98	CPEB4	H2,H7,H8	tier 4 external + atlas consensus; OT CD 0.36; GWAS CD L2G 0.56	BIRC3	H2,H3,H3b,H4,H5	tier 4 external + atlas consensus; OT CD 0.41; DE cd163_hi=Replication; footprint PROG:TNFa (reported only)	True
+C score-led	97	SKAP2	H2,H7,H8	tier 4 external + atlas consensus; OT CD 0.37; GWAS CD L2G 0.48	CCR1	H2,H3,H3b,H4,H5,H6,H7,H8	tier 4 external + atlas consensus; OT CD 0.37; DE cd163_hi=Discovery	True
+C score-led	96	FOXP1	H2,H7,H8	tier 4 external + atlas consensus; OT CD 0.44; GWAS CD L2G 0.54	FKBP1A	H2,H3,H3b,H4,H5,H7,H8	tier 4 external + atlas consensus; OT CD 0.38; DE fibro=Discovery;itga4=Discovery; epithelial bystander	True
+C score-led	95	LITAF	H2,H7,H8	tier 4 external + atlas consensus; OT CD 0.43; GWAS CD L2G 0.57	NFKBIZ	H3,H3b,H4,H5,H7,H8	tier 4 external + atlas consensus; OT CD 0.13; DE cd163_hi=both;itga4=Discovery; footprint CYTO:IL17A (reported only)	True
+C score-led	87	OTUD3	H2	tier 5 external evidence; OT CD 0.47; GWAS CD L2G 0.13	IL4R	H3,H3b,H4,H5,H6,H7,H8	tier 4 external + atlas consensus; OT CD 0.12; GWAS CD L2G 0.04; DE cd163_hi=both; footprint CYTO:IL4;CYTO:IL13 (reported only)	True
+C score-led	77	IL18R1	H2,H7,H8	tier 5 external evidence; OT CD 0.48; GWAS CD L2G 0.59	CD14	H3,H3b,H4,H5,H6	tier 4 external + atlas consensus; OT CD 0.12; DE cd163_lo=Replication	True
+C score-led	94	CCL20	H1,H2	tier 5 external evidence; OT CD 0.51; GWAS CD L2G 0.60	PDE1A	H3,H3b,H4,H5	tier 4 external + atlas consensus; OT CD 0.10; DE fibro=Discovery	True
+C score-led	92	RASGRP1	H1,H2	tier 5 external evidence; OT CD 0.49; GWAS CD L2G 0.78	PDE10A	H3,H3b,H4,H5	tier 5 external evidence; OT CD 0.10; DE fibro=Replication	True
+C score-led	88	CIITA	H1,H2	tier 4 external + atlas consensus; OT CD 0.51; GWAS CD L2G 0.60	CTSL	H3,H3b,H4,H5	tier 5 external evidence; OT CD 0.07; DE cd163_hi=Replication;cd163_lo=Replication	True
+C score-led	85	GALC	H1,H2	tier 5 external evidence; OT CD 0.51; GWAS CD L2G 0.76	ABCC4	H3,H3b,H4,H5	tier 5 external evidence; OT CD 0.07; DE cd163_hi=Replication	True
+C score-led	80	CARMIL2	H3,H3b	tier 3 causal genetics; OT CD 0.07; GWAS CD L2G 0.06; Krzak effector gene	TNFAIP8	H3,H3b,H4,H5	tier 5 external evidence; OT CD 0.06; DE cd163_lo=Replication	True
+C score-led	78	IFNGR2	H1,H2	tier 5 external evidence; OT CD 0.51; GWAS CD L2G 0.78	ITPKB	H3,H3b,H4,H7,H8	tier 4 external + atlas consensus; OT CD 0.25; GWAS CD L2G 0.38; DE itga4=Discovery	True
+C score-led	74	CDKAL1	H1,H2	tier 5 external evidence; OT CD 0.51; GWAS CD L2G 0.80	RHBDF2	H3,H3b,H4	tier 4 external + atlas consensus; OT CD 0.20; DE cd163_hi=Replication	True
+C score-led	66	HNF4A	H3,H3b	tier 3 causal genetics; OT CD 0.23; GWAS CD L2G 0.06; Krzak effector gene	SIRT1	H3,H3b,H4	tier 4 external + atlas consensus; OT CD 0.12; DE cd163_hi=Replication; footprint TF:SIRT1 (reported only)	True
+C score-led	63	PLAU	H1,H2,H7,H8	tier 4 external + atlas consensus; OT CD 0.51; GWAS CD L2G 0.24	PKD1	H3,H3b,H4	tier 5 external evidence; OT CD 0.18; DE fibro=Discovery	True
+C score-led	93	SLAMF8	H3,H3b,H4	tier 3 causal genetics; OT CD 0.01; Krzak effector gene	SEMA3E	H3,H3b,H4,H6	tier 5 external evidence; OT CD 0.13; DE fibro=Replication	True
+C score-led	91	DOK2	H3,H3b,H4	tier 3 causal genetics; OT CD 0.00; Krzak effector gene	ADORA3	H3,H3b,H4,H6	tier 5 external evidence; OT CD 0.08; DE cd163_hi=Replication	True
+C score-led	75	CCR7	H3,H3b,H4,H6	tier 3 causal genetics; OT CD 0.08; Krzak effector gene	HDAC5	H3,H3b,H4	tier 5 external evidence; OT CD 0.06; DE cd163_hi=Replication; footprint TF:HDAC5 (reported only)	True
