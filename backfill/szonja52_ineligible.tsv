@@ -1,0 +1,26 @@
+gene	reasons	P	H
+CD80	efficacy failure in IBD	0.7986	H3,H4,H6,H7,H8
+PDE4B	efficacy failure in IBD	0.7492	H2,H3,H4,H5,H7,H8
+CXCL10	efficacy failure in IBD	0.6946	H3,H4,H5,H6,H7,H8
+STAT4	not in focus cells (top: T cell)	0.6192	none
+F13A1	biology review	0.5565	H3,H3b,H4,H5,H8
+GBP5	IFN effector family	0.4392	H7,H8
+GBP1	IFN effector family	0.4300	H7,H8
+PIM1	no Open Targets CD score	0.4250	H7,H8
+NAMPT	housekeeping	0.4069	H7,H8
+LGALS3	not in focus cells (top: Enterocyte)	0.3375	none
+VAMP5	housekeeping	0.3294	H7,H8
+FCGR1A	core-essential	0.3259	H8
+IFITM3	core-essential	0.3026	H8
+LMNB1	no Open Targets CD score	0.2801	H8
+LAP3	no Open Targets CD score; housekeeping	0.2586	H8
+IFI30	IFN effector family	0.2534	H8
+GCH1	no Open Targets CD score	0.2500	H8
+MT2A	core-essential	0.2429	H8
+IFITM2	core-essential	0.2284	H8
+IFI27	IFN effector family	0.1684	none
+MGST2	no Open Targets CD score	0.1628	none
+FBP1	not in focus cells (top: Enterocyte)	0.1489	H8
+PLA2G4C	no Open Targets CD score	0.1330	none
+IFIT2	IFN effector family	0.0767	none
+CR1L	no Open Targets CD score	0.0625	none

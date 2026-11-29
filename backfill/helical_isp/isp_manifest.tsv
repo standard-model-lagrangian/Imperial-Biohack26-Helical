@@ -1,0 +1,106 @@
+label	gene	role	rank_in_list	det_control
+Macrophages ITGA4+	FOXP1	candidate	96	0.93
+Macrophages ITGA4+	ITGA4	candidate	1	0.91
+Macrophages ITGA4+	CIITA	candidate	88	0.91
+Macrophages ITGA4+	JAK2	candidate	7	0.9
+Macrophages ITGA4+	PRKCB	candidate	51	0.89
+Macrophages ITGA4+	SYK	candidate	65	0.89
+Macrophages ITGA4+	PLCG2	candidate	29	0.87
+Macrophages ITGA4+	SKAP2	candidate	97	0.87
+Macrophages ITGA4+	JAK1	candidate	12	0.85
+Macrophages ITGA4+	STAT3	candidate	17	0.85
+Macrophages ITGA4+	LITAF	candidate	95	0.84
+Macrophages ITGA4+	IL10RA	candidate	13	0.83
+Macrophages ITGA4+	IRF1	candidate	61	0.83
+Macrophages ITGA4+	IL6R	candidate	67	0.83
+Macrophages ITGA4+	PTPN2	candidate	40	0.81
+Macrophages ITGA4+	LRRK2	candidate	39	0.8
+Macrophages ITGA4+	NFKB1	candidate	58	0.8
+Macrophages ITGA4+	NR3C1	candidate	8	0.78
+Macrophages ITGA4+	CDKAL1	candidate	74	0.78
+Macrophages ITGA4+	SH2B3	candidate	79	0.78
+Macrophages ITGA4+	ITGB1	candidate	37	0.77
+Macrophages ITGA4+	IFNGR2	candidate	78	0.76
+Macrophages ITGA4+	ADCY7	candidate	34	0.75
+Macrophages ITGA4+	FCGR2A	candidate	43	0.68
+Macrophages ITGA4+	RUNX3	candidate	52	0.68
+Macrophages ITGA4+	ETS2	candidate	53	0.64
+Macrophages ITGA4+	DOK2	candidate	91	0.64
+Macrophages ITGA4+	IFIH1	candidate	27	0.62
+Macrophages ITGA4+	PTAFR	candidate	47	0.62
+Macrophages ITGA4+	ADAM17	candidate	86	0.62
+Macrophages ITGA4+	PLEKHB2	null	-1	0.64
+Macrophages ITGA4+	MGAT1	null	-1	0.77
+Macrophages ITGA4+	BPTF	null	-1	0.81
+Macrophages ITGA4+	ITCH	null	-1	0.85
+Macrophages ITGA4+	ARHGDIB	null	-1	0.9
+Macrophages CD163-hi	SKAP2	candidate	97	0.95
+Macrophages CD163-hi	NR3C1	candidate	8	0.94
+Macrophages CD163-hi	STAT3	candidate	17	0.94
+Macrophages CD163-hi	CIITA	candidate	88	0.94
+Macrophages CD163-hi	ITGA4	candidate	1	0.93
+Macrophages CD163-hi	JAK2	candidate	7	0.93
+Macrophages CD163-hi	PLCG2	candidate	29	0.93
+Macrophages CD163-hi	SYK	candidate	65	0.93
+Macrophages CD163-hi	IFNGR2	candidate	78	0.92
+Macrophages CD163-hi	FOXP1	candidate	96	0.91
+Macrophages CD163-hi	LITAF	candidate	95	0.9
+Macrophages CD163-hi	ITGAV	candidate	60	0.89
+Macrophages CD163-hi	SH2B3	candidate	79	0.89
+Macrophages CD163-hi	IL10RA	candidate	13	0.88
+Macrophages CD163-hi	PRKCB	candidate	51	0.87
+Macrophages CD163-hi	ATG4C	candidate	89	0.86
+Macrophages CD163-hi	JAK1	candidate	12	0.85
+Macrophages CD163-hi	CDKAL1	candidate	74	0.85
+Macrophages CD163-hi	FCGR2A	candidate	43	0.84
+Macrophages CD163-hi	ITGB1	candidate	37	0.83
+Macrophages CD163-hi	NFKB1	candidate	58	0.83
+Macrophages CD163-hi	TGFBR1	candidate	76	0.83
+Macrophages CD163-hi	LACC1	candidate	44	0.82
+Macrophages CD163-hi	NCF4	candidate	73	0.81
+Macrophages CD163-hi	IL6R	candidate	67	0.8
+Macrophages CD163-hi	PTAFR	candidate	47	0.79
+Macrophages CD163-hi	PTPN2	candidate	40	0.77
+Macrophages CD163-hi	ADCY7	candidate	34	0.72
+Macrophages CD163-hi	PRDM1	candidate	46	0.71
+Macrophages CD163-hi	MAP3K8	candidate	15	0.7
+Macrophages CD163-hi	DNAJC1	null	-1	0.77
+Macrophages CD163-hi	TRIM38	null	-1	0.83
+Macrophages CD163-hi	IGF1	null	-1	0.86
+Macrophages CD163-hi	COG5	null	-1	0.91
+Macrophages CD163-hi	TRPS1	null	-1	0.94
+Fibroblasts	ITGB1	candidate	37	0.77
+Fibroblasts	JAK1	candidate	12	0.7
+Fibroblasts	NR3C1	candidate	8	0.69
+Fibroblasts	FOXP1	candidate	96	0.67
+Fibroblasts	CDH11	candidate	100	0.65
+Fibroblasts	ETS2	candidate	53	0.6
+Fibroblasts	SKAP2	candidate	97	0.55
+Fibroblasts	ITGAV	candidate	60	0.54
+Fibroblasts	PLCG2	candidate	29	0.53
+Fibroblasts	CDKAL1	candidate	74	0.52
+Fibroblasts	NKX2-3	candidate	59	0.51
+Fibroblasts	STAT3	candidate	17	0.49
+Fibroblasts	NFKBIA	candidate	38	0.49
+Fibroblasts	JAZF1	candidate	81	0.48
+Fibroblasts	JAK2	candidate	7	0.45
+Fibroblasts	NFKB1	candidate	58	0.44
+Fibroblasts	PLAU	candidate	63	0.44
+Fibroblasts	IRF1	candidate	61	0.43
+Fibroblasts	SMAD3	candidate	24	0.4
+Fibroblasts	LITAF	candidate	95	0.4
+Fibroblasts	PTPN2	candidate	40	0.38
+Fibroblasts	PTGER4	candidate	36	0.34
+Fibroblasts	IFNGR2	candidate	78	0.34
+Fibroblasts	CCL2	candidate	55	0.31
+Fibroblasts	PRDM1	candidate	46	0.29
+Fibroblasts	SDF2L1	candidate	69	0.29
+Fibroblasts	IL18R1	candidate	77	0.29
+Fibroblasts	ADAM17	candidate	86	0.28
+Fibroblasts	SHARPIN	candidate	70	0.26
+Fibroblasts	FOSL2	candidate	72	0.25
+Fibroblasts	TBC1D9	null	-1	0.29
+Fibroblasts	CYB5A	null	-1	0.37
+Fibroblasts	MRPL57	null	-1	0.44
+Fibroblasts	SMG6	null	-1	0.52
+Fibroblasts	KANSL1	null	-1	0.67

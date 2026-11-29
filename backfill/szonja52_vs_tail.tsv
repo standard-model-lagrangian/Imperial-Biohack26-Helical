@@ -1,0 +1,62 @@
+rank_if_tail_by_P	gene	origin	P	tier	H	consensus	gwas_cd_score	ot_cd_rank	replicated_both	sane_target	note
+62	INAVA	submission 1 tail	0.8547	5 external evidence	H1,H2,H3,H3b	Z_none	0.6947	70.0000	True		
+63	PLAU	submission 1 tail	0.8526	4 external + atlas consensus	H1,H2,H7,H8	A_both_replicated	0.2376	406.0000	True		
+64	IL2RG	submission 1 tail	0.8526	2 late-stage IBD pipeline	H3,H3b,H4,H5,H6,H7,H8	B_both_significant		496.0000	True		
+65	SYK	submission 1 tail	0.8523	4 external + atlas consensus	H1,H2,H3,H3b,H4,H5,H7,H8	A_both_replicated		2725.0000	True		
+66	HNF4A	submission 1 tail	0.8512	3 causal genetics	H3,H3b	Z_none	0.0637	950.0000	True		
+67	IL6R	submission 1 tail	0.8504	5 external evidence	H2,H3,H3b,H4,H5,H6	Z_none	0.6002	122.0000	True		
+68	PPIF	submission 1 tail	0.8482	3 causal genetics	H3,H3b,H4,H5,H7,H8	B_both_significant	0.2116	449.0000	True		
+69	SDF2L1	submission 1 tail	0.8471	3 causal genetics	H3,H3b,H4,H5,H7,H8	B_both_significant	0.0621	927.0000	True		
+70	SHARPIN	submission 1 tail	0.8467	3 causal genetics	H3,H3b,H4	Z_none	0.0333	1656.0000	True		
+71	RELA	submission 1 tail	0.8460	3 causal genetics	H3,H3b,H4	Z_none		2745.0000	True		
+72	FOSL2	submission 1 tail	0.8453	3 causal genetics	H1,H2,H3,H3b,H4,H5	D_pydeseq2_breadth_only	0.8009	31.0000	True		
+73	NCF4	submission 1 tail	0.8431	3 causal genetics	H2,H3,H3b,H4,H5	Z_none	0.6108	113.0000	True		
+74	CDKAL1	submission 1 tail	0.8374	5 external evidence	H1,H2	E_pydeseq2_single_group	0.7994	30.0000	True		
+75	CCR7	submission 1 tail	0.8355	3 causal genetics	H3,H3b,H4,H6	Z_none		2143.0000	True		
+76	TGFBR1	submission 1 tail	0.8335	2 late-stage IBD pipeline	H3,H3b,H4,H5,H6	E_pydeseq2_single_group		2471.0000	True		
+77	IL18R1	submission 1 tail	0.8330	5 external evidence	H2,H7,H8	B_both_significant	0.5879	136.0000	True		
+78	IFNGR2	submission 1 tail	0.8302	5 external evidence	H1,H2	E_pydeseq2_single_group	0.7808	33.0000	True		
+79	SH2B3	submission 1 tail	0.8295	3 causal genetics	H1,H2,H3,H3b,H4,H5	Z_none	0.8105	28.0000	True		
+80	CARMIL2	submission 1 tail	0.8287	3 causal genetics	H3,H3b	Z_none	0.0558	1075.0000	True		
+81	JAZF1	submission 1 tail	0.8276	3 causal genetics	H1,H2,H3,H3b,H4,H5	Z_none	0.8079	29.0000	True		
+82	CXCR1	submission 1 tail	0.8272	5 external evidence	H2,H3,H3b,H4,H5,H6	Z_none	0.2641	389.0000	True		
+83	IRF5	submission 1 tail	0.8264	5 external evidence	H1,H2,H3,H3b,H4	Z_none	0.7481	41.0000	True		
+84	IRGM	submission 1 tail	0.8262	5 external evidence	H1,H2,H3,H3b	Z_none	0.6147	103.0000	True		
+85	GALC	submission 1 tail	0.8255	5 external evidence	H1,H2	E_pydeseq2_single_group	0.7613	39.0000	True		
+86	ADAM17	submission 1 tail	0.8226	5 external evidence	H1,H2,H3,H3b,H4,H5	Z_none		2531.0000	True		
+87	OTUD3	submission 1 tail	0.8198	5 external evidence	H2	Z_none	0.1257	615.0000	True		
+88	CIITA	submission 1 tail	0.8171	4 external + atlas consensus	H1,H2	E_pydeseq2_single_group	0.5991	121.0000	True		
+89	ATG4C	submission 1 tail	0.8159	3 causal genetics	H3,H3b,H4,H5	E_pydeseq2_single_group	0.4737	232.0000	True		
+90	IL10RB	submission 1 tail	0.8155	5 external evidence	H1,H2,H3,H3b,H4,H6	E_pydeseq2_single_group	0.1503	530.0000	True		
+91	DOK2	submission 1 tail	0.8147	3 causal genetics	H3,H3b,H4	E_pydeseq2_single_group		3905.0000	True		
+92	RASGRP1	submission 1 tail	0.8139	5 external evidence	H1,H2	E_pydeseq2_single_group	0.7778	34.0000	True		
+93	SLAMF8	submission 1 tail	0.8134	3 causal genetics	H3,H3b,H4	E_pydeseq2_single_group		3194.0000	True		
+94	CCL20	submission 1 tail	0.8114	5 external evidence	H1,H2	Z_none	0.5971	102.0000	True		
+95	LITAF	submission 1 tail	0.7687	4 external + atlas consensus	H2,H7,H8	A_both_replicated	0.5713	145.0000	True		
+96	FOXP1	submission 1 tail	0.7383	4 external + atlas consensus	H2,H7,H8	A_both_replicated	0.5388	182.0000	True		
+97	CD274	szonja52	0.7184	4 external + atlas consensus	H2,H7,H8	A_both_replicated		1141.0000	True	no	PD-L1 is a brake; blocking it causes colitis
+98	SKAP2	submission 1 tail	0.6980	4 external + atlas consensus	H2,H7,H8	A_both_replicated	0.4787	228.0000	True		
+99	CPEB4	submission 1 tail	0.6790	4 external + atlas consensus	H2,H7,H8	A_both_replicated	0.5564	163.0000	True		
+100	RNASET2	submission 1 tail	0.6655	4 external + atlas consensus	H2,H7,H8	B_both_significant	0.5695	143.0000	True		
+101	IL21R	szonja52	0.5398	4 external + atlas consensus	none	D_pydeseq2_breadth_only	0.4239	279.0000	False	no	anti-IL-21 (NNC0114-0006) did not advance in Crohn's; IL21 is excluded for that reason
+102	STAT1	szonja52	0.4927	5 external evidence	H7,H8	A_both_replicated		1635.0000	True	weak	no direct drug; JAK1/JAK2/TYK2 in the list already cover the axis
+103	MEFV	szonja52	0.4506	5 external evidence	H7,H8	A_both_replicated		1297.0000	True	weak	pyrin inflammasome; no direct inhibitor (colchicine acts indirectly; IL1B already in the list)
+104	PLAUR	szonja52	0.4284	5 external evidence	H7,H8	A_both_replicated		996.0000	True	weak	uPAR; antibodies and imaging agents only in early or preclinical work
+105	CDKN1A	szonja52	0.4223	5 external evidence	none	D_pydeseq2_breadth_only		3009.0000	False	no	
+106	CXCL9	szonja52	0.4120	5 external evidence	H7,H8	B_both_significant		970.0000	False	no	CXCR3 axis; anti-CXCL10 eldelumab missed its endpoints in Crohn's and UC
+107	MMP12	szonja52	0.3731	5 external evidence	H7,H8	A_both_replicated		1531.0000	True	yes	Mmp12-/- mice and oral MMP408 reduce DSS colitis (Nighot 2021); aderamastat (FP-025) phase 2a in asthma
+108	PLA2G7	szonja52	0.3541	5 external evidence	H7,H8	A_both_replicated		1569.0000	True	no	PAF acetylhydrolase: it inactivates PAF (PTAFR is rank 47), so blocking it may raise PAF; darapladib failed in phase 3 with excess diarrhoea (12% vs 6%) and odour (13% vs 2%)
+109	PDCD1LG2	szonja52	0.3472	5 external evidence	H7,H8	A_both_replicated		3125.0000	True	no	PD-L2 is a brake; blocking it is the wrong direction
+110	EPSTI1	submission 1 tail	0.3342	5 external evidence	H7,H8	A_both_replicated	0.1404	575.0000	True		
+111	ITGAX	szonja52	0.3338	5 external evidence	H7,H8	B_both_significant		810.0000	False	no	
+112	CR1	szonja52	0.3153	5 external evidence	H8	A_both_replicated		2354.0000	True	no	complement brake; soluble CR1 is itself a complement inhibitor
+113	C5AR1	szonja52	0.3099	5 external evidence	H8	A_both_replicated		1224.0000	True	yes	avacopan (C5aR1 antagonist) approved for ANCA vasculitis; already in set D
+114	NLRC5	szonja52	0.2929	5 external evidence	H8	A_both_replicated		2268.0000	True	no	
+115	TAP1	szonja52	0.2908	5 external evidence	H8	A_both_replicated		2035.0000	True	no	
+116	LILRA5	szonja52	0.2825	5 external evidence	H8	B_both_significant		983.0000	False	no	
+117	BHLHE40	szonja52	0.2756	5 external evidence	H8	A_both_replicated		3391.0000	True	no	
+118	SDC3	szonja52	0.2500	5 external evidence	H8	A_both_replicated		3261.0000	True	no	
+119	SLC2A3	szonja52	0.2109	5 external evidence	H8	B_both_significant		1994.0000	False	no	
+120	LDLR	szonja52	0.2009	5 external evidence	none	D_pydeseq2_breadth_only		3680.0000	False	no	
+121	CST7	szonja52	0.1605	5 external evidence	none	C_stage05_only		4140.0000	False	no	
+122	IL4I1	szonja52	0.1450	5 external evidence	none	D_pydeseq2_breadth_only		3314.0000	False	no	immunosuppressive enzyme; blocking it is the wrong direction

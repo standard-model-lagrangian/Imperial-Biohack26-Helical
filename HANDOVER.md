@@ -6,7 +6,7 @@ Shared log for any agent (or person) picking up work in this folder. **Append an
 
 - **Git repository & branch:** Initialized local git connected to `standard-model-lagrangian/Helical-challenge-maxxing` (`main` untouched at `b6039e4`). Active work is on branch **`frederick`**.
 - **Helical plugin:** `helical-platform@helical-marketplace` v1.0.6 installed at user scope from `helicalAI/heli-plugin#main`. It contains skills only (no hooks): `compute-embeddings`, `fine-tune-model`, `in-silico-perturbation`, `check-credits`, `reconnect-helical`.
-- **Helical MCP server:** `plugin:helical-platform:helical` → `https://api.helical.bio/mcp`. OAuth sign-in done by the user on 2026-11-28; first tool call still needs one-time AgentCore approval / coupon `QBJBV7ZX` redemption.
+- **Helical MCP server:** `plugin:helical-platform:helical` → `https://api.helical.bio/mcp`. Working as of 2026-11-29. 4.05 free credits left after the knockout screen (renew 2026-12-01). Dataset `1d86e1da-59b6-4f35-8fbd-521ef5ec859c` holds the final-list knockout panel. Never approve a run without the user's yes on the platform quote.
 - **Data:** `data/IBDverse_TI_atlas_300k_cells.h5ad` (300,000 × 33,538 raw integer UMI counts; SHA-256 `cf1fbbb...`). Raw FASTQ/BAM reads are controlled-access on EGA (`EGAD00001015692`) and not included.
 - **QC & Deterministic ClawBio Baseline (COMPLETED on CX3):**
   - Full 5-stage deterministic pipeline in `pipeline/` executed on Imperial CX3 (`50313.pbs-8`, exit 0) using pinned `ClawBio/ClawBio` (`45498629f6ca93ef21785c22f875b734382ce0f3`).
@@ -22,6 +22,10 @@ Shared log for any agent (or person) picking up work in this folder. **Append an
 - **Submission 1 (scored 45.63, 36 hits, rationale 7/25):** [submission1/submission1_top100.csv](submission1/submission1_top100.csv). It is external-evidence-first: Leif's literature list, Szonja's evidence prior and Open Targets, filtered and ordered with the Stage 05 × PyDESeq2 consensus DE. It has no FM or LR score in the ranking. [submission1/README.md](submission1/README.md) holds the method, the pre-registered probe (expected hits under eight hidden-list hypotheses), the decision rules for submission 2 and a rationale draft.
 
 - **Backfill footprint test (2026-11-29, done): gate failed.** See [backfill/RESULTS.md](backfill/RESULTS.md). PROGENy, CollecTRI and CytoSig reversal against the Stage 05 signatures cannot separate positive from negative clinical controls in Replication (AUROC 0.67; IL-10 scores like IL-6). Reversal is therefore report-only, with no weight and no veto. The selector retains a four-scFM tie-break. Removing it changes only rank 100 (CD274 to TNFSF8) in each proposed list. Under the hidden-list hypotheses, the score-led 20-swap set gains under H3–H5 and loses under H1–H2, and 7 of its incoming genes fail a biology check. Candidate lists are in `backfill/submission2_candidates/`. No decision on submission 2 yet.
+
+- **Helical platform knockout screen (2026-11-29, done): no usable signal.** See [backfill/helical_isp/README.md](backfill/helical_isp/README.md); its rules were fixed before download (SHA-256 `c31ff5ab…`). Geneformer and scGPT on 49 set-D genes × 3 cell types, against detection-matched nulls. Neither model separates single healthy and inflamed cells better than PCA (AUROC 0.56–0.67). The largest shift towards healthy is 0.12%. The three two-model genes (JAK1, PTAFR, FCGR2A) are at chance and all sit in cell types below the visibility bar. Use it only for the rationale's model-use sentence; the list does not change.
+
+- **Szonja's 52 as tail fill (2026-11-29, post hoc; corrected 08:55): a full redo is not supported.** See [backfill/RESULTS.md §10](backfill/RESULTS.md). On submission 1's own score P, only CD274 would enter the tail, and it is rejected as a PD-L1 brake. The check is partly circular, because only the integration-forced genes at ranks 95–100 sit below the P cut-off. The only sane block-targets are C5AR1 (already in D) and MMP12. `backfill/submission2_candidates/D1_top100.csv` is D plus FOXP1 → MMP12 and is weakly dominated by D (−1 on H2). **Recommendation: D.** The D+2 list (with PLA2G7) was deleted. The submission 2 choice is open: submission 1, D, D+1 or C.
 
 - **Report-only tractability scan complete.** [Evidence table](backfill/tractability_scan.tsv) and [five-target review](backfill/RESULTS.md#7-tractability-and-translational-evidence) cover the submitted 100 and four proposed additions. CCR1 has two CCR1 antagonist probes. RHBDF2 has an anti-iRhom2 antibody in a registered Phase 1b rheumatoid arthritis trial. The tacrolimus precedent is for calcineurin inhibition via the tacrolimus–FKBP12 complex. SRT2104 had limited clinical activity in its exploratory UC study.
 
@@ -283,3 +287,71 @@ Sources:
 - Added `backfill/hyp.py`, which holds the probe hypotheses and matches `select.py` exactly (checked by assertion against `swap_probe.tsv`). Also added `backfill/bucket_swap.py`, which builds [submission2_candidates/D_top100.csv](backfill/submission2_candidates/D_top100.csv): submission 1 with ranks 98–100 (CPEB4, RNASET2, EPSTI1) replaced by RHBDF2, C5AR1 (complement) and CDH11 (fibroblast).
 - Change in hits against submission 1: H1 0, H2 −2, H3/H3b/H4 +1, H5 0, H6 0, H7 −3, H8 −1. No loss under the hypotheses nearest the observed score. The possible gain is one or two functional buckets (3.57 points each) if complement or fibrosis is missing; the bucket definitions are unknown. Recorded as post-hoc amendment 3 in PREREGISTRATION.md and as section 8 of RESULTS.md.
 - Open: choose between submission 1 and D (or C) for submission 2, and paste the rationale. The other session's tractability work (RESULTS §7, `tractability_scan.tsv`) is not committed yet.
+
+### 2026-11-29 — tiling tree of discovery approaches (read-only)
+
+- Added [backfill/TILING_TREE.md](backfill/TILING_TREE.md), which maps every target-discovery route and marks it done, failed or not done. Main gaps:
+  - the Helical platform and `helical` package were never used (no imports in any branch);
+  - the inflamed-vs-uninflamed and uninflamed-vs-healthy contrasts were fitted in Stage 05 but never used;
+  - no cell-composition or genetics × cell-type analysis;
+  - the rationale's example target (TL1A) scored 0, probably because its evidence chain didn't run through our own analysis.
+- Recommended order: rebuild the rationale around one example with a complete evidence chain, test one Helical MCP call, then the within-CD contrast and composition checks if time allows. No analysis run and no list changes.
+
+### 2026-11-29 — Helical platform: final-list knockout panel uploaded, runs awaiting approval
+
+- Helical MCP works: authenticated, 5 free credits (renew 2026-12-01), 23 base models. `backfill/helical_isp/build_isp_file.py` built one combined knockout file from the strict focus H5AD. For each of ITGA4+ macrophages, CD163-hi macrophages and fibroblasts it holds 150 healthy reference cells, 100 inflamed control cells, and knockout copies (counts set to 0) for up to 30 expressed set-D genes plus 5 detection-matched null genes. That is 49 distinct final-list genes and 11,250 cells. The manifest is `backfill/helical_isp/isp_manifest.tsv`; the H5AD is in gitignored `artifacts/helical_isp/`.
+- Uploaded and registered as Helical dataset `1d86e1da-59b6-4f35-8fbd-521ef5ec859c`. Two embedding runs are queued, waiting for the user's approval: Geneformer gf-12L-104M-i4096 (confirmation `4570bfbd-…`, at most 0.4575 credits) and scGPT (`f988b820-…`, at most 0.49). Both expire 2026-11-30 02:31 UTC.
+- Next: after approval, poll `getRunDetails`, download the embeddings and score the shift towards the healthy centroid against the nulls, within each cell type, with the identity check (skill step 6).
+
+### 2026-11-29 07:55 — Helical knockout screen run and scored
+
+- After the user approved the quotes, ran both embeddings on the Helical platform. Geneformer gf-12L-104M-i4096 ran as `mcp-2026-11-29T07-45-21-488Z-qbu7hz` and scGPT as `mcp-2026-11-29T07-45-22-519Z-288uix`. Both succeeded in about 3 minutes, for 0.9475 credits in total. The embeddings are bare 11,250-row `.npy` files in gitignored `artifacts/helical_isp/`. Row order was checked: edited copies land nearest their own unedited cell in 100% (Geneformer) and 45–86% (scGPT) of cases, against 1% by chance.
+- Wrote the scoring rules into `backfill/helical_isp/README.md` before the download (SHA-256 `c31ff5ab745dd87c5811a20381948336bcbd0a52363c4342930b64c19616c31a`). The rules cover:
+  - the visibility AUROC (must be ≥ 0.6);
+  - the shift towards the healthy centroid;
+  - beating all 5 nulls with z > 1.64;
+  - the identity check;
+  - a two-model hit rule;
+  - a no-model PCA baseline;
+  - a DE echo check.
+- Implemented the scoring in `backfill/helical_isp/score_isp.py` (SHA-256 `c66af06a…`). Outputs: `isp_summary.tsv`, `isp_scores.tsv` and `isp_hits.tsv`.
+- Result: null.
+  - Both macrophage types fail the visibility bar in both models.
+  - Shifts are at most 0.12% (Geneformer). Every scGPT macrophage knockout moves cells away from healthy.
+  - The 3 two-model genes (JAK1 and PTAFR in ITGA4+, FCGR2A in CD163-hi) are at chance level, and none counts as a hit under the rules.
+  - Docs updated: B5b is marked done in `backfill/TILING_TREE.md`; added `backfill/RESULTS.md` §9 and a paragraph in `STORY.md` step 4.
+- Still open: choose the submission 2 list (submission 1, D or C), and write the rationale. The suggested model-use sentence is in the helical_isp README. Nothing is committed yet: HANDOVER, `TILING_TREE.md`, `STORY.md`, `RESULTS.md` and `backfill/helical_isp/`.
+
+### 2026-11-29 08:10 — Can the Helical scores rank or back-validate the top of the list? No
+
+- **How the lists were ordered.** These are two different schemes:
+  - **Leif** (`origin/leif` `pipeline/14_rank.py`) uses first-match tiers in this order: approved Crohn's targets (6), Crohn's trials that did not fail (24), Krzak effector genes (31), then Open Targets + atlas-verified DE (39). Inside a tier he sorts by C+G for the clinical tiers, OT + 0.5×atlas for effector genes and OT for the last tier.
+  - **Submission 1** (`submission1/build_submission1.py`) orders all 100 by the noisy-OR score P. Its tiers are labels only.
+- **P is compressed.** 92 of 100 genes sit within 0.01 of their neighbour in P, so the order inside the list is close to a tie almost everywhere.
+- **Back-validation (post hoc, no credits).** Within the 49 Helical genes, clinical-tier genes (ITGA4, ITGB1, JAK1, JAK2, MAP3K8, NR3C1, TGFBR1) score slightly higher than the rest: AUROC 0.50–0.74 across models and cell types. The no-model PCA baseline does as well or better (0.46–0.78; 0.78 in ITGA4+ macrophages). Correlation with submission 1's P is between −0.15 and 0.19. The weak preference is therefore expression, not the model.
+- **Recommendation given:** do not use the Helical scores, alone or with DE, to rank or tie-break. DE is already inside P (atlas term), and the model signal failed its own visibility check. Keep the submission 1 order. Put the tested-and-rejected reranker in the rationale's ranking-logic and model-use paragraphs. No files changed apart from this log.
+
+### 2026-11-29 08:30 — Szonja's 52 GO-curated genes checked as tail fill
+
+- Added `backfill/szonja52_priority.py`. Outputs: `szonja52_vs_tail.tsv`, `szonja52_probe.tsv` and `submission2_candidates/D2_top100.csv`. The 52 come from `hpc/nemo_ibd_fm/inputs/pathways_curated.csv` (keep rows) ∩ DE. Of these, 5 are already in submission 1 and 22 are eligible after the existing exclusions.
+- Ranking the submission 1 tail (62–100) together with the 22 by submission 1's P keeps 38 of 39. Only CD274 enters, and it is rejected because PD-L1 is a brake. A hand-annotated drug-direction and failed-axis check (in the script, from public knowledge; verify before quoting) leaves C5AR1, MMP12 and PLA2G7.
+- Built D+2: set D plus FOXP1 → MMP12 (96) and SKAP2 → PLA2G7 (97). Under the hypotheses, H2 goes from 80 to 78 and everything else matches D. Logged as amendment 4 in `backfill/PREREGISTRATION.md` and as `backfill/RESULTS.md` §10.
+- Advice given: do not redo the bottom 39 wholesale from the 52. Pick submission 1, D or D+2. Still open: the user's choice, the rationale, and a commit of everything since `ba2fe50`.
+
+### 2026-11-29 08:55 — Szonja-52 write-up corrected after an outside review
+
+- The user pasted a review of the 08:30 entry. I checked each claim against the data and the literature.
+- **The review was right on these points:**
+  - 35 of the 39 tail genes (not 38) outscore every Szonja gene. 38 stay in a P-ranked top 39.
+  - The 25 ineligible genes include 17 removed by backfill-only filters (interferon effectors, no Open Targets CD score, housekeeping, not in focus cells), which the first write-up did not mention.
+  - The chat table mislabelled H5 (it is "curated, FM-visible"; H4 is "expressed in focus cells").
+  - PLA2G7 is not a sane block-target: it inactivates PAF, and darapladib had excess diarrhoea and odour in phase 3.
+  - The P re-rank is partly circular.
+  - D+2 is weakly dominated by D.
+- **The review was wrong on one point:** STAT4 is not in H2 (our Open Targets rank is 329 against a cut-off of 300). Even under submission 1's own looser exclusions, STAT4 does not enter (P 0.62 against 0.67).
+- **Changes made:**
+  - `szonja52_priority.py` now writes the exclusion reasons (`szonja52_ineligible.tsv`) and the looser-rule check, and builds D+1 (FOXP1 → MMP12, `D1_top100.csv`).
+  - Deleted `D2_top100.csv`.
+  - Rewrote `backfill/RESULTS.md` §10 with sources, and revised amendment 4 in `PREREGISTRATION.md`.
+- Recommendation now: D. Still open: the user's choice and the rationale.
+- 09:00: committed all of the above and pushed it to `origin/frederick`, together with the two earlier unpushed commits (`eb51dde`, `ba2fe50`).

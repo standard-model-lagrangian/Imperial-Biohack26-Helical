@@ -1,0 +1,91 @@
+label	gene	rank_in_list	margin_geneformer	margin_scgpt	ok_geneformer	ok_scgpt	z_geneformer	z_scgpt	n_models_ok
+Fibroblasts	CDKAL1	74	0.0007277	0.02523	False	True	1.604	1.755	1
+Fibroblasts	JAK1	12	0.0004647	0.04294	False	True	1.024	2.986	1
+Fibroblasts	SKAP2	97	-1.289e-05	0.03009	False	True	-0.02842	2.092	1
+Fibroblasts	FOXP1	96	-0.0002321	0.02765	False	True	-0.5114	1.923	1
+Fibroblasts	IFNGR2	78	0.0003609	0.002271	False	False	0.7953	0.1579	0
+Fibroblasts	FOSL2	72	0.0003358	0.00853	False	False	0.74	0.5932	0
+Fibroblasts	SHARPIN	70	0.0003294	0.01776	False	False	0.726	1.235	0
+Fibroblasts	IRF1	61	0.0003075	-0.002046	False	False	0.6777	-0.1423	0
+Fibroblasts	JAZF1	81	0.0002906	-0.006019	False	False	0.6404	-0.4186	0
+Fibroblasts	STAT3	17	0.0002211	-0.0007518	False	False	0.4872	-0.05228	0
+Fibroblasts	JAK2	7	0.0002001	0.00278	False	False	0.4409	0.1933	0
+Fibroblasts	IL18R1	77	0.0001861	0.0145	False	False	0.4102	1.008	0
+Fibroblasts	ADAM17	86	0.0001846	0.007608	False	False	0.4069	0.529	0
+Fibroblasts	LITAF	95	0.0001728	-0.004686	False	False	0.3808	-0.3258	0
+Fibroblasts	CCL2	55	0.0001693	0.004449	False	False	0.3732	0.3094	0
+Fibroblasts	SDF2L1	69	0.0001248	0.00609	False	False	0.2751	0.4235	0
+Fibroblasts	SMAD3	24	0.0001107	-0.0007016	False	False	0.2439	-0.04879	0
+Fibroblasts	ETS2	53	0.0001073	-0.02729	False	False	0.2365	-1.897	0
+Fibroblasts	NFKB1	58	9.902e-05	0.01315	False	False	0.2182	0.9143	0
+Fibroblasts	ITGB1	37	8.336e-05	0.01041	False	False	0.1837	0.724	0
+Fibroblasts	PRDM1	46	6.616e-05	-0.01067	False	False	0.1458	-0.742	0
+Fibroblasts	NKX2-3	59	5.352e-05	0.002333	False	False	0.1179	0.1622	0
+Fibroblasts	NR3C1	8	3.538e-05	0.01991	False	False	0.07797	1.384	0
+Fibroblasts	PTGER4	36	2.577e-05	0.01088	False	False	0.0568	0.7564	0
+Fibroblasts	NFKBIA	38	2.07e-05	0.003285	False	False	0.04561	0.2285	0
+Fibroblasts	PTPN2	40	-0.0001155	0.01166	False	False	-0.2546	0.8109	0
+Fibroblasts	ITGAV	60	-0.0002816	0.008939	False	False	-0.6206	0.6216	0
+Fibroblasts	PLAU	63	-0.0003669	0.01595	False	False	-0.8087	1.109	0
+Fibroblasts	CDH11	100	-0.0005627	0.00568	False	False	-1.24	0.395	0
+Fibroblasts	PLCG2	29	-0.003522	-0.01243	False	False	-7.761	-0.8647	0
+Macrophages CD163-hi	FCGR2A	43	0.001656	0.08672	True	True	2.167	2.124	2
+Macrophages CD163-hi	PTPN2	40	0.001346	-0.05648	True	False	1.761	-1.383	1
+Macrophages CD163-hi	NFKB1	58	0.001346	0.0556	True	False	1.761	1.362	1
+Macrophages CD163-hi	PTAFR	47	0.001155	0.05901	False	False	1.511	1.445	0
+Macrophages CD163-hi	ITGB1	37	0.001108	-0.0183	False	False	1.449	-0.4482	0
+Macrophages CD163-hi	PRKCB	51	0.0009052	-0.03155	False	False	1.184	-0.7726	0
+Macrophages CD163-hi	NCF4	73	0.0008363	-0.01867	False	False	1.094	-0.4572	0
+Macrophages CD163-hi	NR3C1	8	0.0006421	0.04623	False	False	0.8399	1.132	0
+Macrophages CD163-hi	ITGAV	60	0.0006166	0.04727	False	False	0.8065	1.158	0
+Macrophages CD163-hi	IL10RA	13	0.0005891	-0.01418	False	False	0.7706	-0.3473	0
+Macrophages CD163-hi	STAT3	17	0.0005027	-0.04854	False	False	0.6576	-1.189	0
+Macrophages CD163-hi	ATG4C	89	0.0004706	0.01901	False	False	0.6155	0.4656	0
+Macrophages CD163-hi	CDKAL1	74	0.0004445	0.02799	False	False	0.5814	0.6856	0
+Macrophages CD163-hi	JAK1	12	0.0004364	0.04246	False	False	0.5709	1.04	0
+Macrophages CD163-hi	JAK2	7	0.0003568	-0.005581	False	False	0.4667	-0.1367	0
+Macrophages CD163-hi	LITAF	95	0.0003271	-0.05572	False	False	0.4278	-1.365	0
+Macrophages CD163-hi	IFNGR2	78	0.0002483	-0.05064	False	False	0.3248	-1.24	0
+Macrophages CD163-hi	MAP3K8	15	0.0001774	0.03869	False	False	0.2321	0.9476	0
+Macrophages CD163-hi	CIITA	88	-5.369e-05	-0.0511	False	False	-0.07023	-1.252	0
+Macrophages CD163-hi	TGFBR1	76	-9.187e-05	-0.007444	False	False	-0.1202	-0.1823	0
+Macrophages CD163-hi	PRDM1	46	-0.0001197	0.01126	False	False	-0.1566	0.2758	0
+Macrophages CD163-hi	IL6R	67	-0.0001419	0.0449	False	False	-0.1856	1.1	0
+Macrophages CD163-hi	SKAP2	97	-0.0002255	0.01954	False	False	-0.295	0.4786	0
+Macrophages CD163-hi	SYK	65	-0.0002507	0.001682	False	False	-0.3279	0.04121	0
+Macrophages CD163-hi	SH2B3	79	-0.0004141	-0.02569	False	False	-0.5417	-0.6293	0
+Macrophages CD163-hi	FOXP1	96	-0.0004232	0.02914	False	False	-0.5536	0.7136	0
+Macrophages CD163-hi	ADCY7	34	-0.0007558	0.01001	False	False	-0.9886	0.2451	0
+Macrophages CD163-hi	ITGA4	1	-0.0007639	0.04002	False	False	-0.9992	0.9802	0
+Macrophages CD163-hi	LACC1	44	-0.001365	-0.0309	False	False	-1.785	-0.7569	0
+Macrophages CD163-hi	PLCG2	29	-0.00179	-0.05305	False	False	-2.341	-1.299	0
+Macrophages ITGA4+	JAK1	12	0.001109	0.04777	True	True	2.794	1.713	2
+Macrophages ITGA4+	PTAFR	47	0.0007817	0.08339	True	True	1.97	2.991	2
+Macrophages ITGA4+	ITGB1	37	0.0007398	0.004267	True	False	1.864	0.1531	1
+Macrophages ITGA4+	FCGR2A	43	0.000254	0.08751	False	True	0.6401	3.139	1
+Macrophages ITGA4+	RUNX3	52	-0.0007046	0.07036	False	True	-1.775	2.524	1
+Macrophages ITGA4+	IL6R	67	-0.0007713	0.06244	False	True	-1.943	2.24	1
+Macrophages ITGA4+	JAK2	7	0.0005906	0.02158	False	False	1.488	0.774	0
+Macrophages ITGA4+	PRKCB	51	0.0005635	-0.008615	False	False	1.42	-0.309	0
+Macrophages ITGA4+	CDKAL1	74	0.0004216	0.01705	False	False	1.062	0.6116	0
+Macrophages ITGA4+	ADAM17	86	0.0002504	0.02939	False	False	0.6309	1.054	0
+Macrophages ITGA4+	PTPN2	40	0.0002444	-0.02428	False	False	0.6158	-0.8708	0
+Macrophages ITGA4+	SKAP2	97	0.0002359	0.02323	False	False	0.5944	0.8332	0
+Macrophages ITGA4+	IFIH1	27	0.0001679	0.02432	False	False	0.423	0.8723	0
+Macrophages ITGA4+	STAT3	17	0.0001243	0.00257	False	False	0.3133	0.09219	0
+Macrophages ITGA4+	NR3C1	8	-9.954e-05	0.03575	False	False	-0.2508	1.282	0
+Macrophages ITGA4+	NFKB1	58	-0.000141	0.009317	False	False	-0.3554	0.3342	0
+Macrophages ITGA4+	LRRK2	39	-0.000153	-0.001706	False	False	-0.3855	-0.06119	0
+Macrophages ITGA4+	IRF1	61	-0.0001893	0.01644	False	False	-0.4769	0.5898	0
+Macrophages ITGA4+	IFNGR2	78	-0.0002437	0.01338	False	False	-0.6142	0.4801	0
+Macrophages ITGA4+	LITAF	95	-0.0002982	-0.005989	False	False	-0.7513	-0.2148	0
+Macrophages ITGA4+	IL10RA	13	-0.000303	0.01874	False	False	-0.7635	0.6721	0
+Macrophages ITGA4+	SH2B3	79	-0.0003207	0.009711	False	False	-0.808	0.3483	0
+Macrophages ITGA4+	DOK2	91	-0.0003455	0.0437	False	False	-0.8705	1.567	0
+Macrophages ITGA4+	ETS2	53	-0.0003725	0.01571	False	False	-0.9385	0.5636	0
+Macrophages ITGA4+	FOXP1	96	-0.0004613	0.01545	False	False	-1.162	0.5541	0
+Macrophages ITGA4+	SYK	65	-0.0005605	0.005926	False	False	-1.412	0.2126	0
+Macrophages ITGA4+	ITGA4	1	-0.001041	0.02754	False	False	-2.624	0.9879	0
+Macrophages ITGA4+	CIITA	88	-0.00126	0.001717	False	False	-3.175	0.06158	0
+Macrophages ITGA4+	PLCG2	29	-0.001457	-0.008845	False	False	-3.671	-0.3173	0
+Macrophages ITGA4+	ADCY7	34	-0.002763	0.008064	False	False	-6.961	0.2893	0

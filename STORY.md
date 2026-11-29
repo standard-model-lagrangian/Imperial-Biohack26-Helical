@@ -55,6 +55,8 @@ An earlier comparison (AI ensemble 0.47 vs a simple model 0.65) looked dramatic,
 
 Harvey's separate Geneformer pipeline (branch `fung`) found the same thing: on held-out clinical targets, adding the model changed hits from 10 to 9.
 
+We repeated the knockout screen on the organisers' own Helical platform, with Geneformer and scGPT, for 49 genes from our final list. It covered three cell types, used 100 inflamed cells each, and compared every gene against five random genes. The pass rules were written before the results came back. Neither model told single healthy and inflamed cells apart better than plain PCA (AUROC 0.56–0.67). No knockout moved cells towards healthy by more than 0.12% (Geneformer). Only 3 genes beat the random ones in both models, about what chance gives. See [backfill/helical_isp/README.md](backfill/helical_isp/README.md).
+
 See [results/isp_probe_check/](results/isp_probe_check/) and [hpc/nemo_ibd_fm/README.md](hpc/nemo_ibd_fm/README.md).
 
 ## 5. Try measured perturbation signatures instead (pre-registered)

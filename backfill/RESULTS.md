@@ -157,3 +157,35 @@ Whole-list hits under each hypothesis:
 | Change | 0 | −2 | +1 | +1 | +1 | 0 | 0 | −3 | −1 |
 
 **Reading.** Under the hypotheses nearest our observed 36 hits (H5 and H6), set D costs nothing. The losses fall under H2 and the atlas-DE hypotheses (H7 and H8), and the DE baseline's 2 hits already argue against the latter. The upside is a possible sixth or seventh functional bucket, worth 3.57 points each, if complement or fibrosis is among the missing buckets. That premise is unverified. None of the three incoming genes has an epithelial bystander flag.
+
+## 9. Helical platform knockout screen of the final list (B5b)
+
+The full method, the pre-set rules and the results are in [helical_isp/README.md](helical_isp/README.md). That file was written before the embeddings were downloaded, with SHA-256 `c31ff5ab…`.
+
+- **What we ran:** Geneformer gf-12L-104M-i4096 and scGPT on the Helical platform, over 11,250 cells. That is 49 set-D genes knocked out in 100 inflamed cells per cell type, with five detection-matched null genes per cell type. It cost 0.95 credits.
+- **No usable signal:**
+  - Neither model separates single healthy and inflamed cells within a cell type better than plain PCA (AUROC 0.56–0.67). Both macrophage types fail the pre-set 0.6 bar in both models.
+  - The largest shift towards healthy is 0.12% (Geneformer). In scGPT, every macrophage knockout moves cells away from healthy.
+  - Three genes beat the null in both models: JAK1 and PTAFR (ITGA4+ macrophages) and FCGR2A (CD163-hi). That is about what chance gives, and all three are in cell types below the visibility bar. There are none in fibroblasts.
+- **Use:** model-use sentence in the rationale only. The list does not change.
+
+## 10. Szonja's 52 GO-curated genes as tail fill (`szonja52_priority.py`, post hoc; corrected 08:55 after review)
+
+- **Where the 52 stand:** 5 are already in submission 1 (IL2RA, JAK3, CD40, IL1B, PLAU) and 22 are eligible. The other 25 are not eligible; reasons are in `szonja52_ineligible.tsv`:
+  - **8 on submission 1's own exclusions:** IBD efficacy failures (CD80, PDE4B, CXCL10), core-essential genes (FCGR1A, IFITM2, IFITM3, MT2A) and the biology review (F13A1).
+  - **17 on stricter backfill filters only:** interferon effector family (GBP1, GBP5, IFI27, IFI30, IFIT2); no Open Targets CD score (CR1L, GCH1, LMNB1, MGST2, PIM1, PLA2G4C, LAP3); housekeeping (NAMPT, VAMP5, LAP3); not in focus cells (STAT4, LGALS3, FBP1). LAP3 hits two filters.
+  - Of the 22 eligible genes, only CD274 is in any of H1–H5. STAT4 (CD GWAS 0.45, Open Targets CD rank 251) is in none of H1–H8: H2 uses our own Open Targets rank, where STAT4 is 329 against a cut-off of 300.
+- **Same score as ranks 1–61.** This check is partly circular. Submission 1 already holds the top-P genes, and only the integration-forced genes at ranks 95–100 (P 0.33–0.77) sit below its P cut-off of 0.81. So the check really asks whether any Szonja gene has external evidence that P missed.
+  - Re-ranking the tail together with the 22 keeps 38 of 39 tail genes. Only CD274 enters, at rank 97, pushing out EPSTI1.
+  - 35 of the 39 tail genes outscore every Szonja gene. CD274 outscores SKAP2, CPEB4, RNASET2 and EPSTI1, and 10 Szonja genes outscore EPSTI1 (P 0.33).
+  - Using only submission 1's own exclusions (39 Szonja genes) gives the same result. The best gene that still misses out is STAT4 (P 0.62, against 0.67 for RNASET2).
+  - CD274 is rejected anyway: PD-L1 is a brake on inflammation.
+- **Biology shortlist** (replicated in both cohorts, a drug that blocks it, no failed axis):
+  - **C5AR1:** avacopan is approved for ANCA vasculitis. Already in D.
+  - **MMP12:** MMP-12 knockout mice, and mice given the oral inhibitor MMP408, get milder DSS colitis with a better-preserved tight-junction barrier ([Nighot 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8495490)). Aderamastat (FP-025) has completed phase 2a in asthma. TNBS data were not checked.
+  - **Weak:** PLAUR, MEFV, STAT1.
+  - **PLA2G7 was wrongly called a "yes" in the first version.** It encodes PAF acetylhydrolase, which inactivates PAF ([background](https://en.wikipedia.org/wiki/Lipoprotein-associated_phospholipase_A2)). PTAFR, the PAF receptor, is at rank 47, so blocking PLA2G7 may raise PAF in the gut. Darapladib failed in phase 3, with excess diarrhoea (12% vs 6%) and odour (13% vs 2%) in STABILITY ([pooled analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC5533343); check White 2014 NEJM before quoting). It has no CD GWAS support (Open Targets CD rank 1,569).
+  - **Not sane:** brakes (CD274, PDCD1LG2, CR1, IL4I1), failed axes (IL21R, CXCL9), and the rest, which have no target rationale.
+- **PDE4B** is the strongest Szonja gene on paper (P 0.75, in H2–H5). It is excluded because tetomilast failed in Crohn's. Apremilast's UC phase 2 was mixed: 30 mg gave 31.6% remission vs 12.1% on placebo (P = 0.01), and 40 mg was not significant ([Danese 2020](https://www.pharmacytimes.com/view/otezla-elicits-improvements-among-biologicnave-patients-with-ulcerative-colitis)). "Failed" is therefore not a clean refutation of the mechanism, but the exclusion follows our Crohn's rule and stays.
+- **Probe:** D+1 (D with FOXP1 → MMP12) matches D everywhere except H2 (79 vs 80). The first version's D+2 (which also swapped SKAP2 → PLA2G7) scored 78 on H2 and has been deleted. Both are weakly dominated by D. They swap CD GWAS genes (FOXP1: L2G 0.54, Open Targets CD rank 182; SKAP2: 0.48, rank 228) for genes with no IBD GWAS (Open Targets CD rank above 1,500).
+- **Recommendation:** use D. Choose D+1 (`submission2_candidates/D1_top100.csv`) only if MMP12's barrier story is worth losing one H2 gene.
