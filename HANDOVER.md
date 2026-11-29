@@ -478,3 +478,12 @@ Sources:
   - No incoming gene is flagged; 4 of 7 outgoing genes are.
 - Proxy counts: H1 61, H2 79, H3 83, H4 71, H5 44, H6 31, H7 28, H8 29, with 93/100 overlap with submission 1. Rewrote RESULTS §13 and the current-state bullet. Two consecutive runs gave identical outputs.
 - Committed and pushed to `origin/frederick`. The script still needs the gitignored `artifacts/tractability/depmap_24Q4.csv`. Still open: the team's choice between submission 2, `E_surgical7` and the core four; the upload; the rationale.
+
+### 2026-11-29 — first-draft rationale merging Leif's `RATIONALE.docx` (not committed)
+
+- Added [submission2/RATIONALE.md](submission2/RATIONALE.md), written for `E_surgical7`. It merges Leif's curation sources, filters and JAK2 example into this branch's pipeline, presented as staged and rerunnable. It covers the four-step ranking, donor-level DE, model use and the example target. Model use covers the Helical platform and the four HPC models: null and control calibration, Geneformer approved-vs-failed AUROC 0.85 against 0.31 for DE, and models used as validation only.
+- Removed three claims from Leif's draft that do not fit our list: no Open Targets in the ranking, the top 61 ordered by fold change, and the tail picked by Geneformer.
+  - JAK2 numbers now come from Stage 05: Replication CD163-hi +0.38 and ITGA4+ +0.46; Discovery CD163-hi only in the released20 fit; STAT1 2.1–3.4-fold.
+- The form text is about 550 words, longer than half a page; the file lists the cut order. The 833-trials figure from Leif was not rechecked.
+- Still open: trim the text, get team sign-off, choose the list, upload.
+- Later the same day: trimmed the form text to about 380 words. The cut material is listed in the file's notes so it can be put back: the QC clause, covariates, the footprint test, the safety paragraph and the full JAK inhibitor list. Committed and pushed to `origin/frederick`.
