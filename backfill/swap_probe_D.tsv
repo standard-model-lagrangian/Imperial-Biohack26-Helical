@@ -1,0 +1,5 @@
+	H1 OT top 100	H2 OT top 300	H3 curated clinical+genetic+experimental	H3b curated, efficacy failures removed	H4 curated, expressed in focus cells	H5 curated, FM-visible (focus CPM >= 100)	H6 curated, ligand or receptor	H7 atlas consensus DE with any Open Targets link	H8 atlas consensus DE only
+submission 1 (as submitted)	65	82	79	79	66	41	28	26	26
+D bucket 3-swap	65	80	80	80	67	41	28	23	25
+C score-led (for reference)	59	73	93	93	82	53	32	25	25
+D minus submission 1	0	-2	1	1	1	0	0	-3	-1

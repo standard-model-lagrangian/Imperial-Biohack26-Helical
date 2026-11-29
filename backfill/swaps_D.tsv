@@ -1,0 +1,4 @@
+rank	outgoing	outgoing_H	incoming	incoming_H	incoming_DE	incoming_OT	epithelial_bystander	reason
+98	CPEB4	H2,H7,H8	RHBDF2	H3,H3b,H4	cd163_hi=Replication	0.1975	False	iRhom2 controls ADAM17/TNF shedding; anti-iRhom2 antibody SR-878 in phase 1b (RA); up in CD163-hi macrophages
+99	RNASET2	H2,H7,H8	C5AR1	H8	cd163_hi=both	0.0333	False	complement C5a receptor; avacopan (C5aR1 antagonist) approved for ANCA vasculitis; up in CD163-hi macrophages in both cohorts
+100	EPSTI1	H7,H8	CDH11	H8	fibro=both	0.038	False	fibroblast cadherin-11; anti-CDH11 antibody tested in RA; up in fibroblasts in both cohorts
