@@ -28,18 +28,41 @@ Table: [go_genes_model_ranked.tsv](go_genes_model_ranked.tsv), column `status`.
 
 Thirty of the 36 move towards healthy; 21 in at least two models.
 
+## Changes to the first 61
+
+Table: [first58_scores.tsv](first58_scores.tsv).
+
+**Removed (3):**
+- NCBP1, NCBP2: nominal binding partners of obefazimod; the essential RNA cap-binding complex, not disease biology.
+- CD52: alemtuzumab, a lymphocyte-depleting antibody.
+
+**Reordered.** Before: strict tiers (approved, other clinical, effector genes), effector genes by Open Targets score. Now:
+
+1. Approved Crohn's disease targets first, order unchanged (6).
+2. Everything else by one score, no Open Targets overall score:
+   `clinical + genetics + 0.15 × DE support`
+   - clinical: 0.7 active phase 2–3 or secondary target of an approved drug; 0.4 outcome unknown; 0.2 phase 1.
+   - genetics: Crohn's disease GWAS credible-set score, at least 0.6 for a curated effector gene.
+   - DE support: how many of three analyses replicate the gene in a focus cell type (paper per-cell, pseudobulk, our per-cell).
+   - Ties: share of expression in focus cells.
+
+**Effect:** NOD2, STAT3, IL10, LRRK2, SMAD3 move up to ranks 12–19. Thin clinical targets (IL6, CXCL10, IL11RA, IL18, RARA, CSF2RA, LANCL2, CX3CL1, TNFSF14, PPARG) move to 49–58. None of those ten is in submission 1.
+
+**Check against submission 1:** on the 45 shared genes, rank correlation is 0.62 (0.71 before). Not an improvement by that measure; the main gain is the demotion of the ten above, which it cannot see.
+
+**Left in, weak:** CSF2RA and IL11RA (drugs activate the receptor, trials disappointing), CXCL10 (eldelumab did not clearly work), and TMEM258, SDF2L1, SHARPIN, PDLIM5, DOK2, SLAMF8 (curated effector genes, hard to call targets).
+
 ## To do before submitting
 
-1. **Reorder ranks 1–58.** They are strict tiers: approved, other clinical, effector genes. Interleave instead: strong effector genes (NOD2, IL10, IL10RA, STAT3, SMAD3, ATG16L1, CARD9) above thin clinical ones (LANCL2, RARA, PPARG, IL11RA, CSF2RA). Submission 1's order had the best ranking quality per hit; use it as the guide.
-2. **Effector genes are ordered by Open Targets score.** Replace with our own evidence: replicated DE in a focus cell type, then the paper's GWAS score.
-3. **Decide on the brakes.** CD274, PDCD1LG2, CR1 and IL4I1 dampen inflammation; they only make sense as targets to activate. Left in, flagged.
-4. **Decide on the fill.** The 6 fill genes come from the Open Targets + atlas set. Alternatives without Open Targets: score more GO genes on the Helical platform, or take C5AR1-like picks from Frederick's set D.
-5. **Optional:** move C5AR1, CD40 and MMP12 up within their block. They are the most drug-like and the models rank them last.
-6. **Rewrite the rationale**, below.
+1. **Check the new order of ranks 1–58** against your own view; IL10RA (33), MST1 (40), CARD9 (41) and PLCG2 (46) sit much lower than in submission 1.
+2. **Decide on the brakes.** CD274, PDCD1LG2, CR1 and IL4I1 dampen inflammation; they only make sense as targets to activate. Left in, flagged.
+3. **Decide on the fill.** The 6 fill genes come from the Open Targets + atlas set. Alternatives without Open Targets: score more GO genes on the Helical platform, or take picks from Frederick's set D.
+4. **Optional:** move C5AR1, CD40 and MMP12 up within their block. They are the most drug-like and the models rank them last.
+5. **Rewrite the rationale**, below.
 
 ## Rationale: what to say
 
-- **Ranking logic:** clinical evidence, then curated effector genes, then atlas-derived genes: replicated DE within a cell type, pathway enrichment, exclusion filters, foundation-model order.
+- **Ranking logic:** approved targets, then one score of clinical stage, genetics and replicated DE, then atlas-derived genes: replicated DE within a cell type, pathway enrichment, exclusion filters, foundation-model order.
 - **What we add beyond Open Targets:** the cell-type scope filter (−13,986 genes), failed-trial exclusions (−22), and 36 genes nominated from the atlas alone.
 - **Model use:** four models, simulated knockout of each candidate in inflamed cells, scored by shift towards healthy against random-gene controls. State the limits: the models separate inflamed from healthy donors (AUROC 0.76–0.85) but add little beyond DE (0.50–0.57), so they order the atlas block and nothing else. The Helical platform run confirmed it.
 - **Example target: JAK1**, not TL1A. Approved drug class, and the interferon-gamma / JAK–STAT1 programme is what the models rank highest (GBP1, GBP5, TAP1, STAT1, CXCL9).
