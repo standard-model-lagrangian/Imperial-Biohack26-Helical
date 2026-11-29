@@ -1,0 +1,121 @@
+symbol	direction	best_label	labels	log2fc_mean	model_score	essential_checked
+GBP1	up	cd163_hi	cd163_hi;itga4;cd163_lo	1.897	-11.402	True
+GBP5	up	itga4	itga4;cd163_hi	1.615	-9.429	True
+TAP1	up	cd163_hi	cd163_hi;itga4	1.222	-7.926	True
+CR1	up	cd163_hi	cd163_hi	1.147	-6.847	True
+STAT1	up	cd163_hi	cd163_hi;cd163_lo;itga4	1.614	-6.628	True
+CXCL9	up	cd163_hi	cd163_hi;cd163_lo	2.97	-6.45	True
+NLRC5	up	cd163_hi	cd163_hi	0.997	-5.107	True
+LMNB1	up	cd163_hi	cd163_hi;itga4	0.962	-4.725	True
+F13A1	up	cd163_lo	cd163_lo	1.583	-4.432	True
+CD274	up	cd163_hi	cd163_hi;itga4	1.27	-4.426	True
+PLA2G7	up	cd163_hi	cd163_hi	0.942	-4.367	True
+GCH1	up	cd163_hi	cd163_hi	1.203	-4.274	True
+LILRA5	up	cd163_hi	cd163_hi	1.12	-4.23	True
+PIM1	up	cd163_hi	cd163_hi;itga4	1.107	-3.567	True
+MEFV	up	itga4	itga4	0.866	-3.325	True
+CR1L	up	cd163_hi	cd163_hi	0.974	-3.015	True
+CST7	up	itga4	itga4	1.392	-2.961	True
+IFI27	up	cd163_hi	cd163_hi	1.663	-2.684	True
+PLAUR	up	cd163_hi	cd163_hi	0.954	-2.657	True
+LDLR	up	itga4	itga4	0.515	-2.5	True
+IFI30	up	itga4	itga4	0.954	-2.445	True
+SLC2A3	up	cd163_hi	cd163_hi	1.784	-2.311	True
+PDCD1LG2	up	itga4	itga4	0.977	-2.004	True
+BHLHE40	up	cd163_hi	cd163_hi	1.089	-1.997	True
+CDKN1A	up	itga4	itga4	1.032	-1.185	True
+C5AR1	up	cd163_hi	cd163_hi	0.98	-0.773	True
+IFIT2	up	cd163_hi	cd163_hi	0.727	-0.767	True
+MGST2	up	cd163_lo	cd163_lo	0.884	-0.417	True
+IL21R	up	cd163_hi	cd163_hi	1.043	-0.097	True
+PLA2G4C	up	cd163_hi	cd163_hi	1.407	-0.046	True
+PLAU	up	cd163_hi	cd163_hi	1.154	0.006	False
+CD40	up	cd163_hi	cd163_hi	1.007	0.036	False
+SDC3	up	itga4	itga4	0.735	0.117	True
+ITGAX	up	cd163_hi	cd163_hi	0.905	0.572	True
+IL4I1	up	cd163_hi	cd163_hi	1.026	0.817	True
+MMP12	up	cd163_hi	cd163_hi;cd163_lo	2.643	4.064	True
+TCF7L1	up	cd163_hi	cd163_hi	3.095		False
+FCER1A	down	cd163_hi	cd163_hi	-2.752		True
+ADGRB3	down	cd163_hi	cd163_hi	-2.552		False
+ANKRD22	up	itga4	itga4	2.468		True
+EML1	down	cd163_hi	cd163_hi	-2.451		False
+PMP22	up	itga4	itga4	2.415		True
+GULP1	down	cd163_hi	cd163_hi	-2.212		False
+NRG1	up	itga4	itga4	2.104		True
+PRKG1	down	cd163_hi	cd163_hi	-2.048		False
+KIFC3	up	cd163_hi	cd163_hi	1.995		True
+ENOX1	down	cd163_hi	cd163_hi	-1.979		True
+ZNF704	down	cd163_hi	cd163_hi	-1.949		False
+CLEC9A	down	cd163_hi	cd163_hi	-1.937		False
+FCGR3A	up	cd163_hi	cd163_hi;cd163_lo	1.854		True
+CX3CR1	down	cd163_hi	cd163_hi;itga4	-1.842		True
+EPB41L3	up	cd163_lo	cd163_lo	1.839		False
+CLEC4F	down	cd163_hi	cd163_hi	-1.757		True
+SLC1A3	up	cd163_hi	cd163_hi	1.744		True
+WDR49	down	cd163_hi	cd163_hi	-1.648		True
+PDE7B	down	cd163_hi	cd163_hi	-1.645		False
+BASP1	up	cd163_hi	cd163_hi	1.643		True
+ADAM19	down	cd163_hi	cd163_hi	-1.618		True
+GK	up	cd163_hi	cd163_hi	1.515		True
+SEMA3C	down	cd163_hi	cd163_hi	-1.508		True
+TCN2	up	cd163_hi	cd163_hi	1.47		True
+ARHGAP24	down	cd163_hi	cd163_hi	-1.468		True
+ANOS1	up	cd163_hi	cd163_hi	1.44		True
+CLIP4	up	cd163_hi	cd163_hi	1.439		False
+FAM20A	up	cd163_hi	cd163_hi	1.429		True
+TMEM163	up	cd163_hi	cd163_hi	1.368		True
+MYOF	up	cd163_hi	cd163_hi	1.323		False
+WARS	up	cd163_hi	cd163_hi;itga4;cd163_lo	1.314		False
+SAMD4A	up	itga4	itga4	1.288		False
+FAR2	down	cd163_hi	cd163_hi	-1.259		False
+ADGRA3	down	cd163_hi	cd163_hi	-1.219		False
+AC104123.1	up	cd163_hi	cd163_hi	1.181		False
+RYR1	down	cd163_hi	cd163_hi;itga4	-1.171		False
+AHNAK	down	cd163_hi	cd163_hi	-1.166		False
+OSBPL6	up	cd163_hi	cd163_hi	1.16		False
+AC012368.1	down	cd163_hi	cd163_hi	-1.151		False
+AC007991.3	up	itga4	itga4	1.145		False
+SCN4B	down	cd163_hi	cd163_hi	-1.128		False
+GPC4	down	cd163_hi	cd163_hi	-1.118		False
+CEACAM4	up	itga4	itga4	1.117		True
+ALOX5AP	down	cd163_lo	cd163_lo	-1.1		True
+SNCAIP	down	cd163_hi	cd163_hi	-1.077		False
+CALHM6	up	itga4	itga4	1.059		True
+APOL4	up	itga4	itga4;cd163_hi	1.051		True
+COL23A1	up	cd163_hi	cd163_hi	1.05		True
+PCBP3	down	cd163_hi	cd163_hi	-1.035		False
+SDS	up	cd163_hi	cd163_hi	1.027		True
+KCNMB4	down	cd163_hi	cd163_hi	-1.015		False
+GFRA2	down	cd163_hi	cd163_hi	-1.009		False
+SMCO4	up	cd163_hi	cd163_hi	0.991		False
+USP53	down	cd163_hi	cd163_hi	-0.991		False
+PLD4	down	cd163_hi	cd163_hi	-0.984		False
+CACNB4	down	cd163_hi	cd163_hi;itga4	-0.973		False
+TYMP	up	cd163_hi	cd163_hi;itga4	0.972		True
+GEM	down	cd163_hi	cd163_hi	-0.971		True
+FGD5	down	cd163_hi	cd163_hi	-0.965		False
+FRMD4A	down	itga4	itga4	-0.953		False
+P3H2	down	cd163_hi	cd163_hi	-0.944		True
+SLC8A1	up	cd163_lo	cd163_lo	0.944		False
+DNM3	down	cd163_hi	cd163_hi	-0.928		True
+MRC1	up	cd163_lo	cd163_lo	0.917		True
+LRP5	down	cd163_hi	cd163_hi	-0.906		True
+C1orf162	up	cd163_hi	cd163_hi	0.889		True
+EPN2	down	cd163_hi	cd163_hi	-0.883		False
+SPRED1	up	cd163_lo	cd163_lo	0.883		False
+STK10	up	cd163_hi	cd163_hi	0.859		False
+ATP13A2	up	cd163_hi	cd163_hi	0.831		False
+UNC5B	down	cd163_hi	cd163_hi	-0.817		False
+MACROD2	down	cd163_hi	cd163_hi	-0.815		True
+TMEM176A	up	cd163_lo	cd163_lo	0.77		False
+ITM2C	down	cd163_lo	cd163_lo	-0.763		True
+PRDM1	up	itga4	itga4	0.723		False
+SERPINB9	up	itga4	itga4	0.712		True
+C5AR2	down	cd163_hi	cd163_hi	-0.698		True
+ALDH2	up	cd163_lo	cd163_lo	0.661		False
+CXCL12	down	cd163_hi	cd163_hi	-0.652		True
+FBXO16	down	cd163_hi	cd163_hi	-0.601		True
+FUCA1	up	cd163_hi	cd163_hi	0.593		False
+GPR34	down	itga4	itga4	-0.584		False
+MGLL	down	itga4	itga4	-0.528		False

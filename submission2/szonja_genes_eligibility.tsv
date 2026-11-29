@@ -1,0 +1,183 @@
+symbol	direction	best_label	log2fc_mean	labels	status	model_score	essential_checked
+JAK3	up	cd163_hi	1.493	cd163_hi;itga4	already in tier 1	-5.528	False
+CXCL10	up	itga4	1.52	itga4;cd163_lo	already in tier 1	-4.618	True
+IL1B	up	cd163_hi	0.95	cd163_hi	already in tier 1	-2.489	False
+IL2RA	up	cd163_hi	1.5	cd163_hi;cd163_lo	already in tier 1	-2.356	False
+GBP1	up	cd163_hi	1.897	cd163_hi;itga4;cd163_lo	eligible	-11.402	True
+GBP5	up	itga4	1.615	itga4;cd163_hi	eligible	-9.429	True
+TAP1	up	cd163_hi	1.222	cd163_hi;itga4	eligible	-7.926	True
+CR1	up	cd163_hi	1.147	cd163_hi	eligible	-6.847	True
+STAT1	up	cd163_hi	1.614	cd163_hi;cd163_lo;itga4	eligible	-6.628	True
+CXCL9	up	cd163_hi	2.97	cd163_hi;cd163_lo	eligible	-6.45	True
+NLRC5	up	cd163_hi	0.997	cd163_hi	eligible	-5.107	True
+LMNB1	up	cd163_hi	0.962	cd163_hi;itga4	eligible	-4.725	True
+F13A1	up	cd163_lo	1.583	cd163_lo	eligible	-4.432	True
+CD274	up	cd163_hi	1.27	cd163_hi;itga4	eligible	-4.426	True
+PLA2G7	up	cd163_hi	0.942	cd163_hi	eligible	-4.367	True
+GCH1	up	cd163_hi	1.203	cd163_hi	eligible	-4.274	True
+LILRA5	up	cd163_hi	1.12	cd163_hi	eligible	-4.23	True
+PIM1	up	cd163_hi	1.107	cd163_hi;itga4	eligible	-3.567	True
+MEFV	up	itga4	0.866	itga4	eligible	-3.325	True
+CR1L	up	cd163_hi	0.974	cd163_hi	eligible	-3.015	True
+CST7	up	itga4	1.392	itga4	eligible	-2.961	True
+IFI27	up	cd163_hi	1.663	cd163_hi	eligible	-2.684	True
+PLAUR	up	cd163_hi	0.954	cd163_hi	eligible	-2.657	True
+LDLR	up	itga4	0.515	itga4	eligible	-2.5	True
+IFI30	up	itga4	0.954	itga4	eligible	-2.445	True
+SLC2A3	up	cd163_hi	1.784	cd163_hi	eligible	-2.311	True
+PDCD1LG2	up	itga4	0.977	itga4	eligible	-2.004	True
+BHLHE40	up	cd163_hi	1.089	cd163_hi	eligible	-1.997	True
+CDKN1A	up	itga4	1.032	itga4	eligible	-1.185	True
+C5AR1	up	cd163_hi	0.98	cd163_hi	eligible	-0.773	True
+IFIT2	up	cd163_hi	0.727	cd163_hi	eligible	-0.767	True
+MGST2	up	cd163_lo	0.884	cd163_lo	eligible	-0.417	True
+IL21R	up	cd163_hi	1.043	cd163_hi	eligible	-0.097	True
+PLA2G4C	up	cd163_hi	1.407	cd163_hi	eligible	-0.046	True
+PLAU	up	cd163_hi	1.154	cd163_hi	eligible	0.006	False
+CD40	up	cd163_hi	1.007	cd163_hi	eligible	0.036	False
+SDC3	up	itga4	0.735	itga4	eligible	0.117	True
+ITGAX	up	cd163_hi	0.905	cd163_hi	eligible	0.572	True
+IL4I1	up	cd163_hi	1.026	cd163_hi	eligible	0.817	True
+MMP12	up	cd163_hi	2.643	cd163_hi;cd163_lo	eligible	4.064	True
+TCF7L1	up	cd163_hi	3.095	cd163_hi	eligible		False
+FCER1A	down	cd163_hi	-2.752	cd163_hi	eligible		True
+ADGRB3	down	cd163_hi	-2.552	cd163_hi	eligible		False
+ANKRD22	up	itga4	2.468	itga4	eligible		True
+EML1	down	cd163_hi	-2.451	cd163_hi	eligible		False
+PMP22	up	itga4	2.415	itga4	eligible		True
+GULP1	down	cd163_hi	-2.212	cd163_hi	eligible		False
+NRG1	up	itga4	2.104	itga4	eligible		True
+PRKG1	down	cd163_hi	-2.048	cd163_hi	eligible		False
+KIFC3	up	cd163_hi	1.995	cd163_hi	eligible		True
+ENOX1	down	cd163_hi	-1.979	cd163_hi	eligible		True
+ZNF704	down	cd163_hi	-1.949	cd163_hi	eligible		False
+CLEC9A	down	cd163_hi	-1.937	cd163_hi	eligible		False
+FCGR3A	up	cd163_hi	1.854	cd163_hi;cd163_lo	eligible		True
+CX3CR1	down	cd163_hi	-1.842	cd163_hi;itga4	eligible		True
+EPB41L3	up	cd163_lo	1.839	cd163_lo	eligible		False
+CLEC4F	down	cd163_hi	-1.757	cd163_hi	eligible		True
+SLC1A3	up	cd163_hi	1.744	cd163_hi	eligible		True
+WDR49	down	cd163_hi	-1.648	cd163_hi	eligible		True
+PDE7B	down	cd163_hi	-1.645	cd163_hi	eligible		False
+BASP1	up	cd163_hi	1.643	cd163_hi	eligible		True
+ADAM19	down	cd163_hi	-1.618	cd163_hi	eligible		True
+GK	up	cd163_hi	1.515	cd163_hi	eligible		True
+SEMA3C	down	cd163_hi	-1.508	cd163_hi	eligible		True
+TCN2	up	cd163_hi	1.47	cd163_hi	eligible		True
+ARHGAP24	down	cd163_hi	-1.468	cd163_hi	eligible		True
+ANOS1	up	cd163_hi	1.44	cd163_hi	eligible		True
+CLIP4	up	cd163_hi	1.439	cd163_hi	eligible		False
+FAM20A	up	cd163_hi	1.429	cd163_hi	eligible		True
+TMEM163	up	cd163_hi	1.368	cd163_hi	eligible		True
+MYOF	up	cd163_hi	1.323	cd163_hi	eligible		False
+WARS	up	cd163_hi	1.314	cd163_hi;itga4;cd163_lo	eligible		False
+SAMD4A	up	itga4	1.288	itga4	eligible		False
+FAR2	down	cd163_hi	-1.259	cd163_hi	eligible		False
+ADGRA3	down	cd163_hi	-1.219	cd163_hi	eligible		False
+AC104123.1	up	cd163_hi	1.181	cd163_hi	eligible		False
+RYR1	down	cd163_hi	-1.171	cd163_hi;itga4	eligible		False
+AHNAK	down	cd163_hi	-1.166	cd163_hi	eligible		False
+OSBPL6	up	cd163_hi	1.16	cd163_hi	eligible		False
+AC012368.1	down	cd163_hi	-1.151	cd163_hi	eligible		False
+AC007991.3	up	itga4	1.145	itga4	eligible		False
+SCN4B	down	cd163_hi	-1.128	cd163_hi	eligible		False
+GPC4	down	cd163_hi	-1.118	cd163_hi	eligible		False
+CEACAM4	up	itga4	1.117	itga4	eligible		True
+ALOX5AP	down	cd163_lo	-1.1	cd163_lo	eligible		True
+SNCAIP	down	cd163_hi	-1.077	cd163_hi	eligible		False
+CALHM6	up	itga4	1.059	itga4	eligible		True
+APOL4	up	itga4	1.051	itga4;cd163_hi	eligible		True
+COL23A1	up	cd163_hi	1.05	cd163_hi	eligible		True
+PCBP3	down	cd163_hi	-1.035	cd163_hi	eligible		False
+SDS	up	cd163_hi	1.027	cd163_hi	eligible		True
+KCNMB4	down	cd163_hi	-1.015	cd163_hi	eligible		False
+GFRA2	down	cd163_hi	-1.009	cd163_hi	eligible		False
+SMCO4	up	cd163_hi	0.991	cd163_hi	eligible		False
+USP53	down	cd163_hi	-0.991	cd163_hi	eligible		False
+PLD4	down	cd163_hi	-0.984	cd163_hi	eligible		False
+CACNB4	down	cd163_hi	-0.973	cd163_hi;itga4	eligible		False
+TYMP	up	cd163_hi	0.972	cd163_hi;itga4	eligible		True
+GEM	down	cd163_hi	-0.971	cd163_hi	eligible		True
+FGD5	down	cd163_hi	-0.965	cd163_hi	eligible		False
+FRMD4A	down	itga4	-0.953	itga4	eligible		False
+P3H2	down	cd163_hi	-0.944	cd163_hi	eligible		True
+SLC8A1	up	cd163_lo	0.944	cd163_lo	eligible		False
+DNM3	down	cd163_hi	-0.928	cd163_hi	eligible		True
+MRC1	up	cd163_lo	0.917	cd163_lo	eligible		True
+LRP5	down	cd163_hi	-0.906	cd163_hi	eligible		True
+C1orf162	up	cd163_hi	0.889	cd163_hi	eligible		True
+EPN2	down	cd163_hi	-0.883	cd163_hi	eligible		False
+SPRED1	up	cd163_lo	0.883	cd163_lo	eligible		False
+STK10	up	cd163_hi	0.859	cd163_hi	eligible		False
+ATP13A2	up	cd163_hi	0.831	cd163_hi	eligible		False
+UNC5B	down	cd163_hi	-0.817	cd163_hi	eligible		False
+MACROD2	down	cd163_hi	-0.815	cd163_hi	eligible		True
+TMEM176A	up	cd163_lo	0.77	cd163_lo	eligible		False
+ITM2C	down	cd163_lo	-0.763	cd163_lo	eligible		True
+PRDM1	up	itga4	0.723	itga4	eligible		False
+SERPINB9	up	itga4	0.712	itga4	eligible		True
+C5AR2	down	cd163_hi	-0.698	cd163_hi	eligible		True
+ALDH2	up	cd163_lo	0.661	cd163_lo	eligible		False
+CXCL12	down	cd163_hi	-0.652	cd163_hi	eligible		True
+FBXO16	down	cd163_hi	-0.601	cd163_hi	eligible		True
+FUCA1	up	cd163_hi	0.593	cd163_hi	eligible		False
+GPR34	down	itga4	-0.584	itga4	eligible		False
+MGLL	down	itga4	-0.528	itga4	eligible		False
+IFITM3	up	itga4	1.212	itga4	essential	-8.486	True
+MT2A	up	itga4	1.214	itga4	essential	-7.214	True
+FCGR1A	up	cd163_hi	1.882	cd163_hi	essential	-4.594	True
+IFITM2	up	itga4	0.901	itga4	essential	-1.312	True
+PDE4B	up	cd163_hi	1.123	cd163_hi	failed in trials	-2.716	True
+CD80	up	itga4	1.462	itga4;cd163_hi	failed in trials	1.777	True
+PDE4D	down	cd163_hi	-1.404	cd163_hi	failed in trials		False
+VAMP5	up	itga4	1.104	itga4;cd163_hi	housekeeping	-10.478	True
+LAP3	up	itga4	0.851	itga4	housekeeping	-9.839	True
+NAMPT	up	cd163_hi	1.068	cd163_hi	housekeeping	-2.227	True
+ELL2	up	cd163_hi	1.598	cd163_hi	housekeeping		False
+LAMP1	up	cd163_hi	1.087	cd163_hi	housekeeping		False
+ZDHHC14	down	itga4	-0.652	itga4	housekeeping		False
+LINC02306	down	cd163_hi	-2.437	cd163_hi	non-target class		False
+AP001636.3	down	cd163_hi	-1.893	cd163_hi;itga4	non-target class		False
+SLC5A4-AS1	down	cd163_hi	-1.786	cd163_hi	non-target class		False
+LINC01515	down	cd163_hi	-1.42	cd163_hi	non-target class		False
+MIR34AHG	up	cd163_hi	1.293	cd163_hi	non-target class		False
+AC010890.1	down	cd163_hi	-1.209	cd163_hi	non-target class		False
+AC083949.1	up	cd163_hi	1.177	cd163_hi	non-target class		False
+AC008691.1	down	cd163_hi	-1.137	cd163_hi	non-target class		False
+AC011511.2	up	cd163_hi	1.027	cd163_hi	non-target class		False
+LINC01684	up	cd163_hi	1.001	cd163_hi	non-target class		False
+DNMBP-AS1	down	cd163_hi	-0.979	cd163_hi	non-target class		False
+UBR5-AS1	down	cd163_hi	-0.926	cd163_hi	non-target class		False
+AC006160.1	up	cd163_hi	0.875	cd163_hi	non-target class		False
+DIRC3	down	cd163_hi	-0.863	cd163_hi	non-target class		False
+AC007376.2	down	cd163_hi	-0.697	cd163_hi	non-target class		False
+MKI67	up	cd163_hi	1.66	cd163_hi	not in atlas table		False
+CALCRL	down	cd163_hi	-1.472	cd163_hi	not in atlas table		False
+DGAT1	up	cd163_hi	1.141	cd163_hi	not in atlas table		False
+RGCC	down	itga4	-0.739	itga4	not in atlas table		False
+GSTM4	up	cd163_hi	0.73	cd163_hi	not in atlas table		False
+ENTPD5	up	itga4	0.589	itga4	not in atlas table		False
+STAT4	up	cd163_hi	0.848	cd163_hi	not in focus cells	-2.187	True
+LGALS3	up	cd163_lo	0.98	cd163_lo	not in focus cells	-1.056	True
+FBP1	up	itga4	0.874	itga4	not in focus cells	1.408	True
+PLXNA2	down	cd163_hi	-1.815	cd163_hi	not in focus cells		False
+MT1G	down	cd163_lo	-1.785	cd163_lo	not in focus cells		False
+TOP2A	up	cd163_hi	1.682	cd163_hi	not in focus cells		False
+ACE	up	cd163_hi	1.577	cd163_hi	not in focus cells		False
+C12orf42	down	itga4	-1.541	itga4	not in focus cells		False
+LTC4S	down	cd163_hi	-1.451	cd163_hi	not in focus cells		False
+CCDC88C	up	cd163_hi	1.373	cd163_hi	not in focus cells		False
+FCER2	down	cd163_hi	-1.232	cd163_hi	not in focus cells		False
+CDH17	down	cd163_hi	-1.226	cd163_hi	not in focus cells		False
+PLVAP	down	cd163_hi	-1.22	cd163_hi	not in focus cells		False
+SLC16A7	down	cd163_hi	-1.154	cd163_hi	not in focus cells		False
+MAGI1	down	cd163_hi	-1.088	cd163_hi	not in focus cells		False
+INPP4B	up	itga4	1.086	itga4	not in focus cells		False
+CFTR	down	cd163_hi	-1.011	cd163_hi	not in focus cells		False
+AC023590.1	up	cd163_hi	1.008	cd163_hi	not in focus cells		False
+FRMD3	up	cd163_hi	0.99	cd163_hi	not in focus cells		False
+ARHGEF3	up	cd163_hi	0.981	cd163_hi	not in focus cells		False
+PCED1B	up	itga4	0.916	itga4	not in focus cells		False
+KLHL6	up	cd163_hi	0.821	cd163_hi	not in focus cells		False
+ABCB1	down	cd163_hi	-0.774	cd163_hi	not in focus cells		False
+CKS1B	up	itga4	0.724	itga4	not in focus cells		False
