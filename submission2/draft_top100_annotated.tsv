@@ -1,101 +1,101 @@
-rank	gene	block
-1	ITGA4	clinical/effector
-2	IL12B	clinical/effector
-3	TNF	clinical/effector
-4	IL23A	clinical/effector
-5	ITGB7	clinical/effector
-6	JAK1	clinical/effector
-7	JAK2	clinical/effector
-8	IL2RA	clinical/effector
-9	TNFSF15	clinical/effector
-10	TYK2	clinical/effector
-11	CSF2RB	clinical/effector
-12	NOD2	clinical/effector
-13	LRRK2	clinical/effector
-14	STAT3	clinical/effector
-15	ITGAV	clinical/effector
-16	IL10	clinical/effector
-17	JAK3	clinical/effector
-18	IL2RG	clinical/effector
-19	SMAD3	clinical/effector
-20	PPIF	clinical/effector
-21	IFIH1	clinical/effector
-22	TNFAIP3	clinical/effector
-23	SLAMF8	clinical/effector
-24	DOK2	clinical/effector
-25	SP140	clinical/effector
-26	IL1B	clinical/effector
-27	ITGB1	clinical/effector
-28	TGFBR1	clinical/effector
-29	SLC39A8	clinical/effector
-30	TAGAP	clinical/effector
-31	NCF4	clinical/effector
-32	ATG4C	clinical/effector
-33	IL10RA	clinical/effector
-34	ETS2	clinical/effector
-35	SDF2L1	clinical/effector
-36	PDLIM5	clinical/effector
-37	ATG16L1	clinical/effector
-38	ADCY7	clinical/effector
-39	IL1A	clinical/effector
-40	MST1	clinical/effector
-41	CARD9	clinical/effector
-42	IL18RAP	clinical/effector
-43	PTAFR	clinical/effector
-44	RELA	clinical/effector
-45	SHARPIN	clinical/effector
-46	PLCG2	clinical/effector
-47	TMEM258	clinical/effector
-48	CCR7	clinical/effector
-49	CXCL10	clinical/effector
-50	IL11RA	clinical/effector
-51	IL6	clinical/effector
-52	IL18	clinical/effector
-53	RARA	clinical/effector
-54	CSF2RA	clinical/effector
-55	LANCL2	clinical/effector
-56	CX3CL1	clinical/effector
-57	TNFSF14	clinical/effector
-58	PPARG	clinical/effector
-59	NFKBIA	atlas fill
-60	PTPN2	atlas fill
-61	IRF1	atlas fill
-62	NFKB1	atlas fill
-63	CIITA	atlas fill
-64	FCGR2A	atlas fill
-65	GBP1	GO + models
-66	GBP5	GO + models
-67	TAP1	GO + models
-68	CR1	GO + models
-69	STAT1	GO + models
-70	CXCL9	GO + models
-71	NLRC5	GO + models
-72	LMNB1	GO + models
-73	F13A1	GO + models
-74	CD274	GO + models
-75	PLA2G7	GO + models
-76	GCH1	GO + models
-77	LILRA5	GO + models
-78	PIM1	GO + models
-79	MEFV	GO + models
-80	CR1L	GO + models
-81	CST7	GO + models
-82	IFI27	GO + models
-83	PLAUR	GO + models
-84	LDLR	GO + models
-85	IFI30	GO + models
-86	SLC2A3	GO + models
-87	PDCD1LG2	GO + models
-88	BHLHE40	GO + models
-89	CDKN1A	GO + models
-90	C5AR1	GO + models
-91	IFIT2	GO + models
-92	MGST2	GO + models
-93	IL21R	GO + models
-94	PLA2G4C	GO + models
-95	PLAU	GO + models
-96	CD40	GO + models
-97	SDC3	GO + models
-98	ITGAX	GO + models
-99	IL4I1	GO + models
-100	MMP12	GO + models
+rank	gene	tier
+1	ITGA4	1: clinical and effector
+2	IL12B	1: clinical and effector
+3	TNF	1: clinical and effector
+4	IL23A	1: clinical and effector
+5	ITGB7	1: clinical and effector
+6	JAK1	1: clinical and effector
+7	TYK2	1: clinical and effector
+8	JAK2	1: clinical and effector
+9	IL2RA	1: clinical and effector
+10	TNFSF15	1: clinical and effector
+11	CSF2RB	1: clinical and effector
+12	ITGB1	1: clinical and effector
+13	JAK3	1: clinical and effector
+14	NCBP1	1: clinical and effector
+15	NCBP2	1: clinical and effector
+16	IL2RG	1: clinical and effector
+17	IL1B	1: clinical and effector
+18	CD52	1: clinical and effector
+19	IL1A	1: clinical and effector
+20	TGFBR1	1: clinical and effector
+21	CSF2RA	1: clinical and effector
+22	IL6	1: clinical and effector
+23	CXCL10	1: clinical and effector
+24	CX3CL1	1: clinical and effector
+25	RARA	1: clinical and effector
+26	IL11RA	1: clinical and effector
+27	IL18	1: clinical and effector
+28	LANCL2	1: clinical and effector
+29	PPARG	1: clinical and effector
+30	TNFSF14	1: clinical and effector
+31	STAT3	1: clinical and effector
+32	NOD2	1: clinical and effector
+33	LRRK2	1: clinical and effector
+34	IL10	1: clinical and effector
+35	SMAD3	1: clinical and effector
+36	ITGAV	1: clinical and effector
+37	TAGAP	1: clinical and effector
+38	SP140	1: clinical and effector
+39	ATG16L1	1: clinical and effector
+40	ADCY7	1: clinical and effector
+41	MST1	1: clinical and effector
+42	SLC39A8	1: clinical and effector
+43	CARD9	1: clinical and effector
+44	IL18RAP	1: clinical and effector
+45	NCF4	1: clinical and effector
+46	TNFAIP3	1: clinical and effector
+47	ATG4C	1: clinical and effector
+48	IFIH1	1: clinical and effector
+49	ETS2	1: clinical and effector
+50	PPIF	1: clinical and effector
+51	TMEM258	1: clinical and effector
+52	SDF2L1	1: clinical and effector
+53	IL10RA	1: clinical and effector
+54	SHARPIN	1: clinical and effector
+55	PTAFR	1: clinical and effector
+56	CCR7	1: clinical and effector
+57	RELA	1: clinical and effector
+58	SLAMF8	1: clinical and effector
+59	DOK2	1: clinical and effector
+60	PDLIM5	1: clinical and effector
+61	PLCG2	1: clinical and effector
+62	GBP1	2: GO genes
+63	GBP5	2: GO genes
+64	TAP1	2: GO genes
+65	CR1	2: GO genes
+66	STAT1	2: GO genes
+67	CXCL9	2: GO genes
+68	NLRC5	2: GO genes
+69	LMNB1	2: GO genes
+70	F13A1	2: GO genes
+71	CD274	2: GO genes
+72	PLA2G7	2: GO genes
+73	GCH1	2: GO genes
+74	LILRA5	2: GO genes
+75	PIM1	2: GO genes
+76	MEFV	2: GO genes
+77	CR1L	2: GO genes
+78	CST7	2: GO genes
+79	IFI27	2: GO genes
+80	PLAUR	2: GO genes
+81	LDLR	2: GO genes
+82	IFI30	2: GO genes
+83	SLC2A3	2: GO genes
+84	PDCD1LG2	2: GO genes
+85	BHLHE40	2: GO genes
+86	CDKN1A	2: GO genes
+87	C5AR1	2: GO genes
+88	IFIT2	2: GO genes
+89	MGST2	2: GO genes
+90	IL21R	2: GO genes
+91	PLA2G4C	2: GO genes
+92	PLAU	2: GO genes
+93	CD40	2: GO genes
+94	SDC3	2: GO genes
+95	ITGAX	2: GO genes
+96	IL4I1	2: GO genes
+97	MMP12	2: GO genes
+98	NFKBIA	2: fill (replace or keep)
+99	PTPN2	2: fill (replace or keep)
+100	IRF1	2: fill (replace or keep)
