@@ -1,28 +1,34 @@
 # Biological rationale
 
-We rank Crohn's disease targets in fibroblasts, macrophages and monocytes in four steps. No Open Targets score is used in the ranking.
+We ask which genes a pharma team would bet on in Crohn's disease, in fibroblasts, macrophages and monocytes. Public evidence nominates; the atlas confirms; foundation models test the result.
 
-## 1. Curate known targets from the literature (61 genes)
+## 1. Curate the evidence from the literature
 
-- **Clinical targets (30):** every Crohn's disease trial on ClinicalTrials.gov and Amass (833 trials); drug targets from Amass DrugCore; trial outcomes checked against the published results (Amass BiomedCore, PubMed ID per call). Broad, supportive and probe drugs are ignored.
-- **Effector genes (31):** the curated effector genes at IBD GWAS loci from the atlas paper (Krzak et al., Nat Genet 2026).
-- **Removed:** targets that failed on efficacy (22; safety failures stay) and genes not expressed in fibroblasts, macrophages or monocytes.
+- **Clinical:** every Crohn's disease and ulcerative colitis trial on ClinicalTrials.gov and Amass; drug targets from Amass DrugCore; outcomes checked against the published results (Amass BiomedCore, PubMed ID per call).
+- **Genetic:** the 45 curated effector genes at IBD GWAS loci from the atlas paper (Krzak et al., Nat Genet 2026), fine-mapped Crohn's disease credible sets, rare variants.
+- **Experimental:** animal-model and literature evidence.
 
-## 2. Rank them by effect size in the atlas
+## 2. Remove genes we should not pick
 
-- Differential expression is inflamed vs healthy within one cell type, with the donor as the unit. A gene counts only if significant in both cohorts with the same sign.
-- The 61 are ranked together by replicated fold change in the focus cell types. The literature gets a gene in; the atlas decides its rank.
+- Targets whose IBD trials failed on efficacy: IL-17A, IFN-γ, IL-13, SMAD7, ICAM1, MMP9, CXCL10, OSMR, PDE4 and others. Safety failures stay.
+- COX enzymes (NSAIDs flare IBD), HLA genes, targets of supportive or off-mechanism drugs.
+- Housekeeping, essential, ribosomal, mitochondrial, stress-response and non-coding genes.
 
-## 3. Nominate new genes from the atlas (39 genes)
+## 3. Confirm in the atlas
 
-- Take the genes differentially expressed in macrophages in both cohorts (182) and run pathway enrichment (GO, KEGG, Reactome, Hallmark) on them.
-- **Filtered out:** already in step 1 (4), not in the atlas gene table (6), non-coding, immunoglobulin and HLA genes (15), failed in trials (3), not expressed in the three cell types (24), housekeeping (6), essential (4). 120 remain.
+- Inflamed vs healthy within one cell type (fibroblasts and three macrophage subtypes), donor as the unit, in two independent analyses (limma-voom and DESeq2). A gene is atlas-confirmed only if it replicates in both cohorts with the same direction.
+- 84 of our 100 are expressed in the focus cells. Atlas confirmation decides which genetically supported genes enter the lower ranks, for example FCGR2A, IRF1 and SKAP2 in macrophages and CDH11 in fibroblasts.
 
-## 4. Rank them with Geneformer
+## 4. Rank with one score
 
-- For each of the 120 we simulate the intervention in inflamed cells (knockout if the gene is up in disease, overexpression if down) and score how far Geneformer moves the cells towards healthy, against random-gene controls. The top 39 are taken with no manual picks.
-- **Limit:** the model separates inflamed from healthy donors but adds little beyond differential expression, so it ranks atlas genes and never overrides clinical or genetic evidence.
+- Clinical, genetic, experimental and atlas evidence are scored separately and combined so that independent lines add up (noisy-OR). The Open Targets association is used only as a second view, so strong monogenic genes are not missed. Approved mechanisms come out on top, then causal genetics, then atlas-confirmed genes.
 
-## Example: JAK2
+## 5. Test the ranking with foundation models
 
-- Crohn's disease GWAS locus; target of the JAK inhibitor class (upadacitinib is approved in Crohn's disease); up in inflamed fibroblasts and macrophages in both cohorts, with downstream STAT1 rising 2.5 to 3.7-fold; and the interferon-gamma / JAK–STAT1 programme is what Geneformer ranks highest in step 4.
+- We ran simulated knockouts of our candidates in inflamed cells with Geneformer, scGPT, TranscriptFormer and STATE, on our cluster and on the Helical platform, against random-gene controls and with pass rules fixed in advance.
+- **What worked:** a disease axis learned on Geneformer embeddings separates inflamed from healthy donors (AUROC 0.79–0.80) and separates targets of effective IBD drugs from failed ones (0.85, 6 vs 8 genes), where differential expression does not (0.31).
+- **What did not:** single knockouts move cells less than 2% of the way to healthy and the models disagree on genes. So the models check our exclusions; they do not set the ranks.
+
+## Example: JAK1 (rank 12)
+
+- Upadacitinib, a JAK1 inhibitor, is approved in Crohn's disease. JAK1 is expressed in monocytes and macrophages (370 counts per million) but does not change with inflammation, so differential expression alone would miss it. Its pathway does change: STAT1 rises 2.5 to 3.7-fold in fibroblasts and every macrophage subtype. In Geneformer, knocking out JAK1 moves inflamed CD163-hi macrophages and fibroblasts towards healthy. Clinical evidence, the atlas and the model point at the same pathway.

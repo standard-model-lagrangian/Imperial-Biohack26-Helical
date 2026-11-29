@@ -1,4 +1,12 @@
-# Submission 2: instructions
+# Submission 2
+
+**Decision (29 Nov, ~10:00): submit Frederick's list**, `frederick` branch, `submission2/submission2_top100.csv` (submission 1 with CDH11 replacing EPSTI1 at rank 100). The rationale for that list is [RATIONALE.md](RATIONALE.md) / [RATIONALE.docx](RATIONALE.docx).
+
+Everything below is the earlier two-tier plan. Frederick ran it (`frederick@f555f78`, `backfill/leif_tier2_gf/`); it is kept for the record and is not the submission.
+
+---
+
+# Earlier plan: instructions
 
 Deadline: Sunday 29 Nov, 12:00. One submission left.
 
@@ -48,10 +56,6 @@ Check after sorting: TNF, IL12B and IL23A barely change in these cells and will 
 4. **Rank by model score and take the top 39.** No manual picks, no Open Targets.
 
 If there is no time to score the 84: the 36 scored genes are the fallback, three short of 39.
-
-## Rationale
-
-Draft: [RATIONALE.md](RATIONALE.md). Check before pasting: the example is JAK2 (JAK1 itself barely changes in these cells and will rank low in tier 1); the 120 and the model sentence must match what you actually ran.
 
 ## DE definition
 
