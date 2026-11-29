@@ -1,0 +1,7 @@
+model	label	linear_probe_cell_auroc	linear_probe_donor_auroc	noop_med_dnorm	expr_med_dnorm	expr_but_unchanged_frac	cand_vs_null_auroc_changed	rho_cand_dlogit_vs_de
+helical_geneformer	Macrophages ITGA4+	0.7692	0.7616	0	0.00788	0.05644	0.4733	-0.6294
+helical_geneformer	Macrophages CD163-hi	0.7937	0.8023	0	0.008053	0.06083	0.5667	-0.05628
+helical_geneformer	Fibroblasts	0.7173	0.7237	0	0.006643	0.08407	0.38	-0.1049
+helical_scgpt	Macrophages ITGA4+	0.6211	0.6225	0	0.1225	0	0.4933	0.09499
+helical_scgpt	Macrophages CD163-hi	0.5607	0.553	0	0.1474	0	0.6133	-0.1115
+helical_scgpt	Fibroblasts	0.6505	0.6533	0	0.1438	0	0.48	-0.4631
