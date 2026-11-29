@@ -49,13 +49,9 @@ Check after sorting: TNF, IL12B and IL23A barely change in these cells and will 
 
 If there is no time to score the 84: the 36 scored genes are the fallback, three short of 39.
 
-## Rationale: what to say
+## Rationale
 
-- **Ranking logic:** two tiers. Clinical and effector genes first, ordered by replicated DE effect size in the focus cell types. Atlas-derived genes second, ordered by foundation-model perturbation score.
-- **What we add beyond Open Targets:** the cell-type scope filter (−13,986 genes), failed-trial exclusions (−22), DE effect size as the ranking key, and 39 genes nominated from the atlas and ranked by the models.
-- **Model use:** four models; simulated knockout or overexpression of each candidate in inflamed cells; score is the shift towards healthy against random-gene controls. State the limits: the models separate inflamed from healthy donors (AUROC 0.76–0.85) but add little beyond DE (0.50–0.57).
-- **Example target: JAK1**, not TL1A. Approved drug class, and the interferon-gamma / JAK–STAT1 programme is what the models rank highest (GBP1, GBP5, TAP1, STAT1, CXCL9).
-- **Genes avoided:** housekeeping, essential, failed in trials, outside the three cell types.
+Draft: [RATIONALE.md](RATIONALE.md). Check before pasting: the example is JAK2 (JAK1 itself barely changes in these cells and will rank low in tier 1); the 120 and the model sentence must match what you actually ran.
 
 ## DE definition
 
