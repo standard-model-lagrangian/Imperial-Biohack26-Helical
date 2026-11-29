@@ -111,7 +111,7 @@ Sources:
 
 ### 2026-11-28 — CCC literature review (LIANA+ / CellPhoneDB)
 
-- Searched the literature on LIANA+, CellPhoneDB v5, NicheNet/MultiNicheNet, foundation-model perturbation benchmarks and target-success evidence. Saved the summary and a proposed pipeline in [CCC notes](literature%20stuff/CCC_LIANA_CellPhoneDB_notes.md).
+- Searched the literature on LIANA+, CellPhoneDB v5, NicheNet/MultiNicheNet, foundation-model perturbation benchmarks and target-success evidence. Saved the summary and a proposed pipeline in [CCC notes](literature/CCC_LIANA_CellPhoneDB_notes.md).
 - Recommendation: use LIANA+ with the consensus resource, which includes the CellPhoneDB database, as a re-ranking and druggability layer. Join the Stage 05 donor limma stats with `li.multi.df_to_lr`, or aggregate per donor, and do not use pooled-cell permutations. Combine it with donor DE, an IBD genetic prior, Helical in-silico perturbation on a shortlist and tractability in a weighted rank aggregation. The rationale example is OSM→OSMR (macrophage/monocyte→fibroblast).
 - Open: liana is not installed locally (scanpy 1.12.4 is). No CCC analysis has been run yet.
 
@@ -489,3 +489,13 @@ Sources:
 - Later the same day: trimmed the form text to about 380 words. The cut material is listed in the file's notes so it can be put back: the QC clause, covariates, the footprint test, the safety paragraph and the full JAK inhibitor list. Committed and pushed to `origin/frederick`.
 - Later: the model-use sentence now labels the Geneformer 0.85 as a post-hoc check on 6 vs 8 controls and notes that the pre-registered four-model test did not separate them (0.61). Committed and pushed to `origin/frederick`.
 - Later: model use now describes the prospective attempt: 135 atlas genes on NEMO (Szonja's 52 plus Leif's widened 119) and 49 on Helical were scored before any selection. Candidate knockouts were at null after removing DE (AUROC 0.50–0.57), no gene passed the Helical criteria, and the top hits were excluded interferon effectors, so no gene was selected on model score. Replaces the "validate and order atlas genes" line, which overstated what the final list does. Then tightened the wording throughout to about 410 words without dropping any claim. Committed and pushed to `origin/frederick`.
+
+### 2026-11-29 — repository tidy for outside readers
+
+- Rewrote `README.md` as the entry point: summary, headline results, layout table, data download, how to run, team branches. It points readers to `STORY.md` first.
+- Added `pipeline/README.md` (stage table) and `backfill/README.md` (reading order and folder index).
+- Renamed `literature stuff/` to `literature/` and fixed the two links to it (this log, `results/gemini_de_audit.md`). Neither file is in a checksum manifest.
+- Added `.claude/` to `.gitignore`.
+- No code, results or submission files changed.
+- Still open: `literature/` holds the published paper PDF and the Helical participant brief, and the repository is public; decide whether they should stay. `submission2/RATIONALE.md` is written for `E_surgical7` while `submission2/submission2_top100.csv` is the one-swap list; reconcile once the team picks.
+- Later: at the user's request, untracked the two PDFs in `literature/` (the Krzak et al. paper and the Helical participant brief) and gitignored `literature/*.pdf`. The local copies are kept. They remain in earlier commits on `origin/frederick`; history was not rewritten. The README now cites the paper DOI, and `results/gemini_de_audit.md` names the brief without linking it.

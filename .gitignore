@@ -31,3 +31,9 @@ pbs/*.e*
 .vscode/
 .idea/
 *.swp
+
+# Local Claude Code state
+.claude/
+
+# Third-party PDFs (paper, hackathon brief): keep local only
+literature/*.pdf

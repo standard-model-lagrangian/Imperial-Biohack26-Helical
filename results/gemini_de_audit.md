@@ -1,6 +1,6 @@
 # IBDverse QC & ClawBio Pipeline — Adversarial Audit (`gemini_de_audit`)
 
-**Date:** 2026-11-28 | **Branch:** `frederick` (`5407b688`) | **Scope:** Read-only audit across `pipeline/*.py`, `hpc/run_qc_pipeline.pbs`, `.gitignore`, all CSVs/JSONs/manifests, all 8 PNG figures, [`QC_ANALYSIS_REPORT.md`](QC_ANALYSIS_REPORT.md), [`../HANDOVER.md`](../HANDOVER.md), [`../data/README.md`](../data/README.md), [`../literature stuff/Helical Participant Brief.pdf`](../literature%20stuff/Helical%20Participant%20Brief.pdf), and `data/IBDverse_TI_atlas_300k_cells.h5ad`.
+**Date:** 2026-11-28 | **Branch:** `frederick` (`5407b688`) | **Scope:** Read-only audit across `pipeline/*.py`, `hpc/run_qc_pipeline.pbs`, `.gitignore`, all CSVs/JSONs/manifests, all 8 PNG figures, [`QC_ANALYSIS_REPORT.md`](QC_ANALYSIS_REPORT.md), [`../HANDOVER.md`](../HANDOVER.md), [`../data/README.md`](../data/README.md), the Helical participant brief (not in the repo), and `data/IBDverse_TI_atlas_300k_cells.h5ad`.
 
 Baseline checksums passed (`shasum -a 256 -c results/checksums.sha256` → `50/50 OK`; all 4 `stage_run_id` hashes recompute cleanly via `compute_stage_run_id`, and all `script_sha256` values match `pipeline/stage_00..03*.py` on disk). However, independent verification surfaced **22 deduplicated findings** across single-cell bioinformatics methodology, code/statistical implementation, cryptographic provenance, and diagnostic outputs.
 
@@ -30,7 +30,7 @@ Baseline checksums passed (`shasum -a 256 -c results/checksums.sha256` → `50/5
 
 ### Critical
 
-1. **Stage 03 does not meet the Helical hackathon brief or beat the DE baseline** ([`../literature stuff/Helical Participant Brief.pdf`](../literature%20stuff/Helical%20Participant%20Brief.pdf), [`stage_03_clawbio_scrna_focus.py`](../pipeline/stage_03_clawbio_scrna_focus.py)):
+1. **Stage 03 does not meet the Helical hackathon brief or beat the DE baseline** (Helical participant brief, not in the repo; [`stage_03_clawbio_scrna_focus.py`](../pipeline/stage_03_clawbio_scrna_focus.py)):
    - The brief requires a **ranked top-100 IBD target CSV** combining **biological foundation models** with fibroblasts/macrophages, filtering out non-targets and beating a simple DE baseline. Stage 03 only runs unadjusted cell-level Wilcoxon DE with no foundation-model embeddings, perturbation, druggability/genetic filtering, or unified top-100 CSV.
 2. **Cell-level Wilcoxon DE pseudoreplication + severe sex & composition confounding** ([`stage_03_clawbio_scrna_focus.py`](../pipeline/stage_03_clawbio_scrna_focus.py#L73-L113), [`contrastive_markers_top.csv`](stage_03_clawbio_scrna_focus/clawbio_scrna_orchestrator/tables/contrastive_markers_top.csv), [`within_cluster_contrastive_markers_top.csv`](stage_03_clawbio_scrna_focus/clawbio_scrna_orchestrator/tables/within_cluster_contrastive_markers_top.csv)):
    - Treats `63,094` focus cells as independent replicates instead of `343` donors ([`../data/README.md`](../data/README.md#L54)); `122/300` (`40.7%`) dataset-level top rows hit `pvals = 0.0` / `pvals_adj = 0.0`.
@@ -88,7 +88,7 @@ Baseline checksums passed (`shasum -a 256 -c results/checksums.sha256` → `50/5
 
 ### Low
 
-22. **Code/docs/checksum hygiene:** `stage_03/clawbio_scrna_orchestrator/reproducibility/checksums.sha256` fails standalone `shasum -c` (missing `.h5ad`/`*_full.csv` in that subdir); `data/README.md:61` lists absent `provenance/atlas_source_row_indices_300k_focus.npy`; `stage_00:74` uses `assert` and positional `verified_inputs[1]`; `stage_01:481` uses `drop_duplicates(subset=["individual_id"])` without asserting uniqueness (verified `343/343` unique in H5AD); `run_qc_pipeline.pbs:7,31` assumes `pbs/` exists and `${TMPDIR}` is set under `set -u`; `.gitignore` leaves `literature stuff/` untracked and omits `*.log`/`pbs/` rules.
+22. **Code/docs/checksum hygiene:** `stage_03/clawbio_scrna_orchestrator/reproducibility/checksums.sha256` fails standalone `shasum -c` (missing `.h5ad`/`*_full.csv` in that subdir); `data/README.md:61` lists absent `provenance/atlas_source_row_indices_300k_focus.npy`; `stage_00:74` uses `assert` and positional `verified_inputs[1]`; `stage_01:481` uses `drop_duplicates(subset=["individual_id"])` without asserting uniqueness (verified `343/343` unique in H5AD); `run_qc_pipeline.pbs:7,31` assumes `pbs/` exists and `${TMPDIR}` is set under `set -u`; `.gitignore` leaves `literature/` untracked and omits `*.log`/`pbs/` rules.
 
 ---
 
