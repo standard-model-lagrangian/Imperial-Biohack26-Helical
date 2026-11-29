@@ -27,6 +27,8 @@ Shared log for any agent (or person) picking up work in this folder. **Append an
 
 - **Submission 2 list chosen (2026-11-29 09:30): submission 1 ranks 1–99, with CDH11 replacing EPSTI1 at rank 100.** The file is [submission2/submission2_top100.csv](submission2/submission2_top100.csv), built by `submission2/build_submission2.py`. It ties submission 1 on eight of the nine hidden-list proxies (H7 26 → 25). It has not been uploaded or scored yet, and the rationale is still to write. Background: commit `2e68bdb` recommended set D after the Szonja-52 check retained 38 of the 39 submitted tail genes under the original evidence score. A later review favours keeping ranks 1–99 of submission 1 and replacing EPSTI1 with CDH11 at 100. The human Crohn’s evidence favours keeping RNASET2, and CPEB4 replicates in both macrophage cohorts. The review and the tractability supplement are in [RESULTS §11](backfill/RESULTS.md#11-review-of-the-final-list-candidates-at-commit-2e68bdb). Submission 1 is the only scored list documented here.
 
+- **Review candidate `E_surgical7` is waiting for a team decision.** It makes 7 tail swaps on submission 1: [list](backfill/submission2_candidates/E_surgical7_top100.csv), [RESULTS §13](backfill/RESULTS.md#13-post-hoc-surgical-7-swap-hedge-surgical_focus_swappy-review-candidate-e_surgical7). After review it replaces `E_surgical8` from commit `0d5a48d` (SKAP2 → STAT1 dropped, IL18 drug name corrected). RESULTS §13 also gives a lower-risk core-four option. `submission2/submission2_top100.csv` is unchanged.
+
 - **Report-only tractability scan complete.** [Evidence table](backfill/tractability_scan.tsv) and [five-target review](backfill/RESULTS.md#7-tractability-and-translational-evidence) cover the submitted 100 and four proposed additions. CCR1 has two CCR1 antagonist probes. RHBDF2 has an anti-iRhom2 antibody in a registered Phase 1b rheumatoid arthritis trial. The tacrolimus precedent is for calcineurin inhibition via the tacrolimus–FKBP12 complex. SRT2104 had limited clinical activity in its exploratory UC study.
 
 - **Frederick's DE for the last 39.** Start with the [last-39 runbook](submission1/FREDERICK_DE_LAST_39.md). The [candidate pool](submission1/leif39_candidate_pool.tsv) contains 383 eligible genes. The [39 picks](submission1/leif39_reselected.tsv) use Frederick’s cohort evidence and enrichment for ranking. The [alternative top 100](submission1/alt_leif_top100_reselected39.csv) preserves Leif's first 61 ranks.
@@ -431,3 +433,48 @@ Sources:
 - Keeps Submission 1 ranks 1–61 and all §11-defended genes (`CARMIL2`, `HNF4A`, `INAVA`, `RNASET2`, `CPEB4`) fixed; swaps 8 weak non-focus or non-H3 `Tbio` tail genes (`EPSTI1`, `SKAP2`, `CCL20`, `RASGRP1`, `OTUD3`, `GALC`, `IRGM`, `CDKAL1`) for 8 high-conviction focus-cell IBD targets under-scored by Open Targets: `CDH11`, `STAT1` (Geneformer #5/119 `z = −7.53`), `RIPK2`, `IL18`, `TNFSF14`, `NLRP3`, `CARD8`, `CCR1`.
 - Fact-checked live: 0/8 DepMap 24Q4 or OT essential, 0/8 healthy-epithelium bystanders verified directly on the 300k atlas, 0/8 failed IBD trials (`EGLN1`/GB004 explicitly dropped after SHIFT-UC Phase 2 failure; `IL6` skipped for `0.0` median focus CPM + `IL6R` already at 67).
 - Proxy comparison vs Submission 1 (`swap_probe_E_surgical8.tsv`): `H1 −4`, `H2 −4`, `H3/H3b +4` (`79→83`), `H4 +5` (`66→71`), `H5 +3` (`41→44`), `H6 +3` (`28→31`), `H7 +2` (`26→28`), `H8 +3` (`26→29`), `92/100` overlap with Submission 1. Still open: team review (`submission2_top100.csv` vs `E_surgical8_top100.csv`), final upload and rationale.
+
+### 2026-11-29 — review of `E_surgical8` (commit `0d5a48d`), no list changes
+
+- Reran `surgical_focus_swap.py` in a scratch copy, and all three outputs matched byte for byte. The script needs the gitignored `artifacts/tractability/depmap_24Q4.csv`.
+- Checked each DE claim against `results/stage_05_donor_de/full/`. Every quoted effect matches, but support varies by gene:
+  - RIPK2 and STAT1 replicate in both cohorts.
+  - CCR1 passes in Discovery only, in CD163-hi; in Replication it is +0.36 (q 0.11).
+  - CARD8 passes in Discovery only, in ITGA4+ (−0.26, family q 0.04).
+  - IL18 passes in Replication only, in CD163-hi (+0.47, family q 0.012); in Discovery it is +0.05.
+  - TNFSF14 and NLRP3 have no DE call.
+  - For STAT1 and CDH11 in fibroblasts, the "both cohorts" results come from the exploratory released20 and strict10 fits.
+- Checked the drug claims:
+  - `camoteskimab (GSK-1070806)` is wrong. GSK1070806 is aletekitug; camoteskimab is a separate antibody (CERC-007/MEDI2338).
+  - CDAID and PEGASUS are real. CDAID (Crohn's) was completed but downsized and reported no efficacy readout. PEGASUS (UC, phase 1b) started in October 2026.
+  - OD-001 had a positive phase 2a in UC (UEG 2026), and AC-101 has phase 1b/2a data.
+  - The BI 706321 Crohn's phase 2a was terminated by company decision, with no results.
+  - The quisovalimab Crohn's phase 1b (CERC-002) was open label.
+  - The ZYIL1 (usnoflast) UC phase 2 is completed; no results were found.
+- The bystander flags and CPM values are hardcoded in the script. Five incoming genes trace to `backfill/safety.tsv`. IL18, TNFSF14 and NLRP3 have no committed bystander check.
+- Recommendation given:
+  - Drop SKAP2 → STAT1. It loses H2 and gains no other proxy. IFNG is in our own exclusion list as an IBD efficacy failure, and the Geneformer z is the IFN echo that §12 says not to use for selection.
+  - Without that swap (E7), the counts are H1 61, H2 79, H3 83, H4 71, H5 44, H6 31.
+  - A lower-risk core four (CDH11, CCR1, RIPK2, CARD8) gives H1 63, H2 82, H3 80, H4 68, H5 43, H6 29.
+  - TNFSF14 and NLRP3 are clinical hedges, not focus-cell atlas targets.
+  - The incoming genes took the outgoing slots, so ranks 74–97 no longer follow P.
+- Only this log and the current-state bullet changed. Still open:
+  - the team's choice between submission 2, E7 and core four;
+  - the IL18 drug-name fix in `surgical_focus_swap.py` and RESULTS §13;
+  - the upload and the rationale.
+
+### 2026-11-29 — `E_surgical8` fixed as `E_surgical7`
+
+- At the user's request, applied the review fixes. `backfill/surgical_focus_swap.py` now builds `E_surgical7` with 7 swaps, and SKAP2 stays at rank 97. The `E_surgical8` outputs were deleted; they are still in commit `0d5a48d`.
+- Corrected the notes:
+  - IL18 now names aletekitug (GSK1070806).
+  - RIPK2 says BI 706321 was terminated.
+  - TNFSF14 and NLRP3 are marked as clinical evidence only, with no DE call.
+  - CARD8 and CCR1 are marked as one cohort only.
+  - The NLRP3 genetic-direction point is checked against Villani 2009: risk alleles lower NLRP3 expression and IL-1β.
+- Added `backfill/surgical_swap_coverage.tsv.gz`. It holds the 14 swapped genes' rows from a fresh `pipeline/build_expression_coverage.py` run on the 300k atlas, which took 28 s.
+  - The script applies the `safety.py` bystander rule and asserts a match with `safety.tsv` for the 4 shared genes (CARD8, CCR1, CDH11, RIPK2).
+  - It now computes the focus CPMs and a primary-fit DE summary instead of hardcoding them; the old CPM values for IL18, TNFSF14 and NLRP3 were correct, only uncommitted.
+  - No incoming gene is flagged; 4 of 7 outgoing genes are.
+- Proxy counts: H1 61, H2 79, H3 83, H4 71, H5 44, H6 31, H7 28, H8 29, with 93/100 overlap with submission 1. Rewrote RESULTS §13 and the current-state bullet. Two consecutive runs gave identical outputs.
+- Committed and pushed to `origin/frederick`. The script still needs the gitignored `artifacts/tractability/depmap_24Q4.csv`. Still open: the team's choice between submission 2, `E_surgical7` and the core four; the upload; the rationale.

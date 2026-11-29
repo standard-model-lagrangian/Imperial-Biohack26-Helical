@@ -226,21 +226,41 @@ A read-only audit of the cached Helical MCP and NEMO embeddings (0 credits; scri
   - Testing the 6 cell-intrinsic positive controls (`JAK1`, `JAK2`, `TYK2`, `MAP3K8`, `TNF`, `TNFSF15`) directly against the 8 negative controls (`HIF1A`, `IL17RA`, `LILRB2`, `NCF2`, `OSMR`, `RIPK1`, `SMAD7`, `SQSTM1`), plain DE (`0.313`), plain `log2FC` (`0.479`) and a plain log-count L2 logistic probe (`0.438`) fail because negative controls are upregulated in inflamed macrophages. **NEMO Geneformer** rejects 8/8 negative controls and separates Pos vs Neg at **gene-level AUROC `0.854` ($p = 0.015$) raw/DE-residualized and `0.875` ($p = 0.010$) after residualizing out the plain log-count probe** (block-level `0.728` → `0.738` DE-res, $p = 0.003$; `chip-g`-only gene-level `0.875`, $p = 0.010$; Discovery→Replication block-level `0.646`, $p = 0.049$, gene-level `0.729`), including flat-DE `JAK1` (`mean_z_gf = −1.43`, `mean_z_logcount = +0.03`).
 - **Implication for Submission 2 and the rationale.** This does **not** change `submission2/submission2_top100.csv`: $n = 6\text{ vs }8$ controls is small, and inside the IFN-γ macrophage module frozen Geneformer attention still promotes downstream ISG effectors (`GBP1`, `LAP3`, `IFITM3`) and negative-feedback brakes (`PDCD1LG2`, `CR1`) while pushing `TNF` and `MMP12` inflamed-ward. It upgrades the **rationale** (`Model use` and `Example target`): Geneformer provides replicated non-DE pathway validation for `JAK1` on both NEMO and the Helical platform, while justifying why unconstrained scFM scores remain gated out of list selection.
 
-## 13. Post-hoc surgical 8-swap focus-cell hedge (`surgical_focus_swap.py`, review candidate `E_surgical8`)
+## 13. Post-hoc surgical 7-swap hedge (`surgical_focus_swap.py`, review candidate `E_surgical7`)
 
-To test whether addressing the organisers' note (*Open Targets priors can miss real targets*) is possible without Leif's 55-gene rewrite (`backfill/leif_tier2_gf/candidate_lists_comparison.tsv`), [surgical_focus_swap.py](surgical_focus_swap.py) builds [submission2_candidates/E_surgical8_top100.csv](submission2_candidates/E_surgical8_top100.csv) (post hoc, exploratory; leaves `submission2/submission2_top100.csv` unchanged for team review).
+This tests whether the organisers' note (*Open Targets priors can miss real targets*) can be addressed without Leif's 55-gene rewrite (`backfill/leif_tier2_gf/candidate_lists_comparison.tsv`). [surgical_focus_swap.py](surgical_focus_swap.py) builds [submission2_candidates/E_surgical7_top100.csv](submission2_candidates/E_surgical7_top100.csv). It is post hoc and exploratory; `submission2/submission2_top100.csv` is unchanged.
 
-Ranks 1–61 and all §11-defended tail genes (`CARMIL2`, `HNF4A`, `INAVA`, `RNASET2`, `CPEB4`) stay fixed. Eight weak non-focus or non-H3 `Tbio` tail genes are replaced by 8 focus-cell IBD targets under-scored by Open Targets (0/8 DepMap 24Q4 or OT essential; 0/8 healthy-epithelium bystanders verified directly on the 300k atlas; 0/8 failed IBD trials — `EGLN1`/GB004 was explicitly rejected after failing Phase 2 SHIFT-UC, and `IL6` was skipped in favour of `TNFSF14` due to `0.0` median focus CPM and `IL6R` already at rank 67):
+Ranks 1–61 and the §11-defended tail genes (`INAVA`, `HNF4A`, `CARMIL2`, `CPEB4`, `RNASET2`) stay where they are. Seven tail genes are replaced. Each is outside the curated set (H3) and poorly characterised (Pharos `Tbio`), or barely expressed in the focus cells. Each incoming gene takes the outgoing gene's slot, so ranks 74–100 no longer follow submission 1's P order. Checks:
 
-| Rank | Outgoing | Incoming | Focus med CPM | Why incoming (OT score) |
-|---:|---|---|---:|---|
-| 100 | EPSTI1 (H7,H8) | **CDH11** (H8) | 379.4 | Fibroblast fibrosis; replicated in both exploratory cohorts (`0.62`/`0.72`); Crohn's stricture + murine blockade (OT `0.038`). |
-| 97 | SKAP2 (H2,H7,H8) | **STAT1** (H7,H8) | 1259.0 | Master JAK–STAT effector; replicated across all 3 macrophage subtypes + fibroblasts (`1.08–1.75`); Geneformer #5/119 (`z = −7.53`); anchors `JAK1 → STAT1` in CSV (OT `0.132`). |
-| 94 | CCL20 (non-focus, 18 CPM) | **RIPK2** (H2,H7,H8) | 566.5 | NOD2's druggable kinase; replicated in `cd163_hi` in both cohorts (`0.58`/`0.56`); BI 706321 Crohn's & positive Phase 2a UC OD-001/AC-101 (OT `0.382`). |
-| 92 | RASGRP1 (non-focus, 14 CPM) | **IL18** (H3–H6) | 236.2 | Macrophage cytokine (`cd163_hi` Replication `+0.47`); camoteskimab/GSK-1070806 active Crohn's (CDAID) & UC (PEGASUS) trials (OT `0.145`). |
-| 87 | OTUD3 (H2 only, Tbio) | **TNFSF14** (H3,H4,H6) | 35.9 | LIGHT (distinct TNF-superfamily axis); anti-LIGHT quisovalimab Phase 1b/2 PoC in anti-TNF-refractory Crohn's (OT `0.113`). |
-| 85 | GALC (H1,H2, Tbio) | **NLRP3** (H3,H4) | 70.1 | Canonical macrophage inflammasome sensor (`X = 0.59`, Phase 2 inhibitor usnoflast) (OT `0.144`). |
-| 84 | IRGM (non-focus, 1.7 CPM) | **CARD8** (H1–H5,H7,H8) | 269.5 | Inflammasome regulator (`B_both_significant`, down in `itga4`, restore/pathway node) (OT `0.513`). |
-| 74 | CDKAL1 (H1,H2, Tbio) | **CCR1** (H2–H8) | 451.5 | Monocyte/macrophage chemokine receptor (`B_both_significant`; probes BAY-3153/BI 639667 audited in §7) (OT `0.375`). |
+- No incoming gene is DepMap 24Q4 or Open Targets essential, or excluded in submission 1.
+- No incoming gene carries the pre-registered healthy-epithelium bystander flag, but four outgoing genes do (CCL20, RASGRP1, OTUD3, CDKAL1). The flag uses the `safety.py` rule on [surgical_swap_coverage.tsv.gz](surgical_swap_coverage.tsv.gz), which `pipeline/build_expression_coverage.py` rebuilt from the 300k atlas. It matches `safety.tsv` for the genes they share.
+- `EGLN1` (GB004 failed SHIFT-UC) and `IL6` (median focus CPM 0; `IL6R` already at rank 67) were considered and left out.
 
-Whole-list proxy counts (`swap_probe_E_surgical8.tsv`): `H1 65→61 (−4)`, `H2 82→78 (−4)`, **`H3/H3b 79→83 (+4)`**, **`H4 66→71 (+5)`**, **`H5 41→44 (+3)`**, **`H6 28→31 (+3)`**, **`H7 26→28 (+2)`**, **`H8 26→29 (+3)`** (`92/100` overlap with Submission 1). Open for review vs `submission2/submission2_top100.csv` (1 swap).
+DE is Stage 05 inflamed vs healthy, as log2FC with family q, primary fit unless stated. Focus CPM is the donor median in the best focus label.
+
+| Rank | Out → in | Focus CPM, out → in | Evidence for the incoming gene (Open Targets score) |
+|---:|---|---:|---|
+| 100 | EPSTI1 → **CDH11** | 786 → 379 | Atlas DE in exploratory fits: up in inflamed fibroblasts in both cohorts (released20 +0.62, q 0.005; +0.72, q 0.006). Crohn's stricture and murine fibrosis-blockade support (§11). Already the submission 2 swap (0.038). |
+| 94 | CCL20 → **RIPK2** | 1 → 567 | Atlas DE in both cohorts: CD163-hi +0.58 (q 0.018) and +0.56 (q 0.002). OD-001 positive phase 2a in UC (UEG 2026); AC-101 phase 1b/2a in UC; BI 706321 with ustekinumab in Crohn's terminated by company decision, with no results (0.382). |
+| 92 | RASGRP1 → **IL18** | 15 → 236 | Atlas DE in Replication only: CD163-hi +0.47 (q 0.012; Discovery +0.05). Aletekitug (GSK1070806): the CDAID phase 2 in Crohn's completed after downsizing, with no efficacy conclusion published; the PEGASUS phase 1b in UC started in October 2026 (0.145). |
+| 87 | OTUD3 → **TNFSF14** | 11 → 36 | Clinical evidence only, no DE call: quisovalimab (CERC-002) in an open-label phase 1b in anti-TNF-refractory Crohn's lowered free LIGHT and reported endoscopic improvement (0.113). |
+| 85 | GALC → **NLRP3** | 347 → 70 | Clinical evidence only, no DE call: usnoflast (ZYIL1) completed a phase 2 in UC; no results found. Mixed genetic direction: Crohn's risk alleles associate with lower NLRP3 expression and IL-1β production (Villani 2009) (0.144). |
+| 84 | IRGM → **CARD8** | 0 → 270 | Atlas DE in Discovery only: ITGA4+ −0.26 (q 0.041; Replication −0.14, q 0.44). Rare-variant IBD gene; a restore target, not an inhibit target (0.513). |
+| 74 | CDKAL1 → **CCR1** | 245 → 452 | Atlas DE in Discovery only: CD163-hi +0.45 (q 0.022; Replication +0.36, q 0.17). Antagonist probes BAY-3153 and BI 639667 (§7) (0.375). |
+
+**Changes after review.** The first version (commit `0d5a48d`, `E_surgical8`) also swapped SKAP2 → STAT1 at rank 97. That swap was dropped because:
+
+- it loses an H2 gene and gains no other proxy (both genes are in H7 and H8);
+- IFNG is excluded as an IBD efficacy failure, and STAT1 is its main signal transducer; JAK1 (rank 12) already carries the JAK–STAT example;
+- the Geneformer score cited for STAT1 (#5 of 119, z −7.53) is the interferon echo that §12 rules out for selection.
+
+SKAP2 stays even though it has the bystander flag (tuft cells), because the flag is report-only. The first version also misnamed the IL-18 antibody (camoteskimab is a different antibody, CERC-007/MEDI2338) and had no committed bystander check for IL18, TNFSF14 and NLRP3. The rebuilt check reproduces the CPM values and flags that version reported.
+
+**Proxy counts** (`swap_probe_E_surgical7.tsv`, against submission 1): H1 65→61 (−4), H2 82→79 (−3), H3/H3b 79→83 (+4), H4 66→71 (+5), H5 41→44 (+3), H6 28→31 (+3), H7 26→28 (+2), H8 26→29 (+3); 93/100 overlap.
+
+- The H7 and H8 gains carry no weight, because the DE baseline scored 2 hits.
+- The H3 gain is partly by construction: the incoming genes were chosen for the trial, rare-variant and animal evidence that defines H3.
+- Scaled by submission 1's 36 observed hits against each prediction, the net change is about −1 to −2 hits if the hidden list is Open Targets-like and +2 to +3 if it is curated-like. That is roughly ±1–1.5 leaderboard points.
+- A lower-risk core of four swaps (CDH11, CCR1, RIPK2, CARD8) gives H1 63, H2 82, H3 80, H4 68, H5 43, H6 29.
+
+Open: the team's choice between submission 2, `E_surgical7` and the core four.

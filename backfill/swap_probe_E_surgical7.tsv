@@ -1,5 +1,5 @@
 	H1 OT top 100	H2 OT top 300	H3 curated clinical+genetic+experimental	H3b curated, efficacy failures removed	H4 curated, expressed in focus cells	H5 curated, FM-visible (focus CPM >= 100)	H6 curated, ligand or receptor	H7 atlas consensus DE with any Open Targets link	H8 atlas consensus DE only	overlap_sub1
 Submission 1 (36 hits)	65	82	79	79	66	41	28	26	26	100
 Submission 2 current (1 swap: CDH11)	65	82	79	79	66	41	28	25	26	99
-E_surgical8 (8 focus-cell swaps)	61	78	83	83	71	44	31	28	29	92
-E_surgical8 minus Sub 1	-4	-4	4	4	5	3	3	2	3	-8
+E_surgical7 (7 swaps)	61	79	83	83	71	44	31	28	29	93
+E_surgical7 minus Sub 1	-4	-3	4	4	5	3	3	2	3	-7
