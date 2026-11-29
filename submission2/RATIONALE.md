@@ -1,6 +1,6 @@
 # Submission rationale — first draft
 
-Draft for the [`E_surgical7`](../backfill/submission2_candidates/E_surgical7_top100.csv) list. It merges Leif's `RATIONALE.docx` (curation sources, filters, JAK2 example) with the pipeline on `frederick`. The text between the rules is for the form (about 395 words, roughly half a page). Notes for editors follow it.
+Draft for the [`E_surgical7`](../backfill/submission2_candidates/E_surgical7_top100.csv) list. It merges Leif's `RATIONALE.docx` (curation sources, filters, JAK2 example) with the pipeline on `frederick`. The text between the rules is for the form (about 410 words, roughly half a page). Notes for editors follow it.
 
 ---
 
@@ -8,16 +8,16 @@ Draft for the [`E_surgical7`](../backfill/submission2_candidates/E_surgical7_top
 
 We rank Crohn's disease targets in fibroblasts, macrophages and monocytes with a staged pipeline. Each stage is a script with fixed rules and checksummed outputs, so it reruns on a new atlas or disease.
 
-1. **Curate.** We take every Crohn's disease trial on ClinicalTrials.gov and Amass (833), with outcomes checked against published results, the 45 GWAS effector genes from the atlas paper (Krzak et al., 2026), and Open Targets genetic and animal-model evidence.
+1. **Curate.** We take every Crohn's trial on ClinicalTrials.gov and Amass (833, outcomes checked against publications), the 45 GWAS effector genes from the atlas paper (Krzak et al., 2026), and Open Targets genetic and animal-model evidence.
 2. **Filter by rule.** We remove efficacy failures (IL-17A, IFN-γ, IL-13, SMAD7), NSAID targets, and HLA, non-coding, housekeeping, DepMap-essential and focus-cell-absent genes.
-3. **Score.** Clinical, genetic, experimental and atlas evidence are each scored 0–1 and combined with a noisy-OR, so independent support adds up, with Open Targets as a second view.
-4. **Read the atlas by donor.** We compare inflamed with healthy tissue within each cell type, with the donor as the unit and the Discovery and Replication cohorts fitted separately (limma-voom, cross-checked with PyDESeq2). 132 of 134 replicated pairs match the published statistics. The atlas confirms which genes enter. It also nominates targets that Open Targets under-scores, where trial or genetic evidence agrees: CDH11 (fibroblasts), RIPK2, CCR1, CARD8, IL18, TNFSF14 and NLRP3.
+3. **Score.** Clinical, genetic, experimental and atlas evidence are scored 0–1 and combined by noisy-OR, so independent support adds up; Open Targets is a second view.
+4. **Read the atlas by donor.** We compare inflamed with healthy tissue within each cell type, with the donor as the unit and the two cohorts fitted separately (limma-voom, PyDESeq2 cross-check). 132 of 134 replicated pairs match the published statistics. The atlas confirms entries and nominates under-scored targets that have trial or genetic support: CDH11 (fibroblasts), RIPK2, CCR1, CARD8, IL18, TNFSF14 and NLRP3.
 
-The 100 include 13 approved mechanisms, 7 late-stage targets and 42 GWAS effector genes. 87 are expressed in the focus cells and 29 are confirmed by both DE methods.
+The 100 include 13 approved mechanisms, 7 late-stage targets and 42 GWAS effector genes; 87 are expressed in the focus cells and 29 are confirmed by both DE methods.
 
-**Model use.** We ran one in-silico perturbation test on the Helical platform (Geneformer, scGPT) and, for four models, on HPC (adding TranscriptFormer and STATE SE). Genes up in disease are knocked out and genes down are overexpressed. Shifts are scored against matched null genes, approved-drug and failed-trial controls and a DE-residual test. The embeddings separate inflamed from healthy donors (AUROC 0.76–0.85). In a post-hoc check on 6 approved and 8 failed mechanisms, Geneformer separated them better than DE alone (AUROC 0.85 vs 0.31). The pre-registered four-model test did not (0.61), and single-gene shifts are small and largely track DE. The models therefore validate and order atlas genes but never override clinical or genetic evidence.
+**Model use.** We ran one in-silico perturbation test on the Helical platform (Geneformer, scGPT) and, for four models, on HPC (adding TranscriptFormer and STATE SE). Each candidate is knocked out if up in disease or overexpressed if down, and scored against null genes, approved and failed controls and a DE-residual test. The embeddings separate inflamed from healthy donors (AUROC 0.76–0.85). A post-hoc check found that Geneformer separates 6 approved from 8 failed mechanisms better than DE (AUROC 0.85 vs 0.31). The pre-registered four-model test did not (0.61), and single-gene shifts largely track DE. We also used the models prospectively, scoring 135 atlas-nominated genes on HPC and 49 on the Helical platform before selection. Net of DE, candidates scored at null (AUROC 0.50–0.57), none passed the pre-set Helical criteria, and the top hits were interferon effectors already excluded on biology. So no gene was selected on model score; the models check targets chosen on other evidence.
 
-**Example: JAK2 (rank 7).** JAK2 is an IBD GWAS effector gene and a secondary target of approved JAK inhibitors such as upadacitinib. It is up in inflamed CD163-hi and ITGA4+ macrophages (Replication log2FC +0.38 and +0.46). Downstream, STAT1 rises 2.1–3.4-fold in all three macrophage subsets in both cohorts. Geneformer moves JAK2-knockout cells towards healthy.
+**Example: JAK2 (rank 7).** JAK2 is an IBD GWAS effector gene and a secondary target of approved JAK inhibitors (upadacitinib). It is up in inflamed CD163-hi and ITGA4+ macrophages (Replication log2FC +0.38 and +0.46). Downstream, STAT1 rises 2.1–3.4-fold in all macrophage subsets in both cohorts. Geneformer moves JAK2-knockout cells towards healthy.
 
 ---
 
