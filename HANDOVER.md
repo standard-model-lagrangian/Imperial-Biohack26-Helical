@@ -424,3 +424,10 @@ Sources:
     - Leif `44f8e77` (T1 DE + T2 GF top 39): `H1=26, H2=34, H3=62, H4=62, H5=33, H6=26, H7=22, H8=45` (`45/100` overlap with Sub 1).
     - Hybrid (`Sub1[1..61]` + T2 GF top 39): `H1=49, H2=56, H3=56, H4=47, H5=29, H6=22, H7=26, H8=49` (`61/100` overlap with Sub 1).
 - Confirms keeping `submission2/submission2_top100.csv` (with `leif_plan_gf_top100.csv` and `hybrid_sub1_61_gf_clean_top100.csv` saved under `backfill/leif_tier2_gf/` for comparison). Still open: upload submission 2 and submit the rationale.
+
+### 2026-11-29 09:55 — Post-hoc surgical 8-swap focus-cell review candidate (`E_surgical8_top100.csv`)
+
+- Built [backfill/surgical_focus_swap.py](backfill/surgical_focus_swap.py) → [backfill/submission2_candidates/E_surgical8_top100.csv](backfill/submission2_candidates/E_surgical8_top100.csv), `swaps_E_surgical8.tsv`, `swap_probe_E_surgical8.tsv`, and documented in `backfill/RESULTS.md` §13 (`submission2/submission2_top100.csv` left untouched for team review).
+- Keeps Submission 1 ranks 1–61 and all §11-defended genes (`CARMIL2`, `HNF4A`, `INAVA`, `RNASET2`, `CPEB4`) fixed; swaps 8 weak non-focus or non-H3 `Tbio` tail genes (`EPSTI1`, `SKAP2`, `CCL20`, `RASGRP1`, `OTUD3`, `GALC`, `IRGM`, `CDKAL1`) for 8 high-conviction focus-cell IBD targets under-scored by Open Targets: `CDH11`, `STAT1` (Geneformer #5/119 `z = −7.53`), `RIPK2`, `IL18`, `TNFSF14`, `NLRP3`, `CARD8`, `CCR1`.
+- Fact-checked live: 0/8 DepMap 24Q4 or OT essential, 0/8 healthy-epithelium bystanders verified directly on the 300k atlas, 0/8 failed IBD trials (`EGLN1`/GB004 explicitly dropped after SHIFT-UC Phase 2 failure; `IL6` skipped for `0.0` median focus CPM + `IL6R` already at 67).
+- Proxy comparison vs Submission 1 (`swap_probe_E_surgical8.tsv`): `H1 −4`, `H2 −4`, `H3/H3b +4` (`79→83`), `H4 +5` (`66→71`), `H5 +3` (`41→44`), `H6 +3` (`28→31`), `H7 +2` (`26→28`), `H8 +3` (`26→29`), `92/100` overlap with Submission 1. Still open: team review (`submission2_top100.csv` vs `E_surgical8_top100.csv`), final upload and rationale.
