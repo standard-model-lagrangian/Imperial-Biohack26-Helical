@@ -84,6 +84,12 @@ Without a working model layer, any change to ranks 62–100 rests on outside evi
 
 The bigger swap set likely adds hits, but about a third of its new genes are biologically weak. One (PD-L1) is actively wrong, because blocking it causes gut inflammation. The safe options are to keep the current list or make about 4 vetted swaps (CCR1, FKBP1A, RHBDF2, SIRT1).
 
+**Final choice for submission 2: one swap.** We kept submission 1's ranks 1–99 and replaced EPSTI1 at rank 100 with CDH11 (cadherin-11). EPSTI1 was the weakest gene on outside evidence. CDH11 is raised in inflamed fibroblasts and has independent human-stricture and gut-fibrosis support. The swap ties submission 1 on eight of the nine guesses about the hidden list and loses one hit on the ninth. Two other swaps we considered were dropped:
+- RNASET2 → C5AR1: RNASET2 has human Crohn's genetics, and the evidence behind C5AR1's drug (avacopan) was withdrawn in the EU.
+- CPEB4 → RHBDF2: CPEB4 replicates in both cohorts, and RHBDF2 replicates in only one.
+
+See [submission2/submission2_top100.csv](submission2/submission2_top100.csv).
+
 ## 7. The takeaway
 
 1. **Statistics done properly beat clever models here.** One person = one sample, two separate cohorts, and agreement with the published study.

@@ -1,0 +1,13 @@
+model	subset	n_pairs	spearman_KO_vs_OE	spearman_p	frac_opposite_sign	frac_KO_healthy_OE_inflamed	median_delta_dir_z	rho_delta_dir_vs_DE
+geneformer	all_pairs	214	-0.7083	6.565e-34	0.7617	0.5093	0.747	0.4977
+geneformer	candidates	98	-0.6859	6.52e-15	0.8367	0.6837	2.301	0.2968
+geneformer	null_bg	60	-0.6463	2.449e-08	0.6333	0.35	-0.1772	0.4191
+transcriptformer	all_pairs	214	-0.7566	5.56e-41	0.8131	0.5748	0.189	0.4938
+transcriptformer	candidates	98	-0.7561	2.246e-19	0.8673	0.7755	0.9335	0.334
+transcriptformer	null_bg	60	-0.7826	1.52e-13	0.7333	0.35	0.03324	0.1901
+state_se	all_pairs	214	-0.3669	3.199e-08	0.6308	0.3972	0.4911	0.4743
+state_se	candidates	98	-0.386	8.664e-05	0.7041	0.5612	1.881	0.3732
+state_se	null_bg	60	-0.2322	0.07425	0.5167	0.25	-0.09102	0.1696
+scgpt	all_pairs	214	-0.812	1.758e-51	0.8318	0.5327	1.055	0.545
+scgpt	candidates	98	-0.8006	4.475e-23	0.898	0.7143	5.713	0.4514
+scgpt	null_bg	60	-0.8016	1.415e-14	0.7833	0.3667	0.17	0.1392

@@ -23,9 +23,9 @@ Shared log for any agent (or person) picking up work in this folder. **Append an
 
 - **Backfill footprint test (2026-11-29, done): gate failed.** See [backfill/RESULTS.md](backfill/RESULTS.md). PROGENy, CollecTRI and CytoSig reversal against the Stage 05 signatures cannot separate positive from negative clinical controls in Replication (AUROC 0.67; IL-10 scores like IL-6). Reversal is therefore report-only, with no weight and no veto. The selector retains a four-scFM tie-break. Removing it changes only rank 100 (CD274 to TNFSF8) in each proposed list. Under the hidden-list hypotheses, the score-led 20-swap set gains under H3–H5 and loses under H1–H2, and 7 of its incoming genes fail a biology check. Candidate lists are in `backfill/submission2_candidates/`. No decision on submission 2 yet.
 
-- **Helical platform knockout screen (2026-11-29, done): no usable signal.** See [backfill/helical_isp/README.md](backfill/helical_isp/README.md); its rules were fixed before download (SHA-256 `c31ff5ab…`). Geneformer and scGPT on 49 set-D genes × 3 cell types, against detection-matched nulls. Neither model separates single healthy and inflamed cells better than PCA (AUROC 0.56–0.67). The largest shift towards healthy is 0.12%. The three two-model genes (JAK1, PTAFR, FCGR2A) are at chance and all sit in cell types below the visibility bar. Use it only for the rationale's model-use sentence; the list does not change.
+- **Helical platform knockout screen (2026-11-29, complete).** Geneformer and scGPT tested 49 distinct set-D genes across three cell types. The three two-model null hits were in macrophage labels where both models missed the 0.60 disease-visibility threshold. No gene met the full interpretation criteria. Geneformer exceeded PCA on disease AUROC by 0.003–0.018. [Scoring results](backfill/helical_isp/isp_summary.tsv)
 
-- **Szonja's 52 as tail fill (2026-11-29, post hoc; corrected 08:55): a full redo is not supported.** See [backfill/RESULTS.md §10](backfill/RESULTS.md). On submission 1's own score P, only CD274 would enter the tail, and it is rejected as a PD-L1 brake. The check is partly circular, because only the integration-forced genes at ranks 95–100 sit below the P cut-off. The only sane block-targets are C5AR1 (already in D) and MMP12. `backfill/submission2_candidates/D1_top100.csv` is D plus FOXP1 → MMP12 and is weakly dominated by D (−1 on H2). **Recommendation: D.** The D+2 list (with PLA2G7) was deleted. The submission 2 choice is open: submission 1, D, D+1 or C.
+- **Submission 2 list chosen (2026-11-29 09:30): submission 1 ranks 1–99, with CDH11 replacing EPSTI1 at rank 100.** The file is [submission2/submission2_top100.csv](submission2/submission2_top100.csv), built by `submission2/build_submission2.py`. It ties submission 1 on eight of the nine hidden-list proxies (H7 26 → 25). It has not been uploaded or scored yet, and the rationale is still to write. Background: commit `2e68bdb` recommended set D after the Szonja-52 check retained 38 of the 39 submitted tail genes under the original evidence score. A later review favours keeping ranks 1–99 of submission 1 and replacing EPSTI1 with CDH11 at 100. The human Crohn’s evidence favours keeping RNASET2, and CPEB4 replicates in both macrophage cohorts. The review and the tractability supplement are in [RESULTS §11](backfill/RESULTS.md#11-review-of-the-final-list-candidates-at-commit-2e68bdb). Submission 1 is the only scored list documented here.
 
 - **Report-only tractability scan complete.** [Evidence table](backfill/tractability_scan.tsv) and [five-target review](backfill/RESULTS.md#7-tractability-and-translational-evidence) cover the submitted 100 and four proposed additions. CCR1 has two CCR1 antagonist probes. RHBDF2 has an anti-iRhom2 antibody in a registered Phase 1b rheumatoid arthritis trial. The tacrolimus precedent is for calcineurin inhibition via the tacrolimus–FKBP12 complex. SRT2104 had limited clinical activity in its exploratory UC study.
 
@@ -338,6 +338,13 @@ Sources:
 - Built D+2: set D plus FOXP1 → MMP12 (96) and SKAP2 → PLA2G7 (97). Under the hypotheses, H2 goes from 80 to 78 and everything else matches D. Logged as amendment 4 in `backfill/PREREGISTRATION.md` and as `backfill/RESULTS.md` §10.
 - Advice given: do not redo the bottom 39 wholesale from the 52. Pick submission 1, D or D+2. Still open: the user's choice, the rationale, and a commit of everything since `ba2fe50`.
 
+### 2026-11-29 08:56 — Zero-credit KO/OE asymmetry and k-NN manifold/identity diagnostics (local)
+
+- Added [backfill/isp_manifold_asymmetry.py](backfill/isp_manifold_asymmetry.py) and ran it locally on cached embeddings (0 credits, no list changes). Outputs in `backfill/isp_diagnostics/` (`nemo_ko_oe_asymmetry_{summary,controls,pairs,ensemble}.tsv`, `manifold_identity_{summary,blocks}.tsv`).
+- **KO vs OE directional asymmetry (NEMO 4-FM, 214 gene–label pairs):** the three deterministic models are strongly anti-symmetric (`Geneformer` ρ = −0.71, `TranscriptFormer` ρ = −0.76, `scGPT` ρ = −0.81; 76–83% opposite sign), while `STATE SE` drops to ρ = −0.37 (52% on nulls), confirming its stochastic tie-breaking noise. Even using the KO−OE contrast (`delta_dir_z`), cell-intrinsic positive controls do not separate from nulls after regressing out DE (4-FM ensemble AUROC 0.623 raw → 0.556 residual, p = 0.23; `NR3C1` OE control n = 4 scores 0.879 residual).
+- **k-NN manifold ($k=15$, self-excluded), orthogonal excursion & identity preservation:** across both Helical MCP (`gf-12L-104M-i4096`, `scGPT`) and NEMO deterministic models, edited cells stay on-manifold (Helical Geneformer max ΔkNN ratio +0.0029, Helical scGPT +0.102) with ≤1% cell-type identity drop (0% on NEMO KO; STATE SE hits 6.3% drop on nulls with 23× larger random shifts). However, directional purity $|\Delta_\parallel|/\|\Delta\phi\|_2$ is only 5.6–20.8% (80–95% orthogonal to the Healthy–Inflamed axis) and matches nulls in magnitude.
+- Ready to paste into the Submission 2 rationale's model-use paragraph; submission 2 list choice and commit remain open.
+
 ### 2026-11-29 08:55 — Szonja-52 write-up corrected after an outside review
 
 - The user pasted a review of the 08:30 entry. I checked each claim against the data and the literature.
@@ -355,3 +362,38 @@ Sources:
   - Rewrote `backfill/RESULTS.md` §10 with sources, and revised amendment 4 in `PREREGISTRATION.md`.
 - Recommendation now: D. Still open: the user's choice and the rationale.
 - 09:00: committed all of the above and pushed it to `origin/frederick`, together with the two earlier unpushed commits (`eb51dde`, `ba2fe50`).
+
+
+### 2026-11-29 — final-list review of `frederick@2e68bdb`
+
+- Verified the local and remote commit and reproduced the seven D/D+1 list and comparison files byte-for-byte in a temporary directory. Szonja’s stricter and looser eligibility checks each admit only CD274 to the P-ranked tail. The comparison reuses submission 1’s own score.
+- Compared all three D substitutions with donor-level evidence and primary studies. Human Crohn’s data support RNASET2, the EU revoked avacopan’s authorisation, and two intestinal fibrosis studies support CDH11. The review favours just EPSTI1 → CDH11 at 100. This costs one H7 overlap (26 to 25) and ties on the other eight proxies. The hidden functional categories and submission 2 score remain unknown. This review made no edits to ranked submission files.
+- Added three Open Targets 26.09 and Pharos records to the report-only review, with the same gnomAD v4.1.1, HPA v26, GTEx v8, DepMap 24Q4 and atlas criteria used for the original 104. The two tables together cover all 100 unique genes in each candidate list. [Additional target data](backfill/tractability_tail_review.tsv) · [Decision review and primary sources](backfill/RESULTS.md#11-review-of-the-final-list-candidates-at-commit-2e68bdb)
+- Confirmed zero qualifying Helical hits and an empty live NEMO queue for the project user. For the rationale, describe the pre-set gate and the actual panel size. In the Szonja comparison, `szonja52_priority.py` forces `replicated_both=True` for all 39 historical tail rows, including 16 classified `Z_none`. This field does not enter the P sort. The final list choice and submission rationale remain open.
+- A concurrent local D+1 revision replaces SKAP2 at 97 instead of FOXP1 at 96. Its nine proxy counts match committed D+1. The tractability supplement labels its rank columns with the reviewed commit. New local knockout versus overexpression diagnostics report DE-adjusted ensemble AUROC 0.689 for the selected candidates versus null and 0.556 for the positive knockout controls versus null. The latter provides little support for using this diagnostic to select targets.
+
+### 2026-11-29 09:20 — Second review reconciled; D+1 drops SKAP2; C5AR1 downgraded
+
+- A teammate's review had checked `origin/frederick` before the 09:00 push, so `backfill/` was missing for them. It is on GitHub now (`eb51dde`, `ba2fe50`, `2e68bdb`).
+- **Filter counts reconcile.** Their split of 16 failing / 31 eligible reproduces exactly using the exclude column, housekeeping, REVIEW_DROP and the interferon families. Our 25/22 also applies the focus-cell and Open Targets CD filters from `backfill/select.py`. With 22, 31 or 39 eligible genes, only CD274 enters the tail; the script now prints all three.
+- **Where they were right:**
+  - STAT4 (G 0.50) and IL21R (G 0.42) have genetic support similar to CD274's (0.44). My chat claim that only CD274 had outside support was wrong; RESULTS §10 now says so.
+  - RNASET2 and CPEB4 score below SKAP2 and FOXP1 in submission 1. Set D has already removed both.
+- **Where they were wrong:** they called darapladib's phase 3 safe. STABILITY showed excess diarrhoea (12% vs 6%) and odour (13% vs 2%).
+- **D+1 fixed.** It now swaps SKAP2 → MMP12 at rank 97, because SKAP2 (P 0.698) is the lowest left after D (FOXP1 is 0.738). The hit counts are unchanged, since both genes are in H2, H7 and H8.
+- **From the parallel review above (§11):**
+  - Fixed `replicated_both`, which was forced to True for tail rows. It is now blank for them and was never used in the P sort.
+  - Verified the avacopan point. In June 2026 the EMA's CHMP recommended revoking Tavneos's EU authorisation over unreliable ADVOCATE data; the European Commission decision is unconfirmed. C5AR1 is downgraded to weak in the script, RESULTS §10 and amendment 4.
+  - RESULTS §10 now points to §11's single swap (EPSTI1 → CDH11) as the conservative choice. I did not edit §11 or the current-state bullets that the parallel review wrote.
+- Not pushed. The working tree also holds the parallel review's uncommitted files: `backfill/isp_diagnostics/`, `backfill/isp_manifold_asymmetry.py` and `backfill/tractability_tail_review.tsv`.
+- 09:25: the user pasted the parallel review's recommendation (keep submission 1 ranks 1–99, swap only EPSTI1 → CDH11). It agrees with everything above.
+  - Checked against our data: CPEB4 replicates in both cohorts (cd163_hi), and RHBDF2 is significant in Replication only.
+  - CDH11 is up in fibroblasts in both cohorts in the exploratory fits (released20 and strict10). The primary Discovery fit has no inflamed fibroblasts.
+  - RESULTS §10 now endorses the single swap. Its list file is not built yet, and nothing is pushed.
+
+### 2026-11-29 09:30 — Submission 2 list built and pushed
+
+- The user chose the single swap. Added `submission2/build_submission2.py`, which asserts EPSTI1 at rank 100 and CDH11 absent, and writes `submission2/submission2_top100.csv` (`rank,gene`, 100 unique symbols). Only rank 100 differs from submission 1. Against submission 1, the H1–H8 counts change only in H7 (26 → 25).
+- Updated `backfill/RESULTS.md` §10 (decision line), `STORY.md` step 6 and the current-state bullet.
+- Committed the whole working tree and pushed it to `origin/frederick`. That includes the parallel review's files (`backfill/isp_diagnostics/`, `backfill/isp_manifold_asymmetry.py`, `backfill/tractability_tail_review.tsv`, RESULTS §11), which the RESULTS and HANDOVER text link to.
+- Still open: upload submission 2, write the half-page rationale (7/25 last time), then record the score.

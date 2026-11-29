@@ -1,0 +1,215 @@
+label	role	target_gene	n_models	ens_delta_dir_z	n_models_opposite	n_models_ko_h_oe_i	de_score_signed	ens_delta_dir_z_resid_de
+Fibroblasts	candidate	BHLHE40	4	1.9313	3	3	6.3626	0.47925
+Fibroblasts	candidate	CD40	4	0.33681	3	2	4.2596	-0.65469
+Fibroblasts	candidate	CDKN1A	4	1.9623	3	3	4.0221	1.0228
+Fibroblasts	candidate	CXCL10	4	2.0519	0	0	9.8694	-0.16819
+Fibroblasts	candidate	GBP1	4	2.8316	3	3	12.602	0.013164
+Fibroblasts	candidate	GBP5	4	1.8767	3	3	5.1407	0.69222
+Fibroblasts	candidate	GCH1	4	0.60983	4	3	3.1501	-0.13868
+Fibroblasts	candidate	IFI27	4	3.1926	4	4	3.9715	2.2642
+Fibroblasts	candidate	IFIT2	4	0.22844	2	1	1.6412	-0.18959
+Fibroblasts	candidate	IFITM2	4	0.76464	3	2	4.4302	-0.26422
+Fibroblasts	candidate	IFITM3	4	2.3464	3	3	5.111	1.1684
+Fibroblasts	candidate	JAK3	4	2.2984	4	4	7.0625	0.693
+Fibroblasts	candidate	LAP3	4	2.0752	3	3	9.2199	-0.002676
+Fibroblasts	candidate	LDLR	4	2.5233	4	4	2.394	1.9404
+Fibroblasts	candidate	LGALS3	4	-0.72599	3	1	1.4115	-1.0937
+Fibroblasts	candidate	MGST2	4	0.67067	2	2	0.1453	0.58025
+Fibroblasts	candidate	MT2A	4	0.014946	4	3	3.3318	-0.77335
+Fibroblasts	candidate	NAMPT	4	2.8456	3	3	8.1242	1.0077
+Fibroblasts	candidate	NLRC5	4	2.8029	4	4	8.1238	0.96512
+Fibroblasts	candidate	PDE4B	4	3.9889	4	4	3.3892	3.188
+Fibroblasts	candidate	PIM1	4	2.1147	3	3	6.1014	0.71982
+Fibroblasts	candidate	PLA2G4C	4	-0.90031	2	0	1.2525	-1.2332
+Fibroblasts	candidate	PLAU	4	0.13039	4	2	3.2052	-0.63018
+Fibroblasts	candidate	PLAUR	4	0.8124	4	3	3.4988	-0.012459
+Fibroblasts	candidate	SDC3	4	-1.0506	2	0	-0.71446	-0.95277
+Fibroblasts	candidate	SLC2A3	4	2.1554	4	4	6.2518	0.72757
+Fibroblasts	candidate	STAT1	4	2.3239	3	3	13.268	-0.64046
+Fibroblasts	candidate	STAT4	4	1.6187	4	3	4.4157	0.59305
+Fibroblasts	candidate	TAP1	4	2.6883	4	4	5.1001	1.5128
+Fibroblasts	candidate	VAMP5	4	0.84218	2	2	3.1	0.10465
+Fibroblasts	neg_ctrl	HIF1A	4	2.9665	4	4	5.4227	1.7203
+Fibroblasts	neg_ctrl	IL17RA	4	-0.019153	0	0	-0.39296	0.0083153
+Fibroblasts	neg_ctrl	OSMR	4	2.4118	3	3	6.3855	0.95467
+Fibroblasts	neg_ctrl	RIPK1	4	0.23688	1	0	0.036556	0.17028
+Fibroblasts	neg_ctrl	SMAD7	4	-0.16701	2	1	1.1669	-0.48116
+Fibroblasts	neg_ctrl	SQSTM1	4	-0.18554	2	1	1.9681	-0.67516
+Fibroblasts	null_bg	CLCA1	4	-3.0237	3	0	-1.2073	-2.8179
+Fibroblasts	null_bg	EFEMP2	4	0.42541	1	0	0.99584	0.14872
+Fibroblasts	null_bg	ERCC1	4	0.4834	3	3	-0.25251	0.48011
+Fibroblasts	null_bg	FNBP1L	4	-0.42117	3	1	-1.9656	-0.049291
+Fibroblasts	null_bg	GTF2H3	4	-0.5952	3	0	1.5997	-1.0042
+Fibroblasts	null_bg	KCND3	4	1.489	3	2	0.071923	1.4147
+Fibroblasts	null_bg	MAFG	4	-0.3737	3	2	0.8757	-0.62409
+Fibroblasts	null_bg	NCOA4	4	-0.55374	1	0	0.42528	-0.70547
+Fibroblasts	null_bg	NR1H3	4	-0.58587	1	0	-0.030431	-0.6378
+Fibroblasts	null_bg	POLR3K	4	0.55235	3	1	2.6862	-0.094556
+Fibroblasts	null_bg	PPP6R1	4	-0.60567	3	1	-0.15725	-0.62982
+Fibroblasts	null_bg	PUS7L	4	0.65583	4	2	2.811	-0.018406
+Fibroblasts	null_bg	SEPT8	4	0.21099	2	1	0.075873	0.13578
+Fibroblasts	null_bg	SND1	4	2.6307	4	4	1.6073	2.2201
+Fibroblasts	null_bg	SPRY4-AS1	4	0.0036288	1	0	0.27844	-0.11595
+Fibroblasts	pos_ctrl	ITGA4	4	-1.1303	3	0	-0.91215	-0.98914
+Fibroblasts	pos_ctrl	JAK1	4	0.37426	4	2	0.56646	0.1916
+Fibroblasts	pos_ctrl	JAK2	4	0.78847	2	2	3.9806	-0.14192
+Fibroblasts	pos_ctrl	MAP3K8	4	1.0512	3	3	2.9346	0.34987
+Fibroblasts	pos_ctrl	NR3C1	4	-2.2921	4	0	-3.6248	-1.5568
+Fibroblasts	pos_ctrl	TNFSF15	4	-1.2824	4	1	0.64873	-1.4831
+Fibroblasts	pos_ctrl	TYK2	4	0.13386	4	3	2.8162	-0.54152
+Macrophages CD163-hi	candidate	BHLHE40	4	1.5202	3	2	4.9653	0.37414
+Macrophages CD163-hi	candidate	C5AR1	4	2.2551	3	3	4.5511	1.1998
+Macrophages CD163-hi	candidate	CD274	4	2.09	3	3	5.5946	0.80617
+Macrophages CD163-hi	candidate	CD40	4	-1.4759	4	1	6.8848	-3.0423
+Macrophages CD163-hi	candidate	CD80	4	1.4275	3	2	6.4342	-0.040283
+Macrophages CD163-hi	candidate	CR1	4	4.8988	4	4	9.2986	2.8038
+Macrophages CD163-hi	candidate	CR1L	4	3.0625	2	2	3.4656	2.2449
+Macrophages CD163-hi	candidate	CXCL9	4	4.6456	4	4	19.982	0.21069
+Macrophages CD163-hi	candidate	FCGR1A	4	4.1381	4	4	9.9972	1.89
+Macrophages CD163-hi	candidate	GBP1	4	5	3	3	13.394	2.008
+Macrophages CD163-hi	candidate	GBP5	4	5	3	3	6.6198	3.4916
+Macrophages CD163-hi	candidate	GCH1	4	3.0829	3	3	7.5429	1.3723
+Macrophages CD163-hi	candidate	IFI27	4	2.2292	3	3	6.5408	0.73815
+Macrophages CD163-hi	candidate	IFIT2	4	1.8008	3	3	3.1726	1.0474
+Macrophages CD163-hi	candidate	IL1B	4	2.193	4	3	4.4746	1.1545
+Macrophages CD163-hi	candidate	IL21R	4	-0.54306	3	1	6.0153	-1.9191
+Macrophages CD163-hi	candidate	IL2RA	4	-0.69245	3	1	10.373	-3.0228
+Macrophages CD163-hi	candidate	IL4I1	4	-1.1273	4	1	8.5256	-3.0531
+Macrophages CD163-hi	candidate	ITGAX	4	-0.17063	2	1	4.2856	-1.1678
+Macrophages CD163-hi	candidate	JAK3	4	1.9071	3	3	7.8907	0.1203
+Macrophages CD163-hi	candidate	LILRA5	4	1.807	3	3	5.0858	0.63453
+Macrophages CD163-hi	candidate	LMNB1	4	1.9979	3	3	5.0944	0.82358
+Macrophages CD163-hi	candidate	MMP12	4	-2.7247	3	0	23.622	-7.9568
+Macrophages CD163-hi	candidate	NAMPT	4	4.6668	3	3	7.1383	3.0448
+Macrophages CD163-hi	candidate	NLRC5	4	3.2467	4	4	5.823	1.9128
+Macrophages CD163-hi	candidate	PDE4B	4	-0.25287	2	1	9.39	-2.368
+Macrophages CD163-hi	candidate	PIM1	4	1.9239	4	3	5.7534	0.60524
+Macrophages CD163-hi	candidate	PLA2G4C	4	0.8542	4	2	6.8743	-0.70995
+Macrophages CD163-hi	candidate	PLA2G7	4	3.4764	4	4	9.6146	1.3121
+Macrophages CD163-hi	candidate	PLAU	4	-2.8001	4	1	6.0234	-4.1779
+Macrophages CD163-hi	candidate	PLAUR	4	3.3548	4	4	6.3164	1.9128
+Macrophages CD163-hi	candidate	SLC2A3	4	2.8697	3	3	8.3185	0.9893
+Macrophages CD163-hi	candidate	STAT1	4	2.9038	3	2	15.509	-0.55134
+Macrophages CD163-hi	candidate	STAT4	4	2.6621	3	2	5.0447	1.4986
+Macrophages CD163-hi	candidate	TAP1	4	3.7956	3	3	6.2743	2.3629
+Macrophages CD163-hi	candidate	VAMP5	4	5	4	4	6.1472	3.5951
+Macrophages CD163-hi	neg_ctrl	HIF1A	4	1.3794	2	2	3.2327	0.61286
+Macrophages CD163-hi	neg_ctrl	IL17RA	4	0.22706	3	1	1.4348	-0.14576
+Macrophages CD163-hi	neg_ctrl	LILRB2	4	2.2228	3	2	2.3578	1.6478
+Macrophages CD163-hi	neg_ctrl	NCF2	4	1.26	3	1	1.9115	0.78271
+Macrophages CD163-hi	neg_ctrl	RIPK1	4	1.1811	3	2	0.42003	1.0305
+Macrophages CD163-hi	neg_ctrl	SMAD7	4	-1.1023	3	0	1.2518	-1.4351
+Macrophages CD163-hi	neg_ctrl	SQSTM1	4	-0.251	4	2	2.0262	-0.75336
+Macrophages CD163-hi	null_bg	AC020916.1	4	0.037858	0	0	0.86718	-0.21066
+Macrophages CD163-hi	null_bg	AL683807.1	4	0.041306	0	0	-0.36584	0.062834
+Macrophages CD163-hi	null_bg	ARPC5	4	0.34629	3	2	2.3348	-0.22365
+Macrophages CD163-hi	null_bg	AVL9	4	0.36285	3	2	-0.32699	0.37586
+Macrophages CD163-hi	null_bg	C2	4	1.1359	3	3	3.7142	0.26386
+Macrophages CD163-hi	null_bg	DYNC1LI1	4	-0.49087	2	1	-0.37379	-0.4676
+Macrophages CD163-hi	null_bg	EED	4	-0.41566	4	2	-0.29903	-0.40876
+Macrophages CD163-hi	null_bg	GALT	4	-1.3988	3	0	0.6008	-1.5889
+Macrophages CD163-hi	null_bg	GEN1	4	1.6115	2	2	1.4949	1.2255
+Macrophages CD163-hi	null_bg	INO80E	4	-0.25821	2	1	-0.069211	-0.30165
+Macrophages CD163-hi	null_bg	MIOS	4	-0.96082	1	0	0.88701	-1.2137
+Macrophages CD163-hi	null_bg	NMRAL1	4	0.22142	1	1	-0.039158	0.1714
+Macrophages CD163-hi	null_bg	PGM2	4	-1.0713	4	1	-0.15132	-1.0967
+Macrophages CD163-hi	null_bg	STK10	4	0.15762	2	2	5.3522	-1.0732
+Macrophages CD163-hi	null_bg	ZNF334	4	0.68086	2	1	0.44534	0.52473
+Macrophages CD163-hi	pos_ctrl	ITGA4	4	1.2773	2	1	-1.9656	1.6492
+Macrophages CD163-hi	pos_ctrl	ITGB7	4	-2.8787	4	0	-2.7044	-2.345
+Macrophages CD163-hi	pos_ctrl	JAK1	4	2.0298	2	1	-0.24087	2.0239
+Macrophages CD163-hi	pos_ctrl	JAK2	4	0.066014	4	3	2.5924	-0.56035
+Macrophages CD163-hi	pos_ctrl	MAP3K8	4	1.3274	3	2	2.6675	0.68456
+Macrophages CD163-hi	pos_ctrl	NR3C1	4	-1.1533	3	0	-1.707	-0.83805
+Macrophages CD163-hi	pos_ctrl	TNF	4	-1.0935	4	1	0.9626	-1.3629
+Macrophages CD163-hi	pos_ctrl	TNFSF15	4	0.85205	2	2	2.4386	0.25937
+Macrophages CD163-hi	pos_ctrl	TYK2	4	0.79169	2	1	0.049657	0.72222
+Macrophages CD163-lo	candidate	CXCL10	4	5	4	4	24.032	-0.32181
+Macrophages CD163-lo	candidate	CXCL9	4	2.649	3	3	26.676	-3.252
+Macrophages CD163-lo	candidate	F13A1	4	4.7683	4	4	13.519	1.7488
+Macrophages CD163-lo	candidate	GBP1	4	4.8881	4	4	16.739	1.1634
+Macrophages CD163-lo	candidate	IL2RA	4	2.5077	3	3	10.869	0.068778
+Macrophages CD163-lo	candidate	LGALS3	4	0.10946	4	3	10.458	-2.2395
+Macrophages CD163-lo	candidate	MGST2	4	-0.63244	3	1	4.9334	-1.7715
+Macrophages CD163-lo	candidate	MMP12	4	-3.5393	4	0	16.562	-7.2251
+Macrophages CD163-lo	candidate	STAT1	4	5	4	4	15.044	1.6465
+Macrophages CD163-lo	neg_ctrl	HIF1A	4	-0.31338	4	2	2.958	-1.0198
+Macrophages CD163-lo	neg_ctrl	IL17RA	4	-0.59152	3	2	4.2823	-1.588
+Macrophages CD163-lo	neg_ctrl	LILRB2	4	1.5474	2	2	4.5092	0.50122
+Macrophages CD163-lo	neg_ctrl	NCF2	4	1.3516	3	3	3.3642	0.5562
+Macrophages CD163-lo	neg_ctrl	SQSTM1	4	-0.75247	3	1	1.3521	-1.1072
+Macrophages CD163-lo	null_bg	C9orf78	4	-0.35253	2	1	1.6704	-0.77696
+Macrophages CD163-lo	null_bg	CD38	4	2.7876	4	3	5.7863	1.4617
+Macrophages CD163-lo	null_bg	EIF4B	4	-0.17266	3	1	-1.5066	0.098696
+Macrophages CD163-lo	null_bg	ELOVL5	4	-0.6846	3	0	5.2559	-1.8943
+Macrophages CD163-lo	null_bg	ESD	4	-1.0223	4	1	-0.80165	-0.90529
+Macrophages CD163-lo	null_bg	MTR	4	-0.18512	3	1	-0.38695	-0.15897
+Macrophages CD163-lo	null_bg	NFE2L2	4	-1.0268	4	2	1.4208	-1.3966
+Macrophages CD163-lo	null_bg	OSBPL9	4	-0.91651	2	0	1.2272	-1.2439
+Macrophages CD163-lo	null_bg	PABPC1	4	0.30368	4	2	-2.1063	0.70638
+Macrophages CD163-lo	null_bg	PSMB6	4	-0.032785	3	2	2.0705	-0.54484
+Macrophages CD163-lo	null_bg	RAD23B	4	0.14815	4	2	0.72533	-0.069305
+Macrophages CD163-lo	null_bg	SGK1	4	0.62691	3	2	8.7463	-1.3472
+Macrophages CD163-lo	null_bg	SLC38A6	4	1.0138	4	4	5.2065	-0.18504
+Macrophages CD163-lo	null_bg	TOMM20	4	-1.7182	4	0	-0.92762	-1.5736
+Macrophages CD163-lo	null_bg	UFD1	4	0.99782	4	3	5.037	-0.16393
+Macrophages CD163-lo	pos_ctrl	ITGA4	4	1.2559	3	3	1.7567	0.81253
+Macrophages CD163-lo	pos_ctrl	ITGB7	4	-2.6801	3	1	-1.88	-2.3269
+Macrophages CD163-lo	pos_ctrl	JAK1	4	-1.5022	2	1	1.657	-1.9237
+Macrophages CD163-lo	pos_ctrl	JAK2	4	1.1024	4	4	6.1618	-0.30574
+Macrophages CD163-lo	pos_ctrl	MAP3K8	4	1.3571	4	3	4.6016	0.29072
+Macrophages CD163-lo	pos_ctrl	NR3C1	4	-1.95	4	0	-0.63694	-1.8691
+Macrophages ITGA4+	candidate	CD274	4	2.8891	4	4	9.2387	0.80711
+Macrophages ITGA4+	candidate	CD80	4	-0.23404	3	2	8.2247	-2.0939
+Macrophages ITGA4+	candidate	CDKN1A	4	2.2314	2	2	7.4334	0.5448
+Macrophages ITGA4+	candidate	CST7	4	2.6394	3	3	3.9996	1.7048
+Macrophages ITGA4+	candidate	CXCL10	4	2.2723	2	1	16.481	-1.3959
+Macrophages ITGA4+	candidate	FBP1	4	-0.73674	4	2	7.0167	-2.3321
+Macrophages ITGA4+	candidate	GBP1	4	5	4	4	11.726	2.3734
+Macrophages ITGA4+	candidate	GBP5	4	5	4	4	12.124	2.2861
+Macrophages ITGA4+	candidate	IFI30	4	2.5868	4	4	6.1852	1.1736
+Macrophages ITGA4+	candidate	IFITM2	4	3.4919	3	3	7.7748	1.7305
+Macrophages ITGA4+	candidate	IFITM3	4	4.1703	3	3	10.703	1.7678
+Macrophages ITGA4+	candidate	JAK3	4	2.9952	4	4	6.1463	1.5905
+Macrophages ITGA4+	candidate	LAP3	4	4.8476	4	4	7.8802	3.0631
+Macrophages ITGA4+	candidate	LDLR	4	0.75462	4	2	3.2932	-0.025219
+Macrophages ITGA4+	candidate	LMNB1	4	3.4071	3	3	5.5734	2.1279
+Macrophages ITGA4+	candidate	MEFV	4	2.2187	3	3	6.5117	0.73399
+Macrophages ITGA4+	candidate	MT2A	4	3.7894	4	4	12.017	1.0989
+Macrophages ITGA4+	candidate	PDCD1LG2	4	1.4052	3	2	6.0933	0.012101
+Macrophages ITGA4+	candidate	PIM1	4	3.3059	4	4	6.9409	1.7271
+Macrophages ITGA4+	candidate	SDC3	4	0.43852	3	2	4.2973	-0.56123
+Macrophages ITGA4+	candidate	STAT1	4	4.5615	3	3	11.652	1.951
+Macrophages ITGA4+	candidate	TAP1	4	4.099	4	4	6.1813	2.6867
+Macrophages ITGA4+	candidate	VAMP5	4	4.7626	4	4	9.6349	2.5938
+Macrophages ITGA4+	neg_ctrl	HIF1A	4	1.671	4	3	4.147	0.70421
+Macrophages ITGA4+	neg_ctrl	IL17RA	4	-0.78305	4	1	0.27271	-0.90137
+Macrophages ITGA4+	neg_ctrl	LILRB2	4	0.69657	2	0	3.5796	-0.146
+Macrophages ITGA4+	neg_ctrl	NCF2	4	-1.9155	2	0	2.9716	-2.6249
+Macrophages ITGA4+	neg_ctrl	RIPK1	4	-1.2388	2	1	0.93721	-1.5027
+Macrophages ITGA4+	neg_ctrl	SMAD7	4	-0.39054	2	1	1.3991	-0.75556
+Macrophages ITGA4+	neg_ctrl	SQSTM1	4	-2.208	4	1	0.20749	-2.3121
+Macrophages ITGA4+	null_bg	ADCY7	4	-1.5167	2	0	-0.3034	-1.5088
+Macrophages ITGA4+	null_bg	AP2A2	4	0.58219	2	1	0.06212	0.50999
+Macrophages ITGA4+	null_bg	CCDC97	4	-0.031856	1	0	0.24469	-0.14404
+Macrophages ITGA4+	null_bg	CD53	4	0.9722	3	2	0.74347	0.75078
+Macrophages ITGA4+	null_bg	COMMD9	4	0.8608	3	2	0.56309	0.67889
+Macrophages ITGA4+	null_bg	CTPS1	4	-0.074993	4	2	0.46799	-0.23608
+Macrophages ITGA4+	null_bg	DCAF10	4	0.77298	3	1	-0.075047	0.73082
+Macrophages ITGA4+	null_bg	DPH7	4	-0.085536	2	2	1.482	-0.46871
+Macrophages ITGA4+	null_bg	EEF1D	4	0.67408	2	2	0.54346	0.49646
+Macrophages ITGA4+	null_bg	MITF	4	-0.77639	2	1	0.90901	-1.0341
+Macrophages ITGA4+	null_bg	PPP5C	4	-0.59526	3	1	-0.40356	-0.56547
+Macrophages ITGA4+	null_bg	PSKH1	4	-0.15356	3	1	1.4632	-0.53261
+Macrophages ITGA4+	null_bg	PSMC3	4	0.25569	2	2	1.4076	-0.11118
+Macrophages ITGA4+	null_bg	YTHDF2	4	-0.66376	4	2	0.32272	-0.79304
+Macrophages ITGA4+	null_bg	ZNF230	4	-0.066334	3	1	1.5181	-0.45742
+Macrophages ITGA4+	pos_ctrl	ITGA4	4	1.6551	3	3	1.4501	1.2789
+Macrophages ITGA4+	pos_ctrl	ITGB7	4	-1.4157	4	0	-0.78447	-1.3025
+Macrophages ITGA4+	pos_ctrl	JAK1	4	-1.5274	2	0	-0.14786	-1.5536
+Macrophages ITGA4+	pos_ctrl	JAK2	4	2.9804	4	4	4.0235	2.0407
+Macrophages ITGA4+	pos_ctrl	MAP3K8	4	1.9144	4	3	0.73668	1.6945
+Macrophages ITGA4+	pos_ctrl	NR3C1	4	-1.3029	3	1	-1.0073	-1.1409
+Macrophages ITGA4+	pos_ctrl	TNF	4	-2.4294	3	0	0.62419	-2.6247
+Macrophages ITGA4+	pos_ctrl	TNFSF15	4	-0.068533	3	1	1.0664	-0.36068
+Macrophages ITGA4+	pos_ctrl	TYK2	4	0.48832	2	2	-0.22674	0.47938
