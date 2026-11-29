@@ -1,6 +1,6 @@
 # Submission rationale — first draft
 
-Draft for the [`E_surgical7`](../backfill/submission2_candidates/E_surgical7_top100.csv) list. It merges Leif's `RATIONALE.docx` (curation sources, filters, JAK2 example) with the pipeline on `frederick`. The text between the rules is for the form (about 380 words, roughly half a page). Notes for editors follow it.
+Draft for the [`E_surgical7`](../backfill/submission2_candidates/E_surgical7_top100.csv) list. It merges Leif's `RATIONALE.docx` (curation sources, filters, JAK2 example) with the pipeline on `frederick`. The text between the rules is for the form (about 395 words, roughly half a page). Notes for editors follow it.
 
 ---
 
@@ -15,7 +15,7 @@ We rank Crohn's disease targets in fibroblasts, macrophages and monocytes with a
 
 The 100 include 13 approved mechanisms, 7 late-stage targets and 42 GWAS effector genes. 87 are expressed in the focus cells and 29 are confirmed by both DE methods.
 
-**Model use.** We ran one in-silico perturbation test on the Helical platform (Geneformer, scGPT) and, for four models, on HPC (adding TranscriptFormer and STATE SE). Genes up in disease are knocked out and genes down are overexpressed. Shifts are scored against matched null genes, approved-drug and failed-trial controls and a DE-residual test. The embeddings separate inflamed from healthy donors (AUROC 0.76–0.85). For approved versus failed mechanisms, Geneformer AUROC is 0.85 against 0.31 for DE alone (6 vs 8 controls). Single-gene shifts are small and largely track DE, so the models validate and order atlas genes but never override clinical or genetic evidence.
+**Model use.** We ran one in-silico perturbation test on the Helical platform (Geneformer, scGPT) and, for four models, on HPC (adding TranscriptFormer and STATE SE). Genes up in disease are knocked out and genes down are overexpressed. Shifts are scored against matched null genes, approved-drug and failed-trial controls and a DE-residual test. The embeddings separate inflamed from healthy donors (AUROC 0.76–0.85). In a post-hoc check on 6 approved and 8 failed mechanisms, Geneformer separated them better than DE alone (AUROC 0.85 vs 0.31). The pre-registered four-model test did not (0.61), and single-gene shifts are small and largely track DE. The models therefore validate and order atlas genes but never override clinical or genetic evidence.
 
 **Example: JAK2 (rank 7).** JAK2 is an IBD GWAS effector gene and a secondary target of approved JAK inhibitors such as upadacitinib. It is up in inflamed CD163-hi and ITGA4+ macrophages (Replication log2FC +0.38 and +0.46). Downstream, STAT1 rises 2.1–3.4-fold in all three macrophage subsets in both cohorts. Geneformer moves JAK2-knockout cells towards healthy.
 

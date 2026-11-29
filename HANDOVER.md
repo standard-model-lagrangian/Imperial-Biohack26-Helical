@@ -487,3 +487,4 @@ Sources:
 - The form text is about 550 words, longer than half a page; the file lists the cut order. The 833-trials figure from Leif was not rechecked.
 - Still open: trim the text, get team sign-off, choose the list, upload.
 - Later the same day: trimmed the form text to about 380 words. The cut material is listed in the file's notes so it can be put back: the QC clause, covariates, the footprint test, the safety paragraph and the full JAK inhibitor list. Committed and pushed to `origin/frederick`.
+- Later: the model-use sentence now labels the Geneformer 0.85 as a post-hoc check on 6 vs 8 controls and notes that the pre-registered four-model test did not separate them (0.61). Committed and pushed to `origin/frederick`.
