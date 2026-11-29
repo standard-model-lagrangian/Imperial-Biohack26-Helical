@@ -1,0 +1,101 @@
+rank	gene	block
+1	ITGA4	clinical/effector
+2	IL12B	clinical/effector
+3	TNF	clinical/effector
+4	IL23A	clinical/effector
+5	ITGB7	clinical/effector
+6	JAK1	clinical/effector
+7	TYK2	clinical/effector
+8	JAK2	clinical/effector
+9	IL2RA	clinical/effector
+10	TNFSF15	clinical/effector
+11	CSF2RB	clinical/effector
+12	ITGB1	clinical/effector
+13	JAK3	clinical/effector
+14	IL2RG	clinical/effector
+15	IL1B	clinical/effector
+16	IL1A	clinical/effector
+17	TGFBR1	clinical/effector
+18	CSF2RA	clinical/effector
+19	IL6	clinical/effector
+20	CXCL10	clinical/effector
+21	CX3CL1	clinical/effector
+22	RARA	clinical/effector
+23	IL11RA	clinical/effector
+24	IL18	clinical/effector
+25	LANCL2	clinical/effector
+26	PPARG	clinical/effector
+27	TNFSF14	clinical/effector
+28	STAT3	clinical/effector
+29	NOD2	clinical/effector
+30	LRRK2	clinical/effector
+31	IL10	clinical/effector
+32	SMAD3	clinical/effector
+33	ITGAV	clinical/effector
+34	TAGAP	clinical/effector
+35	SP140	clinical/effector
+36	ATG16L1	clinical/effector
+37	ADCY7	clinical/effector
+38	MST1	clinical/effector
+39	SLC39A8	clinical/effector
+40	CARD9	clinical/effector
+41	IL18RAP	clinical/effector
+42	NCF4	clinical/effector
+43	TNFAIP3	clinical/effector
+44	ATG4C	clinical/effector
+45	IFIH1	clinical/effector
+46	ETS2	clinical/effector
+47	PPIF	clinical/effector
+48	TMEM258	clinical/effector
+49	SDF2L1	clinical/effector
+50	IL10RA	clinical/effector
+51	SHARPIN	clinical/effector
+52	PTAFR	clinical/effector
+53	CCR7	clinical/effector
+54	RELA	clinical/effector
+55	SLAMF8	clinical/effector
+56	DOK2	clinical/effector
+57	PDLIM5	clinical/effector
+58	PLCG2	clinical/effector
+59	NFKBIA	atlas fill
+60	PTPN2	atlas fill
+61	IRF1	atlas fill
+62	NFKB1	atlas fill
+63	CIITA	atlas fill
+64	FCGR2A	atlas fill
+65	GBP1	GO + models
+66	GBP5	GO + models
+67	TAP1	GO + models
+68	CR1	GO + models
+69	STAT1	GO + models
+70	CXCL9	GO + models
+71	NLRC5	GO + models
+72	LMNB1	GO + models
+73	F13A1	GO + models
+74	CD274	GO + models
+75	PLA2G7	GO + models
+76	GCH1	GO + models
+77	LILRA5	GO + models
+78	PIM1	GO + models
+79	MEFV	GO + models
+80	CR1L	GO + models
+81	CST7	GO + models
+82	IFI27	GO + models
+83	PLAUR	GO + models
+84	LDLR	GO + models
+85	IFI30	GO + models
+86	SLC2A3	GO + models
+87	PDCD1LG2	GO + models
+88	BHLHE40	GO + models
+89	CDKN1A	GO + models
+90	C5AR1	GO + models
+91	IFIT2	GO + models
+92	MGST2	GO + models
+93	IL21R	GO + models
+94	PLA2G4C	GO + models
+95	PLAU	GO + models
+96	CD40	GO + models
+97	SDC3	GO + models
+98	ITGAX	GO + models
+99	IL4I1	GO + models
+100	MMP12	GO + models
